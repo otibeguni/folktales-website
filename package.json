@@ -67,6 +67,7 @@
     "@vitejs/plugin-react": "^4.5.1",
     "daisyui": "^5.0.43",
     "decap-server": "^3.3.1",
+    "impeccable": "^4.10.0",
     "pdfjs-dist": "^6.0.227"
   }
 }
