@@ -2,6 +2,7 @@
 title: কমলা সুন্দরী
 url_slug: the-tale-of-komola-shundori
 language: bn
+teaser: "রাজ্য ভাঙে, সেনা এগোয়। সেই অস্থিরতার মাঝেই কমলা সুন্দরীর পালা।"
 ---
 
 

@@ -2,6 +2,7 @@
 title: The One-and-a-Half-Finger Boy
 url_slug: the-one-and-a-half-finger-boy
 language: en
+teaser: "Everyone mocks the childless woodcutter. Then a very small boy arrives."
 ---
 
 

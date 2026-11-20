@@ -3,6 +3,7 @@ title: Manikpirer Jahuranama
 title_bn: মানিক পীরের জহুরানামা
 url_slug: manikpirer-jahuranama
 language: en
+teaser: "A saint arrives in a troubled age. What will people make of his miracles?"
 ---
 
 It was Allah’s divine will to send a prophet named Manik to the world—an avatar who would spread His word. In the age of Kali Yuga, this chosen one would come to Earth and enlighten people about Hajj, Ghazi, Muhammad, Rahim, Karim, Rasul, Paygamber, Izzat, and Mother.

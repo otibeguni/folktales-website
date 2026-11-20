@@ -2,6 +2,7 @@
 title: দেলারামের পুঁথি
 url_slug: the-tale-of-delaram
 language: bn
+teaser: "মিষ্টির দোকানে ক্রেতার ভিড়। তার আড়ালেই শুরু দেলারামের আশ্চর্য পালা।"
 ---
 
 

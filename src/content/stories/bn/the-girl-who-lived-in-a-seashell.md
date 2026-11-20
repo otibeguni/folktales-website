@@ -2,6 +2,7 @@
 title: শামুক কন্যা
 url_slug: the-girl-who-lived-in-a-seashell
 language: bn
+teaser: "সব হারিয়ে সুশীল একা। তখন সমুদ্র তাকে দিল অকল্পনীয় এক উপহার।"
 ---
 
 

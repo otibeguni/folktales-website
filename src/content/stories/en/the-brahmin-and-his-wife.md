@@ -2,6 +2,7 @@
 title: The Brahmin and His Wife
 url_slug: the-brahmin-and-his-wife
 language: en
+teaser: "The Brahmin has another foolish idea. His wife will have to think fast."
 ---
 
 

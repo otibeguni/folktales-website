@@ -2,6 +2,7 @@
 title: Shukhu and Dukhu
 url_slug: shukhu-and-dukhu
 language: en
+teaser: "Two daughters share a home, but kindness is measured very differently there."
 ---
 
 There was a weaver who had two wives. Each wife had a daughter; one was named Shukhu, and the other was Dukhu. The weaver favored his first wife and her daughter, Shukhu. They never lifted a finger to do any housework; they just sat and ate all day. Meanwhile, Dukhu and her mother spun thread and cleaned the house, and in return, they received only a few handfuls of rice and endless scolding.

@@ -2,6 +2,7 @@
 title: চলন বিলের ঘাসি দেওয়ানের কিংবদন্তি
 url_slug: the-legend-of-ghashi-dewan-of-cholon-bil
 language: bn
+teaser: "চলন বিলে এলেন এক পীর। তারপর যা ঘটল, ভূমি আজও তা মনে রেখেছে।"
 ---
 
 

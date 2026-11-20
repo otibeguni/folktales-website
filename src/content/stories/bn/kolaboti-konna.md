@@ -2,6 +2,7 @@
 title: কলাবতী কন্যা
 url_slug: kolaboti-konna
 language: bn
+teaser: "চার ভাবির কথায় রাজপুত্র এমন পথে নামলেন, যার শেষ কেউ জানে না।"
 ---
 
 

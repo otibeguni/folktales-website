@@ -2,6 +2,7 @@
 title: The Tale of Shardul Vikram and Chandramallika
 url_slug: shardul-vikram-and-chandramallika
 language: en
+teaser: "A king named for the tiger meets a fate strength alone cannot master."
 ---
 
 

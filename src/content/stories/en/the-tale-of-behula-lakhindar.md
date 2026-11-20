@@ -3,6 +3,7 @@ title: The tale of Behula-Lakhindar
 title_bn: বেহুলা-লখিন্দর
 url_slug: the-tale-of-behula-lakhindar
 language: en
+teaser: "A merchant defies a goddess. Behula must face what follows."
 ---
 
 Once upon a time, merchants were making great profits through sea trade. In the city of Champai lived a hot-tempered and daring merchant named Chand Soudagar. People also called him Chand Bena. Chand Soudagar was a great devotee of Mahadev, meaning the supreme god Shiva. He cared for no one else but his deity.

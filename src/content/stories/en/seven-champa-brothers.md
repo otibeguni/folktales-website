@@ -2,6 +2,7 @@
 title: The Seven Champa Brothers
 url_slug: seven-champa-brothers
 language: en
+teaser: "The youngest queen has the king's affection. Her rivals are watching."
 ---
 
 A king had seven queens. The older queens were so arrogant their feet barely touched the ground, but the youngest queen was gentle and quiet. For this reason, the king loved her more than all the others.

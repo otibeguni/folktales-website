@@ -3,6 +3,7 @@ title: The legend of Komola Rani Lake
 title_bn: কমলা রানীর দীঘির কিংবদন্তি
 url_slug: the-legend-of-komola-rani-lake
 language: en
+teaser: "A goddess asks a king to dig a lake. The first spadeful carries a price."
 ---
 
 

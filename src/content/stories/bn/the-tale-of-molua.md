@@ -2,6 +2,7 @@
 title: মলুয়ার পালা
 url_slug: the-tale-of-molua
 language: bn
+teaser: "অকালের বৃষ্টিতে ধান নষ্ট। কাজের খোঁজে বেরোয় চাঁদ বিনোদ, মা থাকেন ঘরে।"
 ---
 
 

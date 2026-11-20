@@ -3,6 +3,7 @@ title: How did the peacock get its colorful tail
 title_bn: ময়ূরপুচ্ছে রংধনু কীভাবে এলো?
 url_slug: how-did-the-peacock-get-its-colorful-tail-khasi-folktale
 language: en
+teaser: "Once the peacock wore plain grey feathers. Then he looked toward the sky."
 ---
 
 

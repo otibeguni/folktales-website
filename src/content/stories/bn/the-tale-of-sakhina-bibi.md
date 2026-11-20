@@ -2,6 +2,7 @@
 title: সখিনা বিবির কাহিনী
 url_slug: the-tale-of-sakhina-bibi
 language: bn
+teaser: "পুতুল নয়, সখিনার স্বপ্ন তলোয়ার। বাবা কি শুনবেন মেয়ের কথা?"
 ---
 
 

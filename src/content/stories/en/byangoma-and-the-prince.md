@@ -3,6 +3,7 @@ title: Byangoma and the prince
 title_bn: বেঙ্গমা ও রাজপুত্র
 url_slug: byangoma-and-the-prince
 language: en
+teaser: "A prince sets out into a world where a bird may know more than any royal adviser."
 ---
 
 

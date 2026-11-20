@@ -2,6 +2,7 @@
 title: মানিক পাল রাজা
 url_slug: king-manik-pal
 language: bn
+teaser: "উজানী নগরের রাজকন্যার নিশ্চিন্ত দিন আর বেশি নেই।"
 ---
 
 

@@ -3,6 +3,7 @@ title: The tale of Kajolrekha
 title_bn: কাজলরেখার পালা
 url_slug: the-tale-of-kajolrekha
 language: en
+teaser: "Kajolrekha's father stakes everything on a game of chance."
 ---
 
 Once upon a time in the enchanting Land of the Tides, there lived a merchant named Dhoneshhor. He had a son and a lovely daughter named Kajolrekha. Dhoneshhor, however, had a weakness for gambling, which eventually led to the loss of all his wealth. In the past, he possessed seven boatloads of paddy, but now, none remained. Forced to resort to begging, he wandered from one place to another in search of a better life.

@@ -2,6 +2,7 @@
 title: আলালের ঘরের দুলাল
 url_slug: the-chronicles-of-dulal
 language: bn
+teaser: "বনে শিকার করতে যেতে চায় দুলাল। পথ যে কোথায় নিয়ে যাবে, বাবা-মা জানেন না।"
 ---
 
 

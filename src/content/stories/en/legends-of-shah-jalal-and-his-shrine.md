@@ -2,6 +2,7 @@
 title: Legends of Shah Jalal and His Shrine
 url_slug: legends-of-shah-jalal-and-his-shrine
 language: en
+teaser: "A handful of soil sends Shah Jalal on a journey with no map."
 ---
 
 Long ago, Hazrat Shah Jalal prepared to leave Mecca. Before his departure, his spiritual master handed him a single handful of soil and gave him a clear instruction: travel until he found a land where the earth matched the taste, color, and fragrance of that very soil. Where the match was found, there he was to settle.

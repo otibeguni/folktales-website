@@ -2,6 +2,7 @@
 title: কা-নাম এবং ব্যাঙের চামড়ার খোলস
 url_slug: the-girl-who-wore-a-coat-made-of-frog-skin
 language: bn
+teaser: "কা-নামের রূপ দেখে মায়েরই ভয়। ব্যাঙের চামড়ার খোলস কি তাকে আড়াল করতে পারবে?"
 ---
 
 

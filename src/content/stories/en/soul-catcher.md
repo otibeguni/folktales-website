@@ -3,6 +3,7 @@ title: Soul Catcher
 title_bn: সোল ক্যাচার
 url_slug: soul-catcher
 language: en
+teaser: "In a cruel king's court, even a soul may not be safe."
 ---
 
 It was long ago, in a kingdom ruled by a wicked king and his even more wicked queen. Together, they subjected the subjects to immense cruelty. Any slightest mistake would lead to the decapitation of soldiers. The maids and servants were always on edge, fearing that any small misstep could cost them their lives. If even a spoonful of sugar was missing or a maid glanced at the queen the wrong way, there was no escape from the wrath of the king and queen.

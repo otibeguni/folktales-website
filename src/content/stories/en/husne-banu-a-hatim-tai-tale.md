@@ -3,6 +3,7 @@ title: Husne Banu - A Hatim Tai Tale
 title_bn: হুসনে বানু
 url_slug: husne-banu-a-hatim-tai-tale
 language: en
+teaser: "Husne Banu sets a challenge that wealth and royal power cannot answer."
 ---
 
 Once upon a time, in the kingdom of Khorasan, there ruled a king named Khurdan Shah. He had five hundred thousand horses in his stables. In front of and behind the palace, there were ten thousand chariots along with a multitude of swordsmen, guards, and archers. People said that in his realm, even tigers and sheep drank water together, such was the justice of this king. Throughout the kingdom, only his fame and tales of compassion circulated from mouth to mouth among the people.

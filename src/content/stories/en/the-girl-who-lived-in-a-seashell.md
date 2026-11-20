@@ -3,6 +3,7 @@ title: The girl who lived in a seashell
 title_bn: শামুক কন্যা
 url_slug: the-girl-who-lived-in-a-seashell
 language: en
+teaser: "Sushil has lost everything. Then the sea leaves him an impossible gift."
 ---
 
 It was a long time ago. In a corner of the village lived a young orphan named Sushil. Though his father had passed away when he was very young, his mother had only left him a few days ago. Since then, Sushil had neither cared to bathe nor eat. His home, too, had fallen into disarray, with nothing in order.

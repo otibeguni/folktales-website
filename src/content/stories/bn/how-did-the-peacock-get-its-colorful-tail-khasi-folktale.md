@@ -2,6 +2,7 @@
 title: ময়ূরপুচ্ছে রংধনু কীভাবে এলো?
 url_slug: how-did-the-peacock-get-its-colorful-tail-khasi-folktale
 language: bn
+teaser: "ময়ূরের পেখম একদিন ছিল ধূসর। তারপর সে তাকাল আকাশের দিকে।"
 ---
 
 

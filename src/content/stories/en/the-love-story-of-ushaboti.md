@@ -3,6 +3,7 @@ title: The love story of Ushaboti
 title_bn: উষাবতীর প্রেম
 url_slug: the-love-story-of-ushaboti
 language: en
+teaser: "Ushaboti's world is guarded by a powerful king. Love finds its way in anyway."
 ---
 
 

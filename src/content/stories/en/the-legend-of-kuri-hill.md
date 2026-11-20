@@ -3,6 +3,7 @@ title: The legend of Kuri Hill
 title_bn: কুড়ি টিলার কিংবদন্তি
 url_slug: the-legend-of-kuri-hill
 language: en
+teaser: "Beside Imambazar's busy market, an unwanted mound hides a curious past."
 ---
 
 Centuries ago, there was a renowned market called Imambazar, located in the present-day district of Habiganj. Among other things, the market was well-known for its fish shops. However, there was one unpleasant aspect of Imambazar - a nearby garbage dump where people would throw away discarded fish pieces. Every day, someone would come and collect the fish pieces, but no one bothered to find out who this person was. No one, except for an infamous robber named Shamsu Miah.

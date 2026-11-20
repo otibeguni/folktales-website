@@ -2,6 +2,7 @@
 title: মানিক পীরের জহুরানামা
 url_slug: manikpirer-jahuranama
 language: bn
+teaser: "দুর্দিনে এলেন মানিক পীর। তাঁর অলৌকিক কাজ মানুষ কীভাবে নেবে?"
 ---
 
 

@@ -2,6 +2,7 @@
 title: বাহরাম বাদশার কিসসা
 url_slug: the-tale-of-bahram-badshah
 language: bn
+teaser: "বাহরাম দয়ালু বাদশা। এবার তার দয়ার কঠিন পরীক্ষা।"
 ---
 
 

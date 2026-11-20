@@ -3,6 +3,7 @@ title: The Girl With Rose-Colored Skin
 title_bn: কুঁচবরণ কন্যা
 url_slug: the-girl-with-rose-colored-skin
 language: en
+teaser: "Four friends make a discovery that draws them far beyond their careless days."
 ---
 
 

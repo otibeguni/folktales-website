@@ -2,6 +2,7 @@
 title: বেহুলা-লখিন্দর
 url_slug: the-tale-of-behula-lakhindar
 language: bn
+teaser: "এক সওদাগর দেবীর সঙ্গে বিবাদে জড়ায়। তার পরিণতির মুখোমুখি বেহুলা।"
 ---
 
 

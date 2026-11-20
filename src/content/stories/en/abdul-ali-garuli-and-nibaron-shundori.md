@@ -2,6 +2,7 @@
 title: Abdul Ali Garuli and Nibaron Shundori
 url_slug: abdul-ali-garuli-and-nibaron-shundori
 language: en
+teaser: "A snake charmer's daughter catches Abdul Ali's eye. What will it take to win her heart?"
 ---
 
 In the year 1315, amidst the bustling town of Jhalokati, there dwelled a young lad by the name of Abdul Ali. At just twenty years old, he possessed a striking handsomeness that caught the eye of many. Abdul had a penchant for adventure, and so he often found himself traversing the countryside on horseback, exploring every nook and cranny.

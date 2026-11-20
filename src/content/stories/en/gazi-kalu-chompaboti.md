@@ -3,6 +3,7 @@ title: Gazi Kalu Chompaboti
 title_bn: গাজী, কালু, চম্পাবতীর আখ্যান
 url_slug: gazi-kalu-chompaboti
 language: en
+teaser: "A prince who wants no throne faces a test as vast as the sea."
 ---
 
 

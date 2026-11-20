@@ -2,6 +2,7 @@
 title: দুই রাজকন্যা
 url_slug: tale-of-two-princesses
 language: bn
+teaser: "দুই রাজকন্যা সুযোগ পেলেই প্রাসাদের বাইরে যায়। একদিনের যাত্রা সব বদলে দেবে।"
 ---
 
 

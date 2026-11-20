@@ -2,6 +2,7 @@
 title: তিয়র রাজার দিঘী
 url_slug: the-dighi-of-king-tiyor
 language: bn
+teaser: "জল চায় তৃষ্ণার্ত গ্রাম। বিশাল দিঘি খুঁড়তে কত দাম দিতে হবে?"
 ---
 
 

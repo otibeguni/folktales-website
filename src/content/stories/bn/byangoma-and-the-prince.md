@@ -2,6 +2,7 @@
 title: বেঙ্গমা ও রাজপুত্র
 url_slug: byangoma-and-the-prince
 language: bn
+teaser: "রাজপুত্রের পথে এক পাখি অপেক্ষা করছে, যে রাজসভার পণ্ডিতদের চেয়েও বেশি জানে।"
 ---
 
 

@@ -2,6 +2,7 @@
 title: হুসনে বানু
 url_slug: husne-banu-a-hatim-tai-tale
 language: bn
+teaser: "হুসনে বানুর প্রশ্নের উত্তর রাজশক্তি কিংবা ধনসম্পদে মেলে না।"
 ---
 
 

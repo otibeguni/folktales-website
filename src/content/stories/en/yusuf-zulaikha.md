@@ -3,6 +3,7 @@ title: Yusuf Zulaikha
 title_bn: ইউসুফ জোলেখা
 url_slug: yusuf-zulaikha
 language: en
+teaser: "Zulaikha sees a face she cannot forget. Her search crosses the distance between dream and life."
 ---
 
 

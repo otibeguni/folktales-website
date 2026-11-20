@@ -2,6 +2,7 @@
 title: চুরি যাওয়া বামুনের বউ
 url_slug: the-stolen-wife
 language: bn
+teaser: "পাশাপাশি ঘরে দুই বন্ধুর বাস। একদিন তাদের একজনের বউ উধাও।"
 ---
 
 

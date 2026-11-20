@@ -3,6 +3,7 @@ title: Golden Anees
 title_bn: সোনার আনিস
 url_slug: golden-anees
 language: en
+teaser: "Seven queens, one unanswered wish, and a child whose name sounds like gold."
 ---
 
 Once upon a time, there lived a kind and noble king. Despite having a powerful army and great wealth, there was a void in his life, for he had no children. Over the years, the king had married seven different queens, but to his sorrow, none of them could give him a child. He sought counsel from healers and saints across the kingdom, but no remedy could be found. In his desperation, the king decided to venture into the dense jungle in search of answers. His seven queens pleaded with him not to go, but he set off with nothing but the clothes on his back.

@@ -3,6 +3,7 @@ title: The prince who lived in the kitchen
 title_bn: পাহাইল্যা রাজপুত্র
 url_slug: the-prince-who-lived-in-the-kitchen
 language: en
+teaser: "The youngest prince would rather cook than rule. His family has a name for that."
 ---
 
 Several hundred years ago, there was a king named Ammok. The king had seven sons, but the youngest son was different from the rest. He would remain quiet all day and engage in cooking like the girls. Because of this, he was named 'Pahailya.' After years of enduring humiliation from the king, one day, out of deep resentment, he left the kingdom.

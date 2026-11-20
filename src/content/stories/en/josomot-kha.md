@@ -2,6 +2,7 @@
 title: Josomot Kha
 url_slug: josomot-kha
 language: en
+teaser: "An aging king wants a new bride. His minister must find a way to survive the request."
 ---
 
 

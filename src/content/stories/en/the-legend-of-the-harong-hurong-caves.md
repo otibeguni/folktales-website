@@ -3,6 +3,7 @@ title: The legend of the Harong-Hurong caves
 title_bn: হাড়ং-হুড়ং গুহার কিংবদন্তি
 url_slug: the-legend-of-the-harong-hurong-caves
 language: en
+teaser: "Sylhet's old kingdom is full of whispers about sorcery. The caves keep their own counsel."
 ---
 
 

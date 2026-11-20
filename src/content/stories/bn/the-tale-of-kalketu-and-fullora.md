@@ -2,6 +2,7 @@
 title: কালকেতু ও ফুল্লরার আখ্যান
 url_slug: the-tale-of-kalketu-and-fullora
 language: bn
+teaser: "দেবী পূজা চান। এক ব্যাধ আর তার স্ত্রীকে ঘিরে শুরু তাঁর আয়োজন।"
 ---
 
 

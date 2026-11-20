@@ -2,6 +2,7 @@
 title: The Legend of the White Stallion and the Rider from Kashmir
 url_slug: the-legend-of-the-white-stallion-and-the-rider-from-kashmir
 language: en
+teaser: "Through river mist, a rider on a white stallion reaches a village full of fear."
 ---
 
 The mist over the river was thick on the evening the rider arrived. To the villagers of Ashulia, hidden away in the quiet, green corners of Bengal, the world was small, often harsh, and filled with ancient fears. But that evening, the heavy silence was broken by the rhythmic, deliberate thud of hooves.

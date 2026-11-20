@@ -2,6 +2,7 @@
 title: বনবিবি জহুরানামা
 url_slug: bonobibi-jahuranama
 language: bn
+teaser: "সুন্দরবনের গহিনে এক নামই ভরসা—বনবিবি। তাঁর কথা শুনুন।"
 ---
 
 

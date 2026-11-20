@@ -3,6 +3,7 @@ title: Gule Bakawali
 title_bn: গুলে বকাওলী (পরিস্থানের ফুল)
 url_slug: gule-bakawali
 language: en
+teaser: "An astrologer's warning hangs over a young prince. The garden of fairies lies ahead."
 ---
 
 The King of Shorkostan was Zaynul Muluk. He was fortunate in terms of having sons. Unlike other kings and emperors, he was not childless. Everything was going well, but when it came to his fifth son, Tajul Muluk, fate intervened. The astrologer predicted, 'As soon as the king lays eyes on his fifth son, he will lose his sight.' The time given was twelve years. Within twelve years, this grave misfortune would fall upon the king.

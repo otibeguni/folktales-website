@@ -2,6 +2,7 @@
 title: কুঁচবরণ কন্যা
 url_slug: the-girl-with-rose-colored-skin
 language: bn
+teaser: "চার বন্ধু একদিন এমন কিছুর দেখা পেল, যা তাদের নিশ্চিন্ত জীবন পেছনে ফেলে দেয়।"
 ---
 
 

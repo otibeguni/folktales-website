@@ -2,6 +2,7 @@
 title: Sheeth and Boshonto
 url_slug: sheeth-and-boshonto
 language: en
+teaser: "Two boys grow up inside a palace divided by jealousy."
 ---
 
 

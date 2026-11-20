@@ -2,6 +2,7 @@
 title: The Sleeping Princess
 url_slug: sleeping-princess
 language: en
+teaser: "A prince leaves home to see the world. Somewhere, a princess waits beyond waking."
 ---
 
 There was once a prince whose beauty lit up the entire palace and whose virtues were too many for people to count. One day, the prince decided he would travel the world. A sadness fell over the kingdom. The queen gave up food and sleep, but the king simply said:

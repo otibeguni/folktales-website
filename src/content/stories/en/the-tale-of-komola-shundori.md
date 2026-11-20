@@ -3,6 +3,7 @@ title: The tale of Komola Shundori
 title_bn: কমলা সুন্দরী
 url_slug: the-tale-of-komola-shundori
 language: en
+teaser: "Kingdoms fracture, armies move, and Komola Shundori's story begins between them."
 ---
 
 

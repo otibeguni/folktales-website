@@ -3,6 +3,7 @@ title: Shotto Pirer Puthi
 title_bn: সত্যপীরের পুথি
 url_slug: shotto-pirer-puthi
 language: en
+teaser: "A dying merchant entrusts his sons with a duty. One of them may pay for the others' choices."
 ---
 
 In the land of India, in Chandanagar of Hooghly, was born a merchant named Joydhor Sadagar. He had three sons—Madan, Kamdev, and Sundar.

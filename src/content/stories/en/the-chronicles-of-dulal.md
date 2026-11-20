@@ -3,6 +3,7 @@ title: The Chronicles of Dulal
 title_bn: আলালের ঘরের দুলাল
 url_slug: the-chronicles-of-dulal
 language: en
+teaser: "Dulal wants to hunt in the forest. His parents have no idea where the path will lead."
 ---
 
 In a certain country, there lived a merchant named Alal Saudagar. He lived happily with his beautiful wife and son, Dulal. As Dulal grew older, when he turned twelve, he insisted on going hunting in the deep forest. His parents couldn’t refuse their only son, even though they had a bad feeling about it. Despite their worries, they allowed Dulal to venture into the woods. Once in the forest, he lost his way and couldn't find the path back home. Wandering aimlessly, Dulal became a drifter, as if the magic of the forest made him forget about returning to his parents.

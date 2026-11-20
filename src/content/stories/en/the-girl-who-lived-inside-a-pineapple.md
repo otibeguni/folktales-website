@@ -3,6 +3,7 @@ title: The girl who lived inside a pineapple
 title_bn: আনারসের কলি কইন্যা
 url_slug: the-girl-who-lived-inside-a-pineapple
 language: en
+teaser: "A prince dreams of a girl he has never met. His search begins with a pineapple."
 ---
 
 In the city of Bairat, there was a prince named Emran. One night, he dreamed of a girl of unmatched beauty. Since then, he lost all desire for food and sleep—the melody of her presence played endlessly in his mind. But finding this girl was no easy task, for she did not reside in any ordinary palace. She lived far away, within a pineapple. Inside the core of the pineapple was a vast palace, and the girl was surrounded by fourteen layers of curtains.

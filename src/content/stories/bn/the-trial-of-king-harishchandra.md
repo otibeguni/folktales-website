@@ -2,6 +2,7 @@
 title: হরিশচন্দ্রের পালা
 url_slug: the-trial-of-king-harishchandra
 language: bn
+teaser: "সত্যের জন্য বিখ্যাত রাজাকে এবার বলতে হবে, সত্যের দাম কত।"
 ---
 
 

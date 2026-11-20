@@ -2,6 +2,7 @@
 title: ভাল্লুক কন্যা
 url_slug: the-girl-who-was-raised-by-bears
 language: bn
+teaser: "বনের গভীরে এক মেয়ের বেড়ে ওঠা—এমন পরিবারে, যা রাজপ্রাসাদ কল্পনাও করতে পারে না।"
 ---
 
 

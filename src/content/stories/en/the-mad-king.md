@@ -3,6 +3,7 @@ title: The Mad King
 title_bn: পাগলা রাজা
 url_slug: the-mad-king
 language: en
+teaser: "A ruler with astonishing powers makes his court wonder what he will do next."
 ---
 
 Around the beginning of the 17th century, an extraordinary person named Sattua Borua ruled over the [Chakma](https://en.wikipedia.org/wiki/Chakma_people) kingdom. He was a skilled yoga practitioner. It is said that he attained such a level of mastery over his own body that he could take out his intestines, wash them, and put them back in their place. He kept these abilities of his a secret. Even when he bathed, he did so behind closed curtains. One day, his wife, the queen, decided to peek behind the curtains out of curiosity. She was so horrified at the sight of the king's intestines out in the open that she let out a deafening scream. Out of fear of being exposed, the king tried to put back his intestines hastily. However, something went wrong in the process, and as a result, the king lost his sanity.

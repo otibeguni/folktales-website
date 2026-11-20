@@ -23,7 +23,7 @@ const translations = {
   pages: {
     stories: {
       searchLabel: "Search Stories",
-      searchPlaceholder: "Search by title, slug, or category",
+      searchPlaceholder: "Search by title, teaser, or category",
       searchHelperText:
         "Use search with language and category filters to narrow the list.",
       clearFiltersLabel: "Clear filters",

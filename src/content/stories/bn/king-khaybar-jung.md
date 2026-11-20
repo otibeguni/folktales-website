@@ -2,6 +2,7 @@
 title: রাজা খয়বর জং
 url_slug: king-khaybar-jung
 language: bn
+teaser: "জামপুরের সবাই সুখে আছে। তবু রাজপ্রাসাদের এক অভাব শান্তি কেড়ে নেয়।"
 ---
 
 

@@ -2,6 +2,7 @@
 title: উষাবতীর প্রেম
 url_slug: the-love-story-of-ushaboti
 language: bn
+teaser: "শক্তিশালী রাজার পাহারায় উষাবতীর জগৎ। তবু প্রেম পথ খুঁজে নেয়।"
 ---
 
 

@@ -3,6 +3,7 @@ title: Jiyat Kunda - The well of life
 title_bn: জিয়ৎ কুন্ড
 url_slug: jiyat-kunda-the-well-of-life
 language: en
+teaser: "A prince turns away from a throne and follows the promise of a well of life."
 ---
 
 In the year 1636, Shah Ali Asghar, the ruler of the Balkh region in Afghanistan, wished to pass on all the responsibilities of the kingdom to his son. However, his son had no interest in the throne. Instead, he aspired to become a missionary.

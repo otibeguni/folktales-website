@@ -2,6 +2,7 @@
 title: সোনার আনিস
 url_slug: golden-anees
 language: bn
+teaser: "সাত রানির প্রাসাদে একটি ইচ্ছাই অপূর্ণ। তারপর এলো সোনার আনিস।"
 ---
 
 

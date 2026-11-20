@@ -3,6 +3,7 @@ title: The legend of Ghashi Dewan of Cholon Bil
 title_bn: চলন বিলের ঘাসি দেওয়ানের কিংবদন্তি
 url_slug: the-legend-of-ghashi-dewan-of-cholon-bil
 language: en
+teaser: "A saint comes to Cholon Bil. The land remembers what happened next."
 ---
 
 About 500 years ago, Shah Makhdum (RA) journeyed from the distant lands of Arabia, through Yemen, to finally settle in Rajshahi, Bangladesh. Accompanying him was Baba Ghasi Dewan (RA). Shah Makhdum (RA) was a revered Islamic saint who, along with numerous disciples, came to this region to spread the teachings of Islam. Among his followers, some dedicated themselves to spreading Islam, while others devoted their lives to serving humanity. Baba Ghasi Dewan (RA) was one of the most notable among them.

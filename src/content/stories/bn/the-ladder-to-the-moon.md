@@ -2,6 +2,7 @@
 title: চাঁদে চড়ার সিঁড়ি
 url_slug: the-ladder-to-the-moon
 language: bn
+teaser: "পরিবারের জন্য কঠোর পরিশ্রম করে জারং। একদিন চাঁদে ওঠার পথও খুলে গেল।"
 ---
 
 

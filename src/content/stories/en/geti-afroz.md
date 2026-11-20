@@ -2,6 +2,7 @@
 title: Geti Afroz
 url_slug: the-story-of-geti-afroz
 language: en
+teaser: "A king longs for an heir, but the answer waits far beyond his court."
 ---
 
 

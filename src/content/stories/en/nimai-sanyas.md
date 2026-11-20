@@ -3,6 +3,7 @@ title: Nimai Sanyas
 title_bn: নিমাই সন্ন্যাসী
 url_slug: nimai-sanyas
 language: en
+teaser: "Nimai's stories fill his little school. A different calling waits beyond it."
 ---
 
 Nimai was quite renowned in his neighborhood. He ran a small school, or 'tol,' where he not only taught but also entertained the local boys with various stories beyond the usual lessons. His charismatic presence and engaging storytelling made his 'tol' a lively hub for learning and laughter.

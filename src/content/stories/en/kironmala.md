@@ -2,6 +2,7 @@
 title: Kironmala
 url_slug: kironmala
 language: en
+teaser: "A minister asks to speak without fear. The king may regret saying yes."
 ---
 
 

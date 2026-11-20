@@ -2,6 +2,7 @@
 title: Kakonmala and Kanchonmala
 url_slug: kakonmala-and-kanchonmala
 language: en
+teaser: "A prince promises his shepherd friend a place beside the throne. Promises can be tested."
 ---
 
 

@@ -3,6 +3,7 @@ title: The girl who wore a coat made of frog-skin
 title_bn: কা-নাম এবং ব্যাঙের চামড়ার খোলস
 url_slug: the-girl-who-wore-a-coat-made-of-frog-skin
 language: en
+teaser: "Ka Nam's beauty frightens her mother. A coat of frog skin offers strange shelter."
 ---
 
 

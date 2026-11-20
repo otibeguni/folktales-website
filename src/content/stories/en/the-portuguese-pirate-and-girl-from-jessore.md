@@ -2,6 +2,7 @@
 title: The Portuguese Pirate and girl from Jessore
 url_slug: the-portuguese-pirate-and-girl-from-jessore
 language: en
+teaser: "Pirates haunt the Jessore coast. One village girl refuses to be forgotten."
 ---
 
 A long time ago, long before the British ruled these lands, our coastal villages used to be frequently raided by Portugese pirates. One such village was Godkhali (গদখালী) in the Jessore region.

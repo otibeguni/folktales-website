@@ -3,6 +3,7 @@ title: King Khaybar Jung
 title_bn: রাজা খয়বর জং
 url_slug: king-khaybar-jung
 language: en
+teaser: "Jampur seems content under its king, until one missing thing unsettles the palace."
 ---
 
 A long time ago, there was a happy kingdom named Jampur. The king there always stood by his subjects in their joys and sorrows. Under his rule, every family in the kingdom was happy, and the men treated their wives with kindness. But there was one incompleteness in the lives of the king and queen—they had no children.

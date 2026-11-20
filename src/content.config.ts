@@ -5,6 +5,7 @@ import { SUPERNATURAL_BEING_KINDS, TOPIC_CATEGORIES, validateTopicClassification
 const stories = defineCollection({
   schema: z.object({
     title: z.string(),
+    teaser: z.string().min(1),
     title_bn: z.string().optional(),
     url_slug: z.string().optional(),
     language: z.enum(["en", "bn"]),

@@ -2,6 +2,7 @@
 title: হলুদ বাদশা
 url_slug: yellow-badshah
 language: bn
+teaser: "রাজকন্যাকে আড়াল করতে বাদশা বানালেন মায়াবী বাগান। বাইরে কী অপেক্ষায়?"
 ---
 
 

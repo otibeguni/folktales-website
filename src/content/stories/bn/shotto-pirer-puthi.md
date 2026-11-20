@@ -2,6 +2,7 @@
 title: সত্যপীরের পুথি
 url_slug: shotto-pirer-puthi
 language: bn
+teaser: "মৃত্যুর আগে সওদাগর ছেলেদের হাতে দায়িত্ব দিয়ে গেলেন। তার দাম দেবে কে?"
 ---
 
 

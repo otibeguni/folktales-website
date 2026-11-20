@@ -2,6 +2,7 @@
 title: চট্টগ্রামের নামকরণের কিংবদন্তি
 url_slug: how-chittagong-came-to-be
 language: bn
+teaser: "চট্টগ্রাম নামটি আসার আগে ছিল অরণ্য, আর এক আশ্চর্য আলোর গল্প।"
 ---
 
 

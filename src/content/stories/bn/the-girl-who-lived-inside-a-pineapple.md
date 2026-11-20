@@ -2,6 +2,7 @@
 title: আনারসের কলি কইন্যা
 url_slug: the-girl-who-lived-inside-a-pineapple
 language: bn
+teaser: "স্বপ্নে দেখা মেয়েটিকে খুঁজতে রাজপুত্র বেরোল। সন্ধান লুকিয়ে আনারসে।"
 ---
 
 

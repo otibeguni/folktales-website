@@ -2,6 +2,7 @@
 title: মাধব এবং মালঞ্চ
 url_slug: the-tale-of-madhob-and-maloncho
 language: bn
+teaser: "রাজপ্রাসাদে ধনসম্পদের অভাব নেই। তবু ঘরটি যেন কিছুর অপেক্ষায়।"
 ---
 
 

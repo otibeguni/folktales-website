@@ -2,6 +2,7 @@
 title: চলনবিলের রবিনহুড
 url_slug: the-robinhood-of-chalan-beel
 language: bn
+teaser: "চলনবিলের মানুষকে যারা শোষণ করে, তাদের সামনে দাঁড়ায় এক যুবক।"
 ---
 
 

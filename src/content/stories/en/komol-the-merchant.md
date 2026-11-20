@@ -3,6 +3,7 @@ title: Komol - The Merchant
 title_bn: কমল সওদাগর
 url_slug: komol-the-merchant
 language: en
+teaser: "On the Karnaphuli, a merchant's fine house cannot keep fate outside."
 ---
 
 On the banks of the Karnaphuli river (known locally as Kãichya) was a city named Basanti Nagar. There lived Kamal Saodagar, the merchant. He had a grand two-story building surrounded by a garden filled with countless varieties of flowers and fruits. The sheer grandeur of the main gate of the merchant's house was so dazzling that it left all the townspeople in awe. The merchant's wife, Surongini, was unparalleled in beauty and virtue. Their home was brightened by their two sons—Chanmoni and Surjomoni. There was no lack of motherly affection for her golden, doll-like sons.

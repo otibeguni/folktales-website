@@ -3,6 +3,7 @@ title: Bonobibi Jahuranama
 title_bn: বনবিবি জহুরানামা
 url_slug: bonobibi-jahuranama
 language: en
+teaser: "In the Sundarbans, even the forest has a guardian. Listen for Bonobibi's name."
 ---
 
 

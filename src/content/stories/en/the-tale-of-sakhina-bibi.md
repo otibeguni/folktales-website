@@ -3,6 +3,7 @@ title: The tale of Sakhina Bibi
 title_bn: সখিনা বিবির কাহিনী
 url_slug: the-tale-of-sakhina-bibi
 language: en
+teaser: "Sakhina dreams of a sword, not a doll. Her father may have to listen."
 ---
 
 Many years ago, in the village of Kella Tajpur in Mymensingh, lived a Mughal nobleman named Omar Khan. He had a daughter named Sakhina. Unlike other girls of her age, Sakhina didn’t play with dolls. Instead, she had the desire to become a warrior, and she received ample training to fulfill that dream.

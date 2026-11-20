@@ -3,6 +3,7 @@ title: King Manik Pal
 title_bn: মানিক পাল রাজা
 url_slug: king-manik-pal
 language: en
+teaser: "A princess's quiet days in Ujani Nagar are about to end."
 ---
 
 

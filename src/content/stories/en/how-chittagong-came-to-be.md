@@ -3,6 +3,7 @@ title: How Chittagong came to be
 title_bn: চট্টগ্রামের নামকরণের কিংবদন্তি
 url_slug: how-chittagong-came-to-be
 language: en
+teaser: "Before Chittagong had its name, a forest and a flame held the beginning of a legend."
 ---
 
 

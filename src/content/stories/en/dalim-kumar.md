@@ -2,6 +2,7 @@
 title: Dalim Kumar
 url_slug: dalim-kumar
 language: en
+teaser: "A queen's life rests on a pair of dice. Who else knows where they are?"
 ---
 
 

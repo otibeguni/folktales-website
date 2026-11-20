@@ -2,6 +2,7 @@
 title: The gift from the Banyan God
 url_slug: gift-from-the-banyan-god
 language: en
+teaser: "A young wife visits the banyan tree each day. One day, the god answers."
 ---
 
 Years ago, an elderly couple welcomed a son late in life. When he grew into a young man, they helped him find a bride, and the couple's happiness brought immense joy to his aging parents.

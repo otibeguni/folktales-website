@@ -2,6 +2,7 @@
 title: নদের চাদের আখ্যান
 url_slug: the-legend-of-noder-chand
 language: bn
+teaser: "মধুমতীর ধারে জেলের ঘরে বেড়ে ওঠে এক শিশু। নদী তার জন্য কী রেখেছে?"
 ---
 
 

@@ -2,6 +2,7 @@
 title: শ্রীকৃষ্ণকীর্তন
 url_slug: the-tale-of-radha-and-krishna
 language: bn
+teaser: "পৃথিবীর নিয়মে কি রাধা-কৃষ্ণের সুর থামানো যায়?"
 ---
 
 

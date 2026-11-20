@@ -2,6 +2,7 @@
 title: ইউসুফ জোলেখা
 url_slug: yusuf-zulaikha
 language: bn
+teaser: "স্বপ্নে দেখা মুখ ভুলতে পারেন না জোলেখা। বাস্তবে তার সন্ধান কোথায়?"
 ---
 
 

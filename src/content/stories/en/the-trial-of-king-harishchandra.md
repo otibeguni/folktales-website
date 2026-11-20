@@ -3,6 +3,7 @@ title: The Trial of King Harishchandra
 title_bn: হরিশচন্দ্রের পালা
 url_slug: the-trial-of-king-harishchandra
 language: en
+teaser: "A king famous for truth is asked to prove how much it is worth."
 ---
 
 

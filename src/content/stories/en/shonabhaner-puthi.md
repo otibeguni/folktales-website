@@ -3,6 +3,7 @@ title: Shonabhaner Puthi
 title_bn: সোনাভানের পুঁথি
 url_slug: shonabhaner-puthi
 language: en
+teaser: "Sonabhan rules her own kingdom. Whoever seeks her must reckon with that."
 ---
 
 

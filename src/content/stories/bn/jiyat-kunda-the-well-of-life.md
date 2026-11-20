@@ -2,6 +2,7 @@
 title: জিয়ৎ কুন্ড
 url_slug: jiyat-kunda-the-well-of-life
 language: bn
+teaser: "সিংহাসন ছেড়ে এক রাজপুত্র খুঁজতে বেরোলেন জীবনের কূপ।"
 ---
 
 

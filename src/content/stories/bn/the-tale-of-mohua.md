@@ -2,6 +2,7 @@
 title: মহুয়ার পালা
 url_slug: the-tale-of-mohua
 language: bn
+teaser: "দস্যু সর্দার এক গাঁয়ে ঢুকে এমন এক শিশুকে পেল, যে তার জীবন বদলে দেবে।"
 ---
 
 

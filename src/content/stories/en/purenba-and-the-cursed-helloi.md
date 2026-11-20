@@ -3,6 +3,7 @@ title: Purenba and the cursed Helloi
 title_bn: পুরেনব এবং হ্যালই
 url_slug: purenba-and-the-cursed-helloi
 language: en
+teaser: "In the first days of the world, a divine choice leaves a curse behind."
 ---
 
 

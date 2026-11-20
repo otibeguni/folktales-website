@@ -3,6 +3,7 @@ title: The tale of Alal and Dulal
 title_bn: "দেওয়ানা-মদিনা : আলাল ও দুলালের কাহিনী"
 url_slug: the-tale-of-alal-and-dulal
 language: en
+teaser: "At his mother's bedside, Alal hears a promise his father may not keep."
 ---
 
 The Dewan of Boinnachong, Sonafar, sits beside his dying wife, accompanied by his two sons, Alal and Dulal. On her deathbed, Sonafar's wife requests that he never remarry after her passing. She believes that a stepmother can never truly love her stepchildren. Therefore, with the sky, the air, and all the animals and birds as witnesses, she makes this vow to her husband before taking her last breath.

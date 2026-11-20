@@ -2,6 +2,7 @@
 title: কমলা রানীর দীঘির কিংবদন্তি
 url_slug: the-legend-of-komola-rani-lake
 language: bn
+teaser: "দেবী রাজাকে দিঘি খুঁড়তে বললেন। প্রথম কোদালের আঘাতের দাম কে দেবে?"
 ---
 
 

@@ -2,6 +2,7 @@
 title: The Fox Who Played Pretend
 url_slug: the-fox-who-played-pretend
 language: en
+teaser: "A fox opens a school among the reeds. His students should ask about the lessons."
 ---
 
 There once was a fox whose father had left him nothing but a wall. But the son, not to be outdone, had a grand idea of his own. Twirling his magnificent whiskers, the fox opened a grand school in the middle of a reed forest.

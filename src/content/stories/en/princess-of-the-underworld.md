@@ -2,6 +2,7 @@
 title: Princess of the Underworld
 url_slug: princess-of-the-underworld
 language: en
+teaser: "Night falls in dangerous mountains. Two friends climb a tree and see too much."
 ---
 
 

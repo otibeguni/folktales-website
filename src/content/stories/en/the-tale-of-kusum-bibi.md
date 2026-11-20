@@ -3,6 +3,7 @@ title: The tale of Kusum Bibi
 title_bn: কুসুম বিবির পালা
 url_slug: the-tale-of-kusum-bibi
 language: en
+teaser: "The youngest queen carries the child a king has longed for. The others take notice."
 ---
 
 It was a long time ago. In the city of Rome, there lived a childless king named Sher Shah. He had not one, but seven queens in his palace. The youngest of these queens was named Kusum. When this youngest queen became pregnant, the king’s affection for her grew significantly. Because of this, the other six queens could not tolerate Kusum.

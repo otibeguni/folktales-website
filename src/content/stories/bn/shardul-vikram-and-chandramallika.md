@@ -2,6 +2,7 @@
 title: শার্দূল বিক্রম ও চন্দ্রমল্লিকা
 url_slug: shardul-vikram-and-chandramallika
 language: bn
+teaser: "বাঘের নামে নাম যে রাজার, তাঁর সামনে এমন নিয়তি আসে যা বল দিয়ে জয় হয় না।"
 ---
 
 

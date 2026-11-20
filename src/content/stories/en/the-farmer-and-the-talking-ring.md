@@ -3,6 +3,7 @@ title: The farmer and the talking ring
 title_bn: জাদুকরী আংটি ও জুম চাষী
 url_slug: the-farmer-and-the-talking-ring
 language: en
+teaser: "A ring can speak. The two young farmers must decide whether to listen."
 ---
 
 In a village lived an old man and an old woman. They had two grandsons. The sons and daughters-in-law had passed away when the boys were still little, so it was their grandparents who raised them. The grandsons were strong and hardworking; they worked in the jhum fields. The old couple would spend the whole day sitting and waiting eagerly for their grandsons to return with food.

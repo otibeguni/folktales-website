@@ -3,6 +3,7 @@ title: The Tale of Delaram
 title_bn: দেলারামের পুঁথি
 url_slug: the-tale-of-delaram
 language: en
+teaser: "A sweetmaker's busy shop hides the start of Delaram's extraordinary story."
 ---
 
 This is a story from a time long, long ago.

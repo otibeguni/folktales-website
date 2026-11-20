@@ -2,6 +2,7 @@
 title: The Ladder to the Moon
 url_slug: the-ladder-to-the-moon
 language: en
+teaser: "Jarong works hard for his family. Then the moon becomes a place he can reach."
 ---
 
 Long, long ago, in a place called Achik Asong, lived a hardworking man named Jarong. He was always busy, cutting wood from the forest and bamboo from the groves, selling them at the market, and buying everything his family needed.

@@ -2,6 +2,7 @@
 title: ইদুরের গর্তে দাঁত কেন ফেলা হয়
 url_slug: the-story-of-mice-and-baby-teeth
 language: bn
+teaser: "শিশুর দুধদাঁত ইঁদুরের গর্তে ফেলা হয় কেন? উত্তর পাহাড়ি বনের এক গল্পে।"
 ---
 
 

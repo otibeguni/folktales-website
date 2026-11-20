@@ -2,6 +2,7 @@
 title: কুড়ি টিলার কিংবদন্তি
 url_slug: the-legend-of-kuri-hill
 language: bn
+teaser: "ইমামবাজারের হট্টগোলের পাশে অবহেলিত এক টিলার আশ্চর্য অতীত।"
 ---
 
 

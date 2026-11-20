@@ -2,6 +2,7 @@
 title: জাদুকরী আংটি ও জুম চাষী
 url_slug: the-farmer-and-the-talking-ring
 language: bn
+teaser: "একটি আংটি কথা বলে। দুই তরুণ চাষি তার কথা শুনবে তো?"
 ---
 
 

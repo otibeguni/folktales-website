@@ -2,6 +2,7 @@
 title: আব্দুল আলী গারুলী ও নিবারন সুন্দরী
 url_slug: abdul-ali-garuli-and-nibaron-shundori
 language: bn
+teaser: "সাপুড়ের মেয়ে নিবারনকে দেখে আব্দুল আলীর মন হারায়। তার মন জয় করা কি অত সহজ?"
 ---
 
 

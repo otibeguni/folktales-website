@@ -2,6 +2,7 @@
 title: সোনাভানের পুঁথি
 url_slug: shonabhaner-puthi
 language: bn
+teaser: "নিজের রাজ্য নিজেই শাসন করেন সোনাভান। তাঁর কাছে যেতে হলে সেই সত্য মানতে হবে।"
 ---
 
 

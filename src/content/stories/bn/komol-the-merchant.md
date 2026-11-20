@@ -2,6 +2,7 @@
 title: কমল সওদাগর
 url_slug: komol-the-merchant
 language: bn
+teaser: "কর্ণফুলীর ধারে কমল সওদাগরের বাড়ি। ভাগ্য কি তার দরজায় কড়া নাড়ছে?"
 ---
 
 

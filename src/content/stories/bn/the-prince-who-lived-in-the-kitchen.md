@@ -2,6 +2,7 @@
 title: পাহাইল্যা রাজপুত্র
 url_slug: the-prince-who-lived-in-the-kitchen
 language: bn
+teaser: "সবচেয়ে ছোট রাজপুত্র রান্নাঘরেই স্বচ্ছন্দ। পরিবার তাকে কী চোখে দেখে?"
 ---
 
 

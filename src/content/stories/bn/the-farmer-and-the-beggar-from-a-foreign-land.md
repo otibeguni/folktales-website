@@ -2,6 +2,7 @@
 title: চাষী ও ভিনদেশী ফকির
 url_slug: the-farmer-and-the-beggar-from-a-foreign-land
 language: bn
+teaser: "দরিদ্র চাষির উঠোনে এলেন ভিনদেশি ফকির। শুধু ভিক্ষাই কি চাইবেন তিনি?"
 ---
 
 

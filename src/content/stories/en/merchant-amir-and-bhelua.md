@@ -3,6 +3,7 @@ title: Merchant Amir and Bhelua
 title_bn: আমির সদাগর ও ভেলুয়া সুন্দরী
 url_slug: merchant-amir-and-bhelua
 language: en
+teaser: "Across palaces and rivers, Bhelua's fate draws a merchant into its current."
 ---
 
 In the city of Teloinna, King Manohar and the enchanting Moyna Sundari were blessed with a divine daughter—Velua Sundari.

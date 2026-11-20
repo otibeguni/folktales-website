@@ -3,6 +3,7 @@ title: The girl who was raised by bears
 title_bn: ভাল্লুক কন্যা
 url_slug: the-girl-who-was-raised-by-bears
 language: en
+teaser: "Deep in the forest, a girl grows up with a family no palace would expect."
 ---
 
 King Jalal was deeply sad. He had such a large kingdom, but to whom could he entrust its rule and close his eyes in peace? One by one, he married seven times, but still, no child was born in any of his households. In his sorrow, the king entrusted the kingdom to his vizier and minister and began to walk towards the forest, taking only a bed and a pillow with him.

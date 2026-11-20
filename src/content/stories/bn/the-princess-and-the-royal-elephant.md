@@ -2,6 +2,7 @@
 title: শ্বেত রাজহস্তী, রাজকন্যা, রাক্ষস এবং অন্যান্য
 url_slug: the-princess-and-the-royal-elephant
 language: bn
+teaser: "মানুষ আর পশু যখন কথা বলত, এক রাজহস্তী শুনেছিল এক গোপন কথা।"
 ---
 
 

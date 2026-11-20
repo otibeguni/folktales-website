@@ -2,6 +2,7 @@
 title: The princess and the royal elephant
 url_slug: the-princess-and-the-royal-elephant
 language: en
+teaser: "When animals and people could speak, a royal elephant heard a secret worth keeping."
 ---
 
 Many, many years ago, people and animals could understand each other’s language. They considered one another as relatives and openly asked for help when needed.

@@ -2,6 +2,7 @@
 title: গেতি আফরোজের পুঁথি
 url_slug: the-story-of-geti-afroz
 language: bn
+teaser: "হাতি-ঘোড়ায় ভরা বাদশার রাজ্য। কিন্তু তাঁর এক চাওয়া অধরাই রয়ে যায়।"
 ---
 
 

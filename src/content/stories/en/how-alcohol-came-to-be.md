@@ -3,6 +3,7 @@ title: How alcohol came to be
 title_bn: অ্যালকোহলের উতপত্তি হলো কিভাবে
 url_slug: how-alcohol-came-to-be
 language: en
+teaser: "The ghosts of Tripura are causing trouble. The king's solution is stranger still."
 ---
 
 

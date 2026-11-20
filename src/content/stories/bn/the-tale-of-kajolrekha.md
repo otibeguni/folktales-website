@@ -2,6 +2,7 @@
 title: কাজলরেখার পালা
 url_slug: the-tale-of-kajolrekha
 language: bn
+teaser: "জুয়ার দানে কাজলরেখার বাবা সব হারালেন। মেয়ের সামনে কোন পথ খুলবে?"
 ---
 
 

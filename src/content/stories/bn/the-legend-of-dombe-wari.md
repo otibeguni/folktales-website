@@ -2,6 +2,7 @@
 title: ডম্বে ওয়ারির কিংবদন্তি
 url_slug: the-legend-of-dombe-wari
 language: bn
+teaser: "বনের এক গ্রামে ডম্বের নাম মিশে যায় সেই মাটির সঙ্গে। কেন?"
 ---
 
 

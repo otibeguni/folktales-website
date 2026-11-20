@@ -3,6 +3,7 @@ title: Layli-Majnu
 title_bn: লাইলি মজনু
 url_slug: layli-majnu
 language: en
+teaser: "Two names spoken together, though the world keeps trying to pull them apart."
 ---
 
 

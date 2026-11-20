@@ -2,6 +2,7 @@
 title: গাজী, কালু, চম্পাবতীর আখ্যান
 url_slug: gazi-kalu-chompaboti
 language: bn
+teaser: "সিংহাসন চান না যে রাজপুত্র, তাঁর সামনে এবার সমুদ্রসমান এক পরীক্ষা।"
 ---
 
 

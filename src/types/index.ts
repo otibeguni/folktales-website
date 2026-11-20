@@ -1,5 +1,6 @@
 export interface IStory {
   title: string;
+  teaser: string;
   title_bn?: string;
   category: string;
   slug: string;

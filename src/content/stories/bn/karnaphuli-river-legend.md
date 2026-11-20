@@ -2,6 +2,7 @@
 title: "কর্ণফুলী: কার কানের ফুল?"
 url_slug: karnaphuli-river-legend
 language: bn
+teaser: "কর্ণফুলী যখন শান্ত নদী ছিল, তখন এক রাজকন্যার কানের ফুলে লুকিয়েছিল তার নাম।"
 ---
 
 

@@ -3,6 +3,7 @@ title: The story of mice and baby teeth
 title_bn: ইদুরের গর্তে দাঁত কেন ফেলা হয়
 url_slug: the-story-of-mice-and-baby-teeth
 language: en
+teaser: "Why do children leave their baby teeth for mice? The answer begins in a mountain forest."
 ---
 
 Once upon a time in a forested mountain area, there lived a couple without kids. Every day, the husband worked hard chopping wood in the forest, while his wife took care of their home, eagerly awaiting his return. They lived comfortably on the income from selling the wood, enjoying a peaceful life filled with joy. However, each evening they felt something was missing – a child to complete their family. Hoping for a miracle, the wife began praying daily to Mah Lakhi, a revered goddess of the [Chakma people](https://en.wikipedia.org/wiki/Chakma_people).

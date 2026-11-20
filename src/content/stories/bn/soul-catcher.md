@@ -2,6 +2,7 @@
 title: সোল ক্যাচার
 url_slug: soul-catcher
 language: bn
+teaser: "নিষ্ঠুর রাজার রাজ্যে মানুষের প্রাণ তো বটেই, আত্মাও কি নিরাপদ?"
 ---
 
 

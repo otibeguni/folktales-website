@@ -2,6 +2,7 @@
 title: The tale of two princesses
 url_slug: tale-of-two-princesses
 language: en
+teaser: "These sisters slip beyond the palace walls whenever they can. One outing changes everything."
 ---
 
 A king had two daughters. Even though the princesses were supposed to live in the four walls of the castle – but these two princesses were a bit different. Two sisters used to go out of the Rajmahal if they got a chance together. One day we met them with a crow. The crow was bringing a pretty ripe fruit on his lips. The princesses want to eat after seeing the fruit. They said- "Oh what a sweet and toastous fruit! ”

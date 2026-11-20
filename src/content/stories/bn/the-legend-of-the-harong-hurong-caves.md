@@ -2,6 +2,7 @@
 title: হাড়ং-হুড়ং গুহার কিংবদন্তি
 url_slug: the-legend-of-the-harong-hurong-caves
 language: bn
+teaser: "সিলেটের প্রাচীন রাজ্যে জাদুর গুঞ্জন। গুহাগুলো কী গোপন রেখেছে?"
 ---
 
 

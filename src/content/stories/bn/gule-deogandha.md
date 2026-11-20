@@ -2,6 +2,7 @@
 title: গুল-এ-দেওগান্ধা
 url_slug: gule-deogandha
 language: bn
+teaser: "বহু প্রতীক্ষার পর রাজবাড়িতে এলো শিশু। তার ভাগ্য কেউ পড়তে পারে না।"
 ---
 
 

@@ -2,6 +2,7 @@
 title: The Princess Kolabati
 url_slug: princess-kolabati
 language: en
+teaser: "A palace full of riches cannot give its king the one thing he wants."
 ---
 
 There was once a king who had seven queens. His kingdom was vast, his palace magnificent, filled with elephants and horses, jewels and gold. His court bustled with ministers, courtiers, and soldiers. But for all his wealth, the king knew no happiness. Not one of his seven queens had given him a child, and a deep sorrow lay over the entire kingdom.

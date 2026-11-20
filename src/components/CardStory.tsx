@@ -38,6 +38,9 @@ const CardStory = ({
         <div className="mt-2 text-sm text-slate-600 sm:text-base">
           {frontmatter.category || "Uncategorized"}
         </div>
+        <p className="mt-2 text-sm leading-relaxed text-base-content/80 sm:text-base">
+          {frontmatter.teaser}
+        </p>
       </div>
     </a>
   );

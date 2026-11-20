@@ -3,6 +3,7 @@ title: The tale of Kalketu and Fullora
 title_bn: কালকেতু ও ফুল্লরার আখ্যান
 url_slug: the-tale-of-kalketu-and-fullora
 language: en
+teaser: "A goddess wants to be worshipped. A hunter and his wife stand in her path."
 ---
 
 

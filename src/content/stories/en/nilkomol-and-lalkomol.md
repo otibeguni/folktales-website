@@ -2,6 +2,7 @@
 title: Nilkomol and Lalkomol
 url_slug: nilkomol-and-lalkomol
 language: en
+teaser: "Two brothers grow up together. One of their mothers hides a terrible secret."
 ---
 
 

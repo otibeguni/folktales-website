@@ -2,6 +2,7 @@
 title: জসমত খাঁ
 url_slug: josomot-kha
 language: bn
+teaser: "বুড়ো রাজার নতুন বিয়ে চাই। মন্ত্রী এবার কীভাবে সামলাবেন?"
 ---
 
 

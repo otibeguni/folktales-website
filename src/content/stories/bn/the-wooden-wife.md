@@ -2,6 +2,7 @@
 title: কাঠের বউ
 url_slug: the-wooden-wife
 language: bn
+teaser: "একলা দিনমজুর কাঠ দিয়ে বউ বানাল। গাঁয়ের লোকের প্রশ্নের শেষ নেই।"
 ---
 
 

@@ -2,6 +2,7 @@
 title: জৈগুনের পুঁথি
 url_slug: jaigun-the-warrior-princess
 language: bn
+teaser: "রাজকন্যার হাতে তলোয়ার মানাবে কি? জৈগুনের উত্তর আছে।"
 ---
 
 

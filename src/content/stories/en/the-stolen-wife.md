@@ -3,6 +3,7 @@ title: The stolen wife
 title_bn: চুরি যাওয়া বামুনের বউ
 url_slug: the-stolen-wife
 language: en
+teaser: "Two neighboring friends have unequal fortunes. Then one wife disappears."
 ---
 
 

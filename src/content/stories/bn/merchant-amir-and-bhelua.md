@@ -2,6 +2,7 @@
 title: আমির সদাগর ও ভেলুয়া সুন্দরী
 url_slug: merchant-amir-and-bhelua
 language: bn
+teaser: "রাজপ্রাসাদ আর নদীর পথ পেরিয়ে ভেলুয়ার নাম টেনে নেয় এক সওদাগরকে।"
 ---
 
 

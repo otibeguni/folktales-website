@@ -99,6 +99,7 @@ const StoryList = ({
 
       const searchableText = [
         story.frontmatter.title,
+        story.frontmatter.teaser,
         story.frontmatter.slug,
         story.frontmatter.category ?? '',
       ]

@@ -3,6 +3,7 @@ title: Konchar Mulluk - The land of the tiny women
 title_bn: কোঁচার মুল্লুক
 url_slug: konchar-mulluk-the-land-of-the-tiny-women
 language: en
+teaser: "A young traveller returns from a place no one in his village can quite believe."
 ---
 
 

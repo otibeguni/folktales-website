@@ -2,6 +2,7 @@
 title: কোঁচার মুল্লুক
 url_slug: konchar-mulluk-the-land-of-the-tiny-women
 language: bn
+teaser: "অদ্ভুত এক দেশ ঘুরে ফিরেছে গ্রামের যুবক। তার কথা কেউ বিশ্বাস করবে?"
 ---
 
 

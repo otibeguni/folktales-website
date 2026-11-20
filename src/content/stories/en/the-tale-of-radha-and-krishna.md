@@ -3,6 +3,7 @@ title: The tale of Radha and Krishna
 title_bn: শ্রীকৃষ্ণকীর্তন
 url_slug: the-tale-of-radha-and-krishna
 language: en
+teaser: "Earthly rules cannot quiet the music between Radha and Krishna."
 ---
 
 

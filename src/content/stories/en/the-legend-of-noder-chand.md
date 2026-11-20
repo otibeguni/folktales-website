@@ -3,6 +3,7 @@ title: The legend of Noder Chand
 title_bn: নদের চাদের আখ্যান
 url_slug: the-legend-of-noder-chand
 language: en
+teaser: "A fisherman's child grows up beside the Madhumati. The river has plans of its own."
 ---
 
 

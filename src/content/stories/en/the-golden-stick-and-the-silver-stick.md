@@ -2,6 +2,7 @@
 title: The Golden Stick and the Silver Stick
 url_slug: the-golden-stick-and-the-silver-stick
 language: en
+teaser: "Four idle friends ride out together. Two shining sticks wait somewhere along the way."
 ---
 
 
