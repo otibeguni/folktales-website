@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Search from 'astro-pagefind/components/Search';
+import HomepageSearch from '@/components/HomepageSearch.astro';
 import HomepageMasonry from '@/components/HomepageMasonry';
 import HomepageEditor from '@/components/HomepageEditor';
 import homepageConfig from '@/data/homepage-tiles.json';
@@ -28,7 +28,7 @@ const isDev = import.meta.env.DEV;
       </div>
 
       <div>
-        <Search id="search" className="pagefind-ui mb-8" uiOptions={{ showImages: false }} />
+        <HomepageSearch />
       </div>
     </section>
 

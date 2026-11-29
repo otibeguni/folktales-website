@@ -1,0 +1,252 @@
+---
+const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
+---
+
+<div id="home-search" class="home-search" data-bundle-path={bundlePath}>
+  <form class="home-search__form" role="search" aria-label="Search this site">
+    <label class="sr-only" for="home-search-input">Search this site</label>
+    <svg class="home-search__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8" />
+      <path d="m15.5 15.5 4.6 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+    <input id="home-search-input" type="search" placeholder="Search stories, topics, books…" autocomplete="off" />
+    <button class="home-search__clear" type="button" hidden>Clear</button>
+  </form>
+  <div class="home-search__results" hidden>
+    <p class="home-search__status" role="status" aria-live="polite"></p>
+    <ol class="home-search__list"></ol>
+    <button class="home-search__more" type="button" hidden>Show more results</button>
+  </div>
+</div>
+
+<script>
+  import searchAliases from '@/data/search-aliases.json';
+
+  type SearchResult = {
+    url: string;
+    excerpt?: string;
+    meta: { title?: string; summary?: string };
+  };
+  type SearchHit = { id: string; data: () => Promise<SearchResult> };
+  type DisplayHit = { hit: SearchHit; result?: SearchResult; index: number };
+  type Pagefind = {
+    search: (query: string) => Promise<{ results: SearchHit[] }>;
+  };
+
+  const PAGE_SIZE = 5;
+  const contentTypes: Record<string, string> = {
+    stories: 'Story',
+    topics: 'Topic',
+    books: 'Book',
+    blog: 'Article',
+    'mazar-traditions': 'Mazar tradition',
+    'source-texts': 'Source text',
+    publications: 'Publication',
+    experiences: 'Experience',
+    'vintage-illustrations': 'Illustration',
+  };
+
+  function termPattern(term: string): RegExp {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'iu');
+  }
+
+  function getSearchPlan(query: string): { queries: string[]; aliases: string[] } {
+    const normalizedQuery = query.normalize('NFC');
+    for (const group of searchAliases) {
+      const terms = [group.term, ...group.aliases];
+      for (const term of terms) {
+        const pattern = termPattern(term);
+        if (!pattern.test(normalizedQuery)) continue;
+        return {
+          queries: [...new Set(terms.map((variant) =>
+            normalizedQuery.replace(pattern, (_match, prefix: string) => `${prefix}${variant}`)
+          ))],
+          aliases: terms,
+        };
+      }
+    }
+    return { queries: [normalizedQuery], aliases: [] };
+  }
+
+  function titleMatchRank(title: string, queries: string[], aliases: string[]): number {
+    const normalizedTitle = title.normalize('NFC');
+    if (queries.some((term) => termPattern(term).test(normalizedTitle))) return 0;
+    if (aliases.some((term) => termPattern(term).test(normalizedTitle))) return 1;
+    return 2;
+  }
+
+  function getContentType(url: string): string {
+    const [, first, second] = new URL(url, window.location.origin).pathname.split('/');
+    return contentTypes[first === 'bn' ? second : first] ?? 'Page';
+  }
+
+  function initHomepageSearch() {
+    const root = document.querySelector<HTMLElement>('#home-search');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+
+    const form = root.querySelector<HTMLFormElement>('form')!;
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    const clear = root.querySelector<HTMLButtonElement>('.home-search__clear')!;
+    const panel = root.querySelector<HTMLElement>('.home-search__results')!;
+    const status = root.querySelector<HTMLElement>('.home-search__status')!;
+    const list = root.querySelector<HTMLOListElement>('.home-search__list')!;
+    const more = root.querySelector<HTMLButtonElement>('.home-search__more')!;
+    let pagefind: Promise<Pagefind> | undefined;
+    let hits: DisplayHit[] = [];
+    let shown = 0;
+    let request = 0;
+    let timer: number | undefined;
+
+    function reset() {
+      hits = [];
+      shown = 0;
+      list.replaceChildren();
+      more.hidden = true;
+    }
+
+    async function showMore() {
+      const currentRequest = request;
+      const next = hits.slice(shown, shown + PAGE_SIZE);
+      more.disabled = true;
+      try {
+        const results = await Promise.all(next.map(({ hit, result }) => result ?? hit.data()));
+        if (currentRequest !== request) return;
+        for (const result of results) {
+          const item = document.createElement('li');
+          item.className = 'home-search__item';
+
+          const type = document.createElement('span');
+          type.className = 'home-search__type';
+          type.textContent = getContentType(result.url);
+
+          const heading = document.createElement('h2');
+          heading.className = 'home-search__title';
+          const link = document.createElement('a');
+          link.href = result.url;
+          link.textContent = result.meta.title || 'Untitled page';
+          heading.append(link);
+
+          const summary = document.createElement('p');
+          summary.className = 'home-search__summary';
+          if (result.meta.summary) {
+            summary.textContent = result.meta.summary;
+          } else if (result.excerpt) {
+            // Pagefind encodes document text and only adds safe <mark> highlights.
+            summary.innerHTML = result.excerpt;
+          }
+
+          item.append(type, heading);
+          if (summary.textContent?.trim()) item.append(summary);
+          list.append(item);
+        }
+        shown += results.length;
+        more.hidden = shown >= hits.length;
+      } catch (error) {
+        console.error('Could not load search results', error);
+        status.textContent = 'Search results could not load. Try again.';
+      } finally {
+        more.disabled = false;
+      }
+    }
+
+    async function search() {
+      const query = input.value.trim();
+      const currentRequest = ++request;
+      clear.hidden = !query;
+      reset();
+      panel.hidden = !query;
+      if (!query) return;
+      status.textContent = `Searching for “${query}”…`;
+      try {
+        pagefind ??= import(/* @vite-ignore */ `${root.dataset.bundlePath}pagefind.js`) as Promise<Pagefind>;
+        const api = await pagefind;
+        const plan = getSearchPlan(query);
+        const responses = await Promise.all(plan.queries.map((term) => api.search(term)));
+        if (currentRequest !== request) return;
+        const uniqueHits = new Map<string, SearchHit>();
+        for (const response of responses) {
+          for (const hit of response.results) {
+            if (!uniqueHits.has(hit.id)) uniqueHits.set(hit.id, hit);
+          }
+        }
+        const orderedHits: DisplayHit[] = [...uniqueHits.values()].map((hit, index) => ({ hit, index }));
+        if (plan.aliases.length) {
+          await Promise.all(orderedHits.map(async (entry) => {
+            entry.result = await entry.hit.data();
+          }));
+          if (currentRequest !== request) return;
+          orderedHits.sort((left, right) =>
+            titleMatchRank(left.result?.meta.title ?? '', plan.queries, plan.aliases) -
+              titleMatchRank(right.result?.meta.title ?? '', plan.queries, plan.aliases) ||
+            left.index - right.index
+          );
+        }
+        hits = orderedHits;
+        status.textContent = hits.length
+          ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query}”`
+          : `No results for “${query}”. Try another word.`;
+        await showMore();
+      } catch (error) {
+        if (currentRequest !== request) return;
+        console.error('Search failed', error);
+        status.textContent = 'Search is unavailable. Please try again later.';
+      }
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    input.addEventListener('input', () => {
+      // Invalidate any in-flight result while the next query is being typed.
+      request++;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(search, 200);
+    });
+    clear.addEventListener('click', () => {
+      input.value = '';
+      window.clearTimeout(timer);
+      search();
+      input.focus();
+    });
+    more.addEventListener('click', showMore);
+  }
+
+  document.addEventListener('astro:page-load', initHomepageSearch);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomepageSearch);
+  } else {
+    initHomepageSearch();
+  }
+</script>
+
+<style is:global>
+  #home-search { max-width: 56rem; }
+  #home-search .home-search__form { position: relative; display: flex; align-items: center; }
+  #home-search .home-search__icon { position: absolute; left: 1.1rem; width: 1.2rem; height: 1.2rem; color: #64748b; pointer-events: none; }
+  #home-search input { width: 100%; height: 3.25rem; padding: 0 4rem 0 3rem; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; color: #0f172a; font: inherit; font-size: 1rem; }
+  #home-search input::placeholder { color: #64748b; opacity: 1; }
+  #home-search input:focus-visible { outline: 2px solid #7811a7; outline-offset: 2px; }
+  #home-search .home-search__clear { position: absolute; right: .7rem; padding: .5rem; border-radius: .25rem; color: #475569; font-size: .875rem; cursor: pointer; }
+  #home-search .home-search__clear:hover { color: #7811a7; }
+  #home-search .home-search__clear:focus-visible,
+  #home-search .home-search__more:focus-visible,
+  #home-search .home-search__title a:focus-visible { outline: 2px solid #7811a7; outline-offset: 3px; }
+  #home-search .home-search__results { margin-top: 1.5rem; }
+  #home-search .home-search__status { margin: 0 0 .75rem; color: #475569; font-size: .875rem; font-weight: 600; }
+  #home-search .home-search__list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  #home-search .home-search__item { padding: 1.15rem 1.25rem 1.2rem; border: 1px solid #dbe2ea; border-radius: .75rem; background: #fff; }
+  #home-search .home-search__item:hover { border-color: #a77abb; }
+  #home-search .home-search__type { display: inline-block; margin-bottom: .45rem; padding: .2rem .55rem; border-radius: .25rem; background: #f3e9f8; color: #68208b; font-size: .75rem; font-weight: 700; line-height: 1.3; }
+  #home-search .home-search__title { margin: 0; color: #0f172a; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+  #home-search .home-search__title a { color: inherit; text-decoration: none; }
+  #home-search .home-search__title a:hover { color: #7811a7; text-decoration: underline; text-underline-offset: .18em; }
+  #home-search .home-search__summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 70ch; margin: .45rem 0 0; color: #475569; font-size: .925rem; line-height: 1.6; }
+  #home-search mark { padding: 0 .1em; border-radius: .15rem; background: #fff1a3; color: #0f172a; }
+  #home-search .home-search__more { width: 100%; margin-top: 1rem; padding: .7rem 1rem; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; color: #7811a7; font-weight: 700; cursor: pointer; }
+  #home-search .home-search__more:hover { border-color: #7811a7; background: #faf6fc; }
+  #home-search .home-search__more:disabled { opacity: .55; cursor: wait; }
+  @media (max-width: 40rem) {
+    #home-search .home-search__item { padding: 1rem; }
+    #home-search .home-search__title { font-size: 1.05rem; }
+  }
+</style>

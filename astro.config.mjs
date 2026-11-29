@@ -24,7 +24,13 @@ if (useDevHttps && !hasTrustedDevCertificate) {
   );
 }
 
-const integrations = [react(), mdx(), sitemap(), pagefind()];
+const integrations = [
+  react(),
+  mdx(),
+  sitemap(),
+  // Keep both English and Bengali pages in the homepage's single search index.
+  pagefind({ indexConfig: { forceLanguage: "en" } }),
+];
 
 if (storyblokAccessToken) {
   integrations.push(

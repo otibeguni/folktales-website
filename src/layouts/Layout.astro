@@ -78,7 +78,11 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
     />
     <meta name="generator" content={Astro.generator} />
     <title>{metaTitle}</title>
-    <meta name="description" content={metaDescription} />
+    <meta
+      name="description"
+      content={metaDescription}
+      data-pagefind-meta={description ? "summary[content]" : undefined}
+    />
     {robots && <meta name="robots" content={robots} />}
     {schema && <Schema item={schema} />}
     {breadcrumbStructuredData && <Schema item={breadcrumbStructuredData} />}
