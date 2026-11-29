@@ -1,8 +1,16 @@
 ---
+import { getAllResources } from '@/utils/content';
+
 const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
+const resourceSearchIndex = (await getAllResources()).map(({ data }) => ({
+  title: data.title,
+  url: data.url,
+  type: data.type,
+  source: new URL(data.url).hostname.replace(/^www\./, ''),
+}));
 ---
 
-<div id="home-search" class="home-search" data-bundle-path={bundlePath}>
+<div id="home-search" class="home-search" data-bundle-path={bundlePath} data-resources={JSON.stringify(resourceSearchIndex)}>
   <form class="home-search__form" role="search" aria-label="Search this site">
     <label class="sr-only" for="home-search-input">Search this site</label>
     <svg class="home-search__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -24,11 +32,15 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
   type SearchResult = {
     url: string;
+    contentType?: string;
+    external?: boolean;
+    content?: string;
     excerpt?: string;
-    meta: { title?: string; summary?: string };
+    meta: { title?: string; title_bn?: string; summary?: string };
   };
   type SearchHit = { id: string; data: () => Promise<SearchResult> };
-  type DisplayHit = { hit: SearchHit; result?: SearchResult; index: number };
+  type DisplayHit = { hit?: SearchHit; result?: SearchResult; index: number };
+  type ResourceSearchEntry = { title: string; url: string; type: string; source: string };
   type Pagefind = {
     search: (query: string) => Promise<{ results: SearchHit[] }>;
   };
@@ -51,6 +63,10 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
     return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}(?=$|[^\\p{L}\\p{N}])`, 'iu');
   }
 
+  function normalizeSearchText(value: string): string {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLocaleLowerCase();
+  }
+
   function getSearchPlan(query: string): { queries: string[]; aliases: string[] } {
     const normalizedQuery = query.normalize('NFC');
     for (const group of searchAliases) {
@@ -59,9 +75,12 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
         const pattern = termPattern(term);
         if (!pattern.test(normalizedQuery)) continue;
         return {
-          queries: [...new Set(terms.map((variant) =>
-            normalizedQuery.replace(pattern, (_match, prefix: string) => `${prefix}${variant}`)
-          ))],
+          queries: [...new Set([
+            normalizedQuery,
+            ...terms.map((variant) =>
+              normalizedQuery.replace(pattern, (_match, prefix: string) => `${prefix}${variant}`)
+            ),
+          ])],
           aliases: terms,
         };
       }
@@ -69,11 +88,16 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
     return { queries: [normalizedQuery], aliases: [] };
   }
 
-  function titleMatchRank(title: string, queries: string[], aliases: string[]): number {
-    const normalizedTitle = title.normalize('NFC');
-    if (queries.some((term) => termPattern(term).test(normalizedTitle))) return 0;
-    if (aliases.some((term) => termPattern(term).test(normalizedTitle))) return 1;
-    return 2;
+  function titleMatchRank(titles: string[], queries: string[], aliases: string[]): number {
+    const normalizedTitles = titles.map(normalizeSearchText);
+    const normalizedQueries = queries.map(normalizeSearchText);
+    const normalizedAliases = aliases.map(normalizeSearchText);
+    if (normalizedTitles.some((title) => normalizedQueries.some((term) =>
+      title.trim() === term.trim()
+    ))) return 0;
+    if (normalizedTitles.some((title) => normalizedQueries.some((term) => termPattern(term).test(title)))) return 1;
+    if (normalizedTitles.some((title) => normalizedAliases.some((term) => termPattern(term).test(title)))) return 2;
+    return 3;
   }
 
   function getContentType(url: string): string {
@@ -81,10 +105,61 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
     return contentTypes[first === 'bn' ? second : first] ?? 'Page';
   }
 
+  function resourceMatches(resource: ResourceSearchEntry, queries: string[]): boolean {
+    const searchable = [resource.title, resource.type, resource.source]
+      .map(normalizeSearchText);
+    return queries.some((query) =>
+      searchable.some((value) => value.includes(normalizeSearchText(query)))
+    );
+  }
+
+  function appendMatchedExcerpt(target: HTMLElement, excerpt: string) {
+    const template = document.createElement('template');
+    // Pagefind escapes story text and uses <mark> for matching words.
+    template.innerHTML = excerpt;
+    const fullText = template.content.textContent ?? '';
+    const marks = [...template.content.querySelectorAll('mark')].map((mark) => {
+      const preceding = document.createRange();
+      preceding.selectNodeContents(template.content);
+      preceding.setEndBefore(mark);
+      const start = preceding.toString().length;
+      return { start, end: start + (mark.textContent?.length ?? 0) };
+    });
+    if (!marks.length) return;
+
+    let start = Math.max(0, marks[0].start - 28);
+    if (start > 0) {
+      const wordBoundary = fullText.indexOf(' ', start);
+      if (wordBoundary !== -1 && wordBoundary < marks[0].start) start = wordBoundary + 1;
+    }
+    while (start < marks[0].start && /\s/.test(fullText[start])) start++;
+    let end = Math.min(fullText.length, marks[0].end + 120);
+    if (end < fullText.length) {
+      const wordBoundary = fullText.lastIndexOf(' ', end);
+      if (wordBoundary > marks[0].end) end = wordBoundary;
+    }
+    let cursor = start;
+    target.append('… ');
+    for (const mark of marks) {
+      if (mark.start >= end) break;
+      if (mark.end <= start) continue;
+      const markedStart = Math.max(cursor, mark.start);
+      const markedEnd = Math.min(end, mark.end);
+      target.append(fullText.slice(cursor, markedStart));
+      const highlight = document.createElement('mark');
+      highlight.textContent = fullText.slice(markedStart, markedEnd);
+      target.append(highlight);
+      cursor = markedEnd;
+    }
+    target.append(fullText.slice(cursor, end));
+    if (end < fullText.length) target.append('…');
+  }
+
   function initHomepageSearch() {
     const root = document.querySelector<HTMLElement>('#home-search');
     if (!root || root.dataset.initialized) return;
     root.dataset.initialized = 'true';
+    const resources = JSON.parse(root.dataset.resources ?? '[]') as ResourceSearchEntry[];
 
     const form = root.querySelector<HTMLFormElement>('form')!;
     const input = root.querySelector<HTMLInputElement>('input')!;
@@ -98,10 +173,12 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
     let shown = 0;
     let request = 0;
     let timer: number | undefined;
+    let activePlan: ReturnType<typeof getSearchPlan> | undefined;
 
     function reset() {
       hits = [];
       shown = 0;
+      activePlan = undefined;
       list.replaceChildren();
       more.hidden = true;
     }
@@ -111,7 +188,7 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
       const next = hits.slice(shown, shown + PAGE_SIZE);
       more.disabled = true;
       try {
-        const results = await Promise.all(next.map(({ hit, result }) => result ?? hit.data()));
+        const results = await Promise.all(next.map(({ hit, result }) => result ?? hit!.data()));
         if (currentRequest !== request) return;
         for (const result of results) {
           const item = document.createElement('li');
@@ -119,18 +196,43 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
           const type = document.createElement('span');
           type.className = 'home-search__type';
-          type.textContent = getContentType(result.url);
+          type.textContent = result.contentType ?? getContentType(result.url);
 
           const heading = document.createElement('h2');
           heading.className = 'home-search__title';
           const link = document.createElement('a');
           link.href = result.url;
           link.textContent = result.meta.title || 'Untitled page';
+          if (result.external) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
           heading.append(link);
 
           const summary = document.createElement('p');
           summary.className = 'home-search__summary';
-          if (result.meta.summary) {
+          const isStory = !result.external && getContentType(result.url) === 'Story';
+          const isTitleMatch = activePlan && titleMatchRank(
+              [result.meta.title ?? '', result.meta.title_bn ?? ''],
+              activePlan.queries,
+              activePlan.aliases,
+            ) < 3;
+          const isStoryBodyMatch = isStory && !isTitleMatch &&
+            /<mark(?:\s[^>]*)?>/i.test(result.excerpt ?? '');
+          if (isStoryBodyMatch) {
+            appendMatchedExcerpt(summary, result.excerpt!);
+          } else if (isStory && isTitleMatch && result.content) {
+            const title = result.meta.title?.trim() ?? '';
+            const content = result.content.trim();
+            const storyLead = title && content.startsWith(title)
+              ? content.slice(title.length).trimStart()
+              : content;
+            const preview = storyLead.slice(0, 180);
+            const wordBoundary = preview.lastIndexOf(' ');
+            summary.textContent = storyLead.length > preview.length && wordBoundary > 100
+              ? `${preview.slice(0, wordBoundary)}…`
+              : preview;
+          } else if (result.meta.summary) {
             summary.textContent = result.meta.summary;
           } else if (result.excerpt) {
             // Pagefind encodes document text and only adds safe <mark> highlights.
@@ -138,6 +240,13 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
           }
 
           item.append(type, heading);
+          if (result.meta.title_bn) {
+            const bengaliTitle = document.createElement('p');
+            bengaliTitle.className = 'home-search__alternate';
+            bengaliTitle.lang = 'bn';
+            bengaliTitle.textContent = result.meta.title_bn;
+            item.append(bengaliTitle);
+          }
           if (summary.textContent?.trim()) item.append(summary);
           list.append(item);
         }
@@ -172,17 +281,31 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
           }
         }
         const orderedHits: DisplayHit[] = [...uniqueHits.values()].map((hit, index) => ({ hit, index }));
-        if (plan.aliases.length) {
-          await Promise.all(orderedHits.map(async (entry) => {
-            entry.result = await entry.hit.data();
-          }));
-          if (currentRequest !== request) return;
-          orderedHits.sort((left, right) =>
-            titleMatchRank(left.result?.meta.title ?? '', plan.queries, plan.aliases) -
-              titleMatchRank(right.result?.meta.title ?? '', plan.queries, plan.aliases) ||
-            left.index - right.index
-          );
+        await Promise.all(orderedHits.map(async (entry) => {
+          entry.result = await entry.hit!.data();
+        }));
+        if (currentRequest !== request) return;
+        for (const resource of resources) {
+          if (!resourceMatches(resource, plan.queries)) continue;
+          orderedHits.push({
+            index: orderedHits.length,
+            result: {
+              url: resource.url,
+              external: true,
+              contentType: resource.type === 'video' ? 'Video resource' : 'Website resource',
+              meta: {
+                title: resource.title,
+                summary: `External link · ${resource.source}`,
+              },
+            },
+          });
         }
+        orderedHits.sort((left, right) =>
+          titleMatchRank([left.result?.meta.title ?? '', left.result?.meta.title_bn ?? ''], plan.queries, plan.aliases) -
+            titleMatchRank([right.result?.meta.title ?? '', right.result?.meta.title_bn ?? ''], plan.queries, plan.aliases) ||
+          left.index - right.index
+        );
+        activePlan = plan;
         hits = orderedHits;
         status.textContent = hits.length
           ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query}”`
@@ -240,6 +363,7 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
   #home-search .home-search__title { margin: 0; color: #0f172a; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
   #home-search .home-search__title a { color: inherit; text-decoration: none; }
   #home-search .home-search__title a:hover { color: #7811a7; text-decoration: underline; text-underline-offset: .18em; }
+  #home-search .home-search__alternate { margin: .2rem 0 0; color: #334155; font-size: 1rem; font-weight: 500; line-height: 1.5; }
   #home-search .home-search__summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 70ch; margin: .45rem 0 0; color: #475569; font-size: .925rem; line-height: 1.6; }
   #home-search mark { padding: 0 .1em; border-radius: .15rem; background: #fff1a3; color: #0f172a; }
   #home-search .home-search__more { width: 100%; margin-top: 1rem; padding: .7rem 1rem; border: 1px solid #cbd5e1; border-radius: .5rem; background: #fff; color: #7811a7; font-weight: 700; cursor: pointer; }

@@ -221,13 +221,14 @@ const availableResourceOptions = [...allResources]
 <Layout
   title={`${story.data.title} - Stories | Otibeguni `}
   description={resolvedStory.data.teaser}
+  pagefindSummary={false}
   schema={schemaData}
   lang="en"
   canonicalUrl={canonicalUrl}
   alternateLinks={alternateLinks}
   breadcrumbs={breadcrumbs}
 >
-  <main class="pb-8 pt-2 md:pb-12 md:pt-3" data-pagefind-body>
+  <main class="pb-8 pt-2 md:pb-12 md:pt-3">
     <div class="w-full">
       <article>
         <StoryHeader story={{ ...resolvedStory.data, slug: storyRouteSlug }}>
@@ -252,7 +253,7 @@ const availableResourceOptions = [...allResources]
           />
         </StoryHeader>
 
-        <ArticleBody>
+        <ArticleBody indexForSearch>
           <Content />
         </ArticleBody>
 

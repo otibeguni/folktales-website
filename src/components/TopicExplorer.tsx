@@ -172,7 +172,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         return false;
       }
 
-      const searchableText = [node.label, node.slug].join(' ').toLowerCase();
+      const searchableText = [node.label, node.itemBn, node.slug].join(' ').toLowerCase();
       return searchableText.includes(normalizedSearchQuery);
     })
     .slice(0, 8);
@@ -594,6 +594,11 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                         <span className="font-medium leading-snug text-slate-900">
                           {node.label}
                         </span>
+                        {node.itemBn && (
+                          <span lang="bn" className="text-sm leading-snug text-slate-700">
+                            {node.itemBn}
+                          </span>
+                        )}
                         <span className="text-sm text-slate-500">
                           {entityLabels[node.type]}
                         </span>
@@ -694,6 +699,11 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                     <h3 className="mt-1 text-lg font-semibold leading-snug text-slate-900">
                       {selectedNode.label}
                     </h3>
+                    {selectedNode.itemBn && (
+                      <p lang="bn" className="mt-1 text-base leading-snug text-slate-700">
+                        {selectedNode.itemBn}
+                      </p>
+                    )}
                   </div>
                   <button
                     type="button"

@@ -10,6 +10,7 @@ interface Props {
   schema?: object | null;
   title?: string | null;
   description?: string | null;
+  pagefindSummary?: boolean;
   lang?: string;
   robots?: string | null;
   canonicalUrl?: string;
@@ -22,6 +23,7 @@ const {
   schema = null,
   title = null,
   description = null,
+  pagefindSummary = true,
   lang = "en",
   robots = null,
   canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site),
@@ -81,7 +83,7 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
     <meta
       name="description"
       content={metaDescription}
-      data-pagefind-meta={description ? "summary[content]" : undefined}
+      data-pagefind-meta={description && pagefindSummary ? "summary[content]" : undefined}
     />
     {robots && <meta name="robots" content={robots} />}
     {schema && <Schema item={schema} />}

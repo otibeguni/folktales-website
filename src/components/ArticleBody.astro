@@ -1,9 +1,10 @@
 ---
 // src/components/story/ArticleBody.astro
 // This is a simple wrapper to ensure consistent styling for the article content.
+const { indexForSearch = false } = Astro.props;
 ---
 
-<div class="prose article-content mt-8 flex-1" data-story-body>
+<div class="prose article-content mt-8 flex-1" data-story-body data-pagefind-body={indexForSearch ? '' : undefined}>
   <style>
     /* You can add global prose styles here or in a global stylesheet */
     .prose p {
