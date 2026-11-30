@@ -161,18 +161,18 @@ function ComicReader({ comic }: ComicReaderProps) {
 
   if (!activePanel || !activePage) {
     return (
-      <div className="rounded-[2rem] border border-slate-200 bg-white px-6 py-12 text-center text-sm text-slate-600 shadow-sm">
+      <div className="rounded-[2rem] border border-line bg-panel px-6 py-12 text-center text-sm text-muted shadow-sm">
         No panel metadata is available for this comic yet.
       </div>
     );
   }
 
   return (
-    <section className="overflow-hidden rounded-[2rem] border border-slate-200 bg-[#081224] text-white shadow-[0_30px_80px_-45px_rgba(8,18,36,0.95)]">
+    <section className="overflow-hidden rounded-[2rem] border border-line bg-panel text-white shadow-[0_30px_80px_-45px_rgba(0,0,0,0.95)]">
       <div className="px-4 py-4 sm:px-6 sm:py-6">
         <div
           ref={frameRef}
-          className="relative flex h-[58vh] min-h-[360px] items-center justify-center overflow-hidden rounded-[1.75rem] bg-[#020817] sm:h-[72vh] sm:min-h-[520px]"
+          className="relative flex h-[58vh] min-h-[360px] items-center justify-center overflow-hidden rounded-[1.75rem] bg-canvas sm:h-[72vh] sm:min-h-[520px]"
           onTouchStart={(event) => {
             const touch = event.changedTouches[0];
 
@@ -219,7 +219,7 @@ function ComicReader({ comic }: ComicReaderProps) {
         <div className="flex gap-3">
           <button
             type="button"
-            className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:bg-white/20 disabled:text-slate-400"
+            className="rounded-full bg-panel px-5 py-3 text-sm font-semibold text-ink transition hover:bg-panel-raised disabled:cursor-not-allowed disabled:bg-panel/20 disabled:text-subtle"
             disabled={activeIndex <= 0}
             onClick={() => setActiveIndex((current) => Math.max(current - 1, 0))}
           >
@@ -227,7 +227,7 @@ function ComicReader({ comic }: ComicReaderProps) {
           </button>
           <button
             type="button"
-            className="rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+            className="rounded-full bg-brand-blue px-5 py-3 text-sm font-semibold text-ink transition hover:bg-brand-blue disabled:cursor-not-allowed disabled:bg-panel-raised disabled:text-subtle"
             disabled={activeIndex >= orderedPanels.length - 1}
             onClick={() => setActiveIndex((current) => Math.min(current + 1, orderedPanels.length - 1))}
           >
@@ -265,7 +265,7 @@ function PreviewViewport({
 
   return (
     <div
-      className="relative overflow-hidden rounded-[1.4rem] bg-[#020617]"
+      className="relative overflow-hidden rounded-[1.4rem] bg-canvas"
       style={{
         width: viewportWidth,
         height: viewportHeight,
@@ -302,7 +302,7 @@ function PreviewViewport({
             height: page.height,
           }}
         >
-          <path d={maskPath} fill="rgba(2, 6, 23, 0.88)" fillRule="evenodd" />
+          <path d={maskPath} fill="rgba(0, 0, 0, 0.88)" fillRule="evenodd" />
         </svg>
       </div>
     </div>

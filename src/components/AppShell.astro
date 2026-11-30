@@ -21,11 +21,11 @@ const {
 } = Astro.props as Props;
 ---
 
-<div class="min-h-screen bg-slate-100 text-slate-900 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]" data-site-shell>
+<div class="min-h-screen bg-canvas text-ink lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]" data-site-shell>
   <ZohoSignup />
 
   <div
-    class="site-sidebar-overlay fixed inset-0 z-40 bg-slate-950/45 opacity-0 transition-opacity duration-300 lg:hidden"
+    class="site-sidebar-overlay fixed inset-0 z-40 bg-canvas/45 opacity-0 transition-opacity duration-300 lg:hidden"
     data-sidebar-overlay
     data-sidebar-close
     aria-hidden="true"
@@ -36,7 +36,7 @@ const {
   <div class="relative flex min-h-screen min-w-0 flex-col">
     <SiteHeader />
 
-    <main class:list={["flex-1", fullBleed ? "min-w-0 bg-[#100a15]" : "px-4 pb-12 pt-4 sm:px-6 sm:pt-6 lg:px-10 lg:py-8"]}>
+    <main class:list={["flex-1 bg-canvas", fullBleed ? "min-w-0" : "px-4 pb-12 pt-4 sm:px-6 sm:pt-6 lg:px-10 lg:py-8"]}>
       <div class:list={["w-full", fullBleed ? "" : "mx-auto max-w-6xl"]}>
         {
           breadcrumbs.length > 0 && (

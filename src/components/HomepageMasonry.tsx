@@ -160,7 +160,7 @@ export default function HomepageMasonry({
 
   if (tiles.length === 0) {
     return (
-      <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/70 px-6 py-16 text-center text-slate-600">
+      <div className="rounded-[1.75rem] border border-dashed border-line bg-panel/70 px-6 py-16 text-center text-muted">
         No homepage tiles have been selected yet.
       </div>
     );

@@ -8,14 +8,14 @@ const { related_books } = Astro.props;
   <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
     {
       related_books.map((book: SourceItemAlt) => (
-        <div class="card bg-base-100 card-md no-underline shadow-sm transition hover:scale-105">
+        <div class="card border border-line bg-panel card-md no-underline shadow-sm transition hover:scale-105">
           <div class="card-body">
             <div class="flex flex-col gap-4">
-              <div class="prose-gray flex flex-col">
+              <div class="text-ink flex flex-col">
                 <span class="text-xs font-bold">Source</span>
                 {book.name || "-"}
               </div>
-              <div class="prose-gray flex flex-col">
+              <div class="text-ink flex flex-col">
                 <span class="text-xs font-bold">Author</span>
                 {book.author || "-"}
               </div>

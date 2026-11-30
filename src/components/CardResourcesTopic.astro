@@ -19,10 +19,10 @@ const websiteIcon = icon({ prefix: "fas", iconName: faGlobe.iconName });
       related_resources.map((resource: ResourceItemAlt) => (
         <a
           href={resource.url}
-          class="card bg-base-100 card-md no-underline shadow-sm transition hover:scale-105"
+          class="card border border-line bg-panel card-md no-underline shadow-sm transition hover:scale-105"
         >
           <div class="card-body">
-            <div class="prose-gray flex items-center gap-3 leading-tight">
+            <div class="text-ink flex items-center gap-3 leading-tight">
               {resource.type.toLowerCase() === "image" && (
                 <Fragment set:html={imageIcon.html} />
               )}

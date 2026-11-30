@@ -78,7 +78,7 @@ const TopicList = ({
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
             {labels.pageTitle}
           </h1>
-          <p className="max-w-3xl text-base text-slate-600 md:text-lg">
+          <p className="max-w-3xl text-base text-muted md:text-lg">
             {labels.pageDescription}
           </p>
         </div>
@@ -88,7 +88,7 @@ const TopicList = ({
             <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
                 <h2 className="text-xl font-semibold">{labels.browseLabel}</h2>
-                <p className="text-sm text-slate-600 md:text-base">
+                <p className="text-sm text-muted md:text-base">
                   {filteredTopics.length} {labels.resultsLabel}
                 </p>
               </div>
@@ -104,7 +104,7 @@ const TopicList = ({
 
             <div className="flex flex-col gap-4">
               <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-slate-700">
+                <span className="mb-2 text-sm font-medium text-muted">
                   {labels.searchLabel}
                 </span>
                 <input
@@ -120,7 +120,7 @@ const TopicList = ({
               </label>
 
               <fieldset className="flex flex-col gap-2">
-                <legend className="mb-2 text-sm font-medium text-slate-700">{labels.categoryLabel}</legend>
+                <legend className="mb-2 text-sm font-medium text-muted">{labels.categoryLabel}</legend>
                 <div className="flex flex-wrap gap-2">
                   {['', ...categories].map((category) => {
                     const isSelected = selectedCategory === category;
@@ -148,11 +148,11 @@ const TopicList = ({
               </fieldset>
 
               {!selectedCategory && (
-                <p className="text-sm text-slate-500">{labels.chooseCategoryForSubtypesLabel}</p>
+                <p className="text-sm text-subtle">{labels.chooseCategoryForSubtypesLabel}</p>
               )}
               {selectedCategory && subtypes.length > 0 && (
                 <fieldset className="flex flex-col gap-2">
-                  <legend className="mb-2 text-sm font-medium text-slate-700">{labels.subtypeLabel}</legend>
+                  <legend className="mb-2 text-sm font-medium text-muted">{labels.subtypeLabel}</legend>
                   <div className="flex flex-wrap gap-2">
                     {['', ...subtypes].map((subtype) => {
                       const isSelected = selectedSubtype === subtype;
@@ -180,7 +180,7 @@ const TopicList = ({
               )}
             </div>
 
-            <p className="text-sm text-slate-500">{labels.searchHelperText}</p>
+            <p className="text-sm text-subtle">{labels.searchHelperText}</p>
           </div>
         </section>
       </div>

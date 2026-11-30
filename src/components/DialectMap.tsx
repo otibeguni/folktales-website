@@ -116,17 +116,17 @@ const DialectMap = ({ entries, labels }: Props) => {
   return (
     <>
       <section className="space-y-4">
-        <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4">
+        <div className="overflow-hidden rounded-[2rem] border border-line bg-panel shadow-sm">
+          <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
                 Dialect Map
               </p>
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-ink">
                 {entries.length} {labels.markerCountLabel}
               </h2>
             </div>
-            <p className="hidden max-w-sm text-right text-sm text-slate-500 md:block">
+            <p className="hidden max-w-sm text-right text-sm text-subtle md:block">
               {labels.panelPrompt}
             </p>
           </div>
@@ -144,11 +144,11 @@ const DialectMap = ({ entries, labels }: Props) => {
                   : "translate-y-4 opacity-0"
               }`}
             >
-              <div className="pointer-events-auto rounded-[1.5rem] border border-slate-200 bg-white/95 p-3 shadow-2xl shadow-slate-900/15 backdrop-blur">
+              <div className="pointer-events-auto rounded-[1.5rem] border border-line bg-panel/95 p-3 shadow-2xl shadow-black/15 backdrop-blur">
                 {selectedEntry ? (
-                  <div className="overflow-hidden rounded-[1.25rem] border border-slate-200 bg-slate-50">
-                    <div className="border-b border-slate-200 px-4 py-3">
-                      <p className="text-sm font-semibold tracking-tight text-slate-900">
+                  <div className="overflow-hidden rounded-[1.25rem] border border-line bg-panel">
+                    <div className="border-b border-line px-4 py-3">
+                      <p className="text-sm font-semibold tracking-tight text-ink">
                         {selectedEntry.name}
                       </p>
                     </div>
@@ -166,7 +166,7 @@ const DialectMap = ({ entries, labels }: Props) => {
                     />
                   </div>
                 ) : (
-                  <div className="flex items-center justify-center rounded-[1.25rem] border border-dashed border-slate-300 px-5 py-6 text-center text-sm leading-6 text-slate-500">
+                  <div className="flex items-center justify-center rounded-[1.25rem] border border-dashed border-line px-5 py-6 text-center text-sm leading-6 text-subtle">
                     {labels.panelPrompt}
                   </div>
                 )}
@@ -186,8 +186,8 @@ const DialectMap = ({ entries, labels }: Props) => {
         .dialect-map-shell .leaflet-tooltip.dialect-map-marker-label {
           border: 0;
           border-radius: 9999px;
-          background: rgba(15, 23, 42, 0.88);
-          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+          background: rgba(16, 10, 21, 0.96);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           color: #fff;
           font-size: 0.75rem;
           font-weight: 700;
@@ -197,7 +197,7 @@ const DialectMap = ({ entries, labels }: Props) => {
         }
 
         .dialect-map-shell .leaflet-tooltip-top.dialect-map-marker-label::before {
-          border-top-color: rgba(15, 23, 42, 0.88);
+          border-top-color: rgba(16, 10, 21, 0.96);
         }
 
         .dialect-audio-player.rhap_container {
@@ -208,14 +208,14 @@ const DialectMap = ({ entries, labels }: Props) => {
 
         .dialect-audio-player .rhap_main-controls-button,
         .dialect-audio-player .rhap_volume-button {
-          color: rgb(15 23 42);
+          color: #01abf2;
         }
 
         .dialect-audio-player .rhap_progress-filled,
         .dialect-audio-player .rhap_progress-indicator,
         .dialect-audio-player .rhap_volume-filled,
         .dialect-audio-player .rhap_volume-indicator {
-          background: rgb(15 23 42);
+          background: #01abf2;
         }
       `}</style>
     </>

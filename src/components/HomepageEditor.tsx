@@ -353,7 +353,7 @@ export default function HomepageEditor({
       {!isPreviewing && (
         <div className="mb-4 flex justify-end">
           <div
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-sm"
+            className="inline-flex items-center gap-1 rounded-xl border border-line bg-panel/95 p-1.5 shadow-sm"
             role="toolbar"
             aria-label="Homepage editor controls"
           >
@@ -429,7 +429,7 @@ export default function HomepageEditor({
       )}
 
       {!isPreviewing && drawerMode && (
-        <div className="fixed inset-0 z-[120] flex justify-end bg-slate-950/45" role="presentation">
+        <div className="fixed inset-0 z-[120] flex justify-end bg-canvas/45" role="presentation">
           <button
             type="button"
             className="absolute inset-0 cursor-default"
@@ -437,17 +437,17 @@ export default function HomepageEditor({
             onClick={() => setDrawerMode(null)}
           />
           <aside
-            className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-slate-200 bg-white shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-line bg-panel shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="homepage-editor-title"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-5 sm:px-7">
+            <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-7">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-600">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
                   Homepage editor
                 </p>
-                <h2 id="homepage-editor-title" className="mt-1 text-2xl font-bold text-slate-900">
+                <h2 id="homepage-editor-title" className="mt-1 text-2xl font-bold text-ink">
                   {drawerMode === "add" ? "Add a tile" : "Edit tile"}
                 </h2>
               </div>
@@ -462,9 +462,9 @@ export default function HomepageEditor({
 
             {drawerMode === "add" ? (
               <div className="flex min-h-0 flex-1 flex-col">
-                <div className="grid gap-3 border-b border-slate-200 px-5 py-4 sm:grid-cols-[1fr_12rem] sm:px-7">
+                <div className="grid gap-3 border-b border-line px-5 py-4 sm:grid-cols-[1fr_12rem] sm:px-7">
                   <label className="form-control">
-                    <span className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    <span className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
                       Search
                     </span>
                     <input
@@ -477,7 +477,7 @@ export default function HomepageEditor({
                     />
                   </label>
                   <label className="form-control">
-                    <span className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    <span className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
                       Type
                     </span>
                     <select
@@ -498,10 +498,10 @@ export default function HomepageEditor({
 
                 <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7">
                   {typeFilter === "illustration" && illustrationStatus === "loading" && (
-                    <p className="mb-4 text-sm text-slate-500">Loading illustrations…</p>
+                    <p className="mb-4 text-sm text-subtle">Loading illustrations…</p>
                   )}
                   {typeFilter === "illustration" && illustrationStatus === "error" && (
-                    <p className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                    <p className="mb-4 rounded-xl bg-brand-magenta/10 px-4 py-3 text-sm text-brand-magenta">
                       Illustrations could not be loaded. Other content remains available.
                     </p>
                   )}
@@ -510,38 +510,38 @@ export default function HomepageEditor({
                       <button
                         key={item.sourceKey}
                         type="button"
-                        className="flex w-full items-center gap-4 rounded-2xl border border-slate-200 p-3 text-left transition hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        className="flex w-full items-center gap-4 rounded-2xl border border-line p-3 text-left transition hover:border-line hover:bg-panel focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
                         onClick={() => addTile(item)}
                       >
-                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-panel-raised">
                           {item.image ? (
                             <img src={item.image} alt="" className="h-full w-full object-cover" loading="lazy" />
                           ) : (
-                            <div className="flex h-full items-center justify-center px-2 text-center text-[0.65rem] font-bold uppercase tracking-wide text-slate-400">
+                            <div className="flex h-full items-center justify-center px-2 text-center text-[0.65rem] font-bold uppercase tracking-wide text-subtle">
                               {item.typeLabel}
                             </div>
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[0.68rem] font-bold uppercase tracking-[0.13em] text-indigo-600">
+                          <div className="text-[0.68rem] font-bold uppercase tracking-[0.13em] text-brand-blue">
                             {item.typeLabel}{item.language ? ` · ${item.language.toUpperCase()}` : ""}
                           </div>
-                          <div className="mt-1 font-semibold leading-snug text-slate-900">{item.title}</div>
-                          <div className="mt-1 line-clamp-2 text-sm leading-5 text-slate-500">
+                          <div className="mt-1 font-semibold leading-snug text-ink">{item.title}</div>
+                          <div className="mt-1 line-clamp-2 text-sm leading-5 text-subtle">
                             {item.description}
                           </div>
                         </div>
-                        <span className="text-xl text-slate-400" aria-hidden="true">+</span>
+                        <span className="text-xl text-subtle" aria-hidden="true">+</span>
                       </button>
                     ))}
                     {availableCatalog.length === 0 && (
-                      <div className="rounded-2xl border border-dashed border-slate-300 px-5 py-10 text-center text-sm text-slate-500">
+                      <div className="rounded-2xl border border-dashed border-line px-5 py-10 text-center text-sm text-subtle">
                         No available content matches these filters.
                       </div>
                     )}
                   </div>
                   {availableCatalog.length === 100 && (
-                    <p className="mt-4 text-center text-xs text-slate-500">
+                    <p className="mt-4 text-center text-xs text-subtle">
                       Showing the first 100 matches. Refine the search to narrow the list.
                     </p>
                   )}
@@ -550,20 +550,20 @@ export default function HomepageEditor({
             ) : editingTile && editingResolvedTile ? (
               <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7">
                 <div className="space-y-6">
-                  <div className="rounded-2xl bg-slate-100 p-4">
-                    <div className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-600">
+                  <div className="rounded-2xl bg-panel-raised p-4">
+                    <div className="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
                       {editingResolvedTile.typeLabel}
                     </div>
-                    <div className="mt-1 font-semibold text-slate-900">
+                    <div className="mt-1 font-semibold text-ink">
                       {editingResolvedTile.defaultTitle}
                     </div>
-                    <div className="mt-1 break-all text-xs text-slate-500">
+                    <div className="mt-1 break-all text-xs text-subtle">
                       {editingResolvedTile.sourceKey}
                     </div>
                   </div>
 
                   <label className="form-control">
-                    <span className="mb-2 font-semibold text-slate-800">Title</span>
+                    <span className="mb-2 font-semibold text-ink">Title</span>
                     <input
                       type="text"
                       className="input input-bordered w-full"
@@ -581,7 +581,7 @@ export default function HomepageEditor({
                     {editingTile.titleOverride && (
                       <button
                         type="button"
-                        className="mt-2 self-start text-sm font-semibold text-indigo-700 hover:underline"
+                        className="mt-2 self-start text-sm font-semibold text-brand-blue hover:underline"
                         onClick={() => patchTile(editingTile.id, { titleOverride: undefined })}
                       >
                         Reset to content title
@@ -590,7 +590,7 @@ export default function HomepageEditor({
                   </label>
 
                   <label className="form-control">
-                    <span className="mb-2 font-semibold text-slate-800">Description</span>
+                    <span className="mb-2 font-semibold text-ink">Description</span>
                     <textarea
                       className="textarea textarea-bordered min-h-32 w-full leading-6"
                       value={editingResolvedTile.description}
@@ -607,7 +607,7 @@ export default function HomepageEditor({
                     {editingTile.descriptionOverride && (
                       <button
                         type="button"
-                        className="mt-2 self-start text-sm font-semibold text-indigo-700 hover:underline"
+                        className="mt-2 self-start text-sm font-semibold text-brand-blue hover:underline"
                         onClick={() => patchTile(editingTile.id, { descriptionOverride: undefined })}
                       >
                         Reset to content description
@@ -616,8 +616,8 @@ export default function HomepageEditor({
                   </label>
 
                   <div>
-                    <div className="font-semibold text-slate-800">Cover image</div>
-                    <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                    <div className="font-semibold text-ink">Cover image</div>
+                    <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-panel-raised">
                       {editingResolvedTile.image ? (
                         <img
                           src={editingResolvedTile.image}
@@ -625,7 +625,7 @@ export default function HomepageEditor({
                           className="aspect-[16/9] w-full object-cover"
                         />
                       ) : (
-                        <div className="flex aspect-[16/9] items-center justify-center text-sm text-slate-500">
+                        <div className="flex aspect-[16/9] items-center justify-center text-sm text-subtle">
                           This content has no default cover.
                         </div>
                       )}
@@ -654,7 +654,7 @@ export default function HomepageEditor({
                     {uploadMessage && (
                       <p
                         className={`mt-2 text-sm ${
-                          uploadStatus === "error" ? "text-red-700" : "text-emerald-700"
+                          uploadStatus === "error" ? "text-brand-magenta" : "text-emerald-700"
                         }`}
                         aria-live="polite"
                       >
@@ -663,7 +663,7 @@ export default function HomepageEditor({
                     )}
                   </div>
 
-                  <div className="border-t border-slate-200 pt-6">
+                  <div className="border-t border-line pt-6">
                     <button type="button" className="btn btn-error btn-outline" onClick={removeEditingTile}>
                       Remove tile
                     </button>
@@ -671,7 +671,7 @@ export default function HomepageEditor({
                 </div>
               </div>
             ) : (
-              <div className="p-7 text-sm text-slate-500">This tile is no longer available.</div>
+              <div className="p-7 text-sm text-subtle">This tile is no longer available.</div>
             )}
           </aside>
         </div>

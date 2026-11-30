@@ -11,15 +11,15 @@ const { currentPath = "/" } = Astro.props as Props;
 
 <aside
   id="site-sidebar"
-  class="site-sidebar sidebar-closed fixed inset-y-0 left-0 z-50 flex w-[18rem] max-w-[calc(100vw-2rem)] flex-col border-r border-slate-200 bg-white shadow-2xl shadow-slate-900/12 lg:sticky lg:top-0 lg:z-20 lg:h-screen lg:w-auto lg:max-w-none lg:shadow-none"
+  class="site-sidebar sidebar-closed fixed inset-y-0 left-0 z-50 flex w-[18rem] max-w-[calc(100vw-2rem)] flex-col border-r border-line bg-panel shadow-2xl shadow-black/30 lg:sticky lg:top-0 lg:z-20 lg:h-screen lg:w-auto lg:max-w-none lg:shadow-none"
   aria-hidden="true"
   data-sidebar-panel
   data-pagefind-ignore
 >
-  <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-4 sm:px-5">
+  <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-5">
     <a
       href={localizePath("/")}
-      class="site-sidebar-brand min-w-0 text-left text-lg font-semibold tracking-tight text-slate-900 no-underline"
+      class="site-sidebar-brand min-w-0 text-left text-lg font-semibold tracking-tight text-ink no-underline"
       style="visibility: hidden; pointer-events: none;"
     >
       Otibeguni
@@ -27,7 +27,7 @@ const { currentPath = "/" } = Astro.props as Props;
 
     <button
       type="button"
-      class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900"
+      class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-panel text-muted shadow-sm transition hover:border-line hover:bg-panel-raised hover:text-ink"
       aria-label="Close navigation menu"
       data-sidebar-close
     >
@@ -61,7 +61,7 @@ const { currentPath = "/" } = Astro.props as Props;
                 "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.97rem] font-medium no-underline transition",
                 isCurrent
                   ? "bg-primary text-primary-content shadow-sm"
-                  : "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
+                  : "text-muted hover:bg-panel-raised hover:text-ink",
               ]}
               data-sidebar-link
             >

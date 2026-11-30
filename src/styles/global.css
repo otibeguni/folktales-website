@@ -1,7 +1,83 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @plugin 'daisyui' {
-  themes: light --default;
+  themes: black --default;
+}
+
+@theme {
+  --color-canvas: #000000;
+  --color-panel: #100a15;
+  --color-panel-raised: #1b1022;
+  --color-line: #49354f;
+  --color-ink: #f7f2fa;
+  --color-muted: #d0bed7;
+  --color-subtle: #aa93b4;
+  --color-brand-blue: #01abf2;
+  --color-brand-yellow: #ffe306;
+  --color-brand-magenta: #fb2398;
+  --color-brand-purple: #7811a7;
+}
+
+:root {
+  color-scheme: dark;
+  --color-base-100: #000000;
+  --color-base-200: #100a15;
+  --color-base-300: #24182b;
+  --color-base-content: #f7f2fa;
+  --color-primary: #7811a7;
+  --color-primary-content: #ffffff;
+  --color-secondary: #fb2398;
+  --color-secondary-content: #170712;
+  --color-accent: #01abf2;
+  --color-accent-content: #06151c;
+  --color-neutral: #1b1022;
+  --color-neutral-content: #f7f2fa;
+  --color-info: #01abf2;
+  --color-info-content: #06151c;
+  --color-warning: #ffe306;
+  --color-warning-content: #1b1400;
+  --color-error: #fb2398;
+  --color-error-content: #170712;
+}
+
+html,
+body {
+  background: #000000;
+  color: #f7f2fa;
+}
+
+::selection {
+  background: #fb2398;
+  color: #170712;
+}
+
+:focus-visible {
+  outline-color: #ffe306;
+}
+
+.prose {
+  --tw-prose-body: #d0bed7;
+  --tw-prose-headings: #f7f2fa;
+  --tw-prose-lead: #d0bed7;
+  --tw-prose-links: #01abf2;
+  --tw-prose-bold: #f7f2fa;
+  --tw-prose-counters: #aa93b4;
+  --tw-prose-bullets: #aa93b4;
+  --tw-prose-hr: #49354f;
+  --tw-prose-quotes: #f7f2fa;
+  --tw-prose-quote-borders: #7811a7;
+  --tw-prose-captions: #d0bed7;
+  --tw-prose-code: #ffe306;
+  --tw-prose-pre-code: #f7f2fa;
+  --tw-prose-pre-bg: #100a15;
+  --tw-prose-th-borders: #49354f;
+  --tw-prose-td-borders: #49354f;
+}
+
+.badge-soft.badge-primary {
+  border-color: #49354f;
+  background: #1b1022;
+  color: #01abf2;
 }
 @utility prose {
   blockquote {

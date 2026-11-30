@@ -186,7 +186,7 @@ const MazarTraditionList = ({
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
             {labels.pageTitle}
           </h1>
-          <p className="max-w-3xl text-base text-slate-600 md:text-lg">
+          <p className="max-w-3xl text-base text-muted md:text-lg">
             {labels.pageDescription}
           </p>
         </div>
@@ -196,7 +196,7 @@ const MazarTraditionList = ({
             <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
                 <h2 className="text-xl font-semibold">{labels.browseLabel}</h2>
-                <p className="text-sm text-slate-600 md:text-base">
+                <p className="text-sm text-muted md:text-base">
                   {filteredTraditions.length} {labels.resultsLabel}
                 </p>
               </div>
@@ -216,7 +216,7 @@ const MazarTraditionList = ({
             </div>
 
             <label className="form-control w-full">
-              <span className="mb-2 text-sm font-medium text-slate-700">
+              <span className="mb-2 text-sm font-medium text-muted">
                 {labels.searchLabel}
               </span>
               <input
@@ -229,17 +229,17 @@ const MazarTraditionList = ({
                 className="input input-bordered w-full"
                 placeholder={labels.searchPlaceholder}
               />
-              <span className="mt-2 text-sm text-slate-500">
+              <span className="mt-2 text-sm text-subtle">
                 {labels.searchHelperText}
               </span>
             </label>
 
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium text-slate-700">
+                <p className="text-sm font-medium text-muted">
                   {labels.topicsLabel}
                 </p>
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-subtle">
                   {labels.topicHelperText}
                 </p>
               </div>
@@ -272,7 +272,7 @@ const MazarTraditionList = ({
                         <span className="font-medium leading-snug">
                           {topic.item}
                         </span>
-                        <span className="text-sm text-slate-600">
+                        <span className="text-sm text-muted">
                           {getTopicDisplayLabels(topic).join(' / ')}
                         </span>
                       </button>
@@ -280,7 +280,7 @@ const MazarTraditionList = ({
                   </div>
                 )}
                 {normalizedTopicQuery && topicSuggestions.length === 0 && (
-                  <div className="mt-2 text-sm text-slate-500">
+                  <div className="mt-2 text-sm text-subtle">
                     {labels.noMatchingTopicsLabel}
                   </div>
                 )}
@@ -318,7 +318,7 @@ const MazarTraditionList = ({
                 <h2 className="text-lg font-semibold leading-snug md:text-xl">
                   {tradition.title}
                 </h2>
-                <p className="mt-1 text-sm leading-6 text-slate-600 md:text-base">
+                <p className="mt-1 text-sm leading-6 text-muted md:text-base">
                   {tradition.summary}
                 </p>
               </div>

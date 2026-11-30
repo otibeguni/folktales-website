@@ -55,7 +55,7 @@ const BookListItem = ({ book }: { book: SourceItemAlt }) => {
       ) : (
         <div
           aria-hidden="true"
-          className="h-40 w-28 shrink-0 rounded-xl border border-dashed border-base-300 bg-slate-100"
+          className="h-40 w-28 shrink-0 rounded-xl border border-dashed border-base-300 bg-panel-raised"
         />
       )}
 
@@ -63,7 +63,7 @@ const BookListItem = ({ book }: { book: SourceItemAlt }) => {
         <h3 className="text-lg font-semibold leading-snug md:text-xl">
           {book.name}
         </h3>
-        <div className="mt-2 text-sm text-slate-600 md:text-base">
+        <div className="mt-2 text-sm text-muted md:text-base">
           {book.author ? `By ${book.author}` : 'Author unknown'}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -76,11 +76,11 @@ const BookListItem = ({ book }: { book: SourceItemAlt }) => {
             </span>
           )}
           {actionLabel ? (
-            <span className="badge badge-outline px-3 py-3 text-slate-700">
+            <span className="badge badge-outline px-3 py-3 text-muted">
               {actionLabel}
             </span>
           ) : (
-            <span className="text-sm text-slate-500">No external link available</span>
+            <span className="text-sm text-subtle">No external link available</span>
           )}
         </div>
       </div>

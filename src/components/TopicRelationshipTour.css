@@ -1,11 +1,11 @@
 .topic-relationship-tour {
-  --trt-accent: #7811a7;
-  --trt-ink: #253142;
-  --trt-muted: #667080;
-  --trt-border: #dfe3e9;
+  --trt-accent: #01abf2;
+  --trt-ink: #f7f2fa;
+  --trt-muted: #d0bed7;
+  --trt-border: #49354f;
   container-type: inline-size;
   color: var(--trt-ink);
-  background: #fff;
+  background: #100a15;
   border: 1px solid var(--trt-border);
   border-radius: 16px;
   overflow: hidden;
@@ -16,19 +16,19 @@
 .topic-relationship-tour .trt-graph { min-width: 0; display: grid; align-items: center; border-right: 1px solid var(--trt-border); }
 .topic-relationship-tour svg { display: block; max-width: 100%; }
 .topic-relationship-tour .trt-edge { stroke: var(--trt-accent); stroke-width: 1.8; }
-.topic-relationship-tour .trt-node rect { fill: #e3f3fb; stroke: #82c6e7; stroke-width: 2; transition: fill 800ms, stroke 800ms; }
+.topic-relationship-tour .trt-node rect { fill: #1b1022; stroke: #01abf2; stroke-width: 2; transition: fill 800ms, stroke 800ms; }
 .topic-relationship-tour .trt-node text { font-family: inherit; fill: var(--trt-ink); pointer-events: none; }
-.topic-relationship-tour .trt-node.is-root rect { fill: var(--trt-accent); stroke: var(--trt-accent); }
+.topic-relationship-tour .trt-node.is-root rect { fill: #7811a7; stroke: #ffe306; }
 .topic-relationship-tour .trt-node.is-root text { fill: #fff; font-weight: 500; }
 .topic-relationship-tour .trt-node:hover rect,
-.topic-relationship-tour .trt-node:focus-visible rect { stroke: #253142; stroke-width: 3; }
+.topic-relationship-tour .trt-node:focus-visible rect { stroke: #ffe306; stroke-width: 3; }
 .topic-relationship-tour .trt-reading { min-width: 0; align-self: center; padding: 20px 24px; overflow-wrap: anywhere; }
 .topic-relationship-tour .trt-category { color: var(--trt-muted); font-size: 14px; font-weight: 600; margin: 0 0 8px; }
 .topic-relationship-tour .trt-sentence { font-size: 23px; line-height: 1.85; letter-spacing: -.3px; margin: 0; animation: trt-reveal 650ms cubic-bezier(.22,.7,.16,1); }
-.topic-relationship-tour .trt-reading a { color: var(--trt-accent); text-decoration: underline; text-decoration-color: #7811a74d; text-underline-offset: 5px; }
+.topic-relationship-tour .trt-reading a { color: var(--trt-accent); text-decoration: underline; text-decoration-color: #01abf280; text-underline-offset: 5px; }
 .topic-relationship-tour .trt-reading a:hover { text-decoration-color: var(--trt-accent); }
 .topic-relationship-tour a:focus-visible,
-.topic-relationship-tour button:focus-visible { outline: 2px solid var(--trt-accent); outline-offset: 4px; }
+.topic-relationship-tour button:focus-visible { outline: 2px solid #ffe306; outline-offset: 4px; }
 .topic-relationship-tour .trt-controls { padding: 12px 20px 17px; border-top: 1px solid var(--trt-border); }
 .topic-relationship-tour .trt-steps { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
 .topic-relationship-tour button { font: inherit; cursor: pointer; }
@@ -36,10 +36,10 @@
 .topic-relationship-tour .trt-track { display: block; height: 3px; background: var(--trt-border); overflow: hidden; border-radius: 2px; margin-bottom: 6px; }
 .topic-relationship-tour .trt-track > span { display: block; height: 100%; background: var(--trt-accent); }
 .topic-relationship-tour .trt-step.is-current { color: var(--trt-accent); }
-.topic-relationship-tour .trt-step.is-current .trt-track { background: #7811a73b; }
+.topic-relationship-tour .trt-step.is-current .trt-track { background: #01abf244; }
 .topic-relationship-tour .trt-playback { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .topic-relationship-tour .trt-control { min-width: 44px; min-height: 44px; border: 1px solid var(--trt-border); border-radius: 7px; background: transparent; padding: 8px 12px; font-size: 12px; color: var(--trt-ink); }
-.topic-relationship-tour .trt-play { background: var(--trt-accent); border-color: var(--trt-accent); color: #fff; min-width: 95px; }
+.topic-relationship-tour .trt-play { background: #7811a7; border-color: #7811a7; color: #fff; min-width: 95px; }
 .topic-relationship-tour button:disabled { opacity: .35; cursor: default; }
 .topic-relationship-tour .trt-count { font: 11px ui-monospace, monospace; color: var(--trt-muted); margin-left: 8px; }
 @keyframes trt-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }

@@ -15,12 +15,12 @@ const TopicListItem = ({ topic }: { topic: WikidataItemAlt }) => {
           {topic.item}
         </h2>
         {topic.item_bn && (
-          <p lang="bn" className="mt-1 text-base font-medium leading-snug text-slate-700">
+          <p lang="bn" className="mt-1 text-base font-medium leading-snug text-muted">
             {topic.item_bn}
           </p>
         )}
         {description && (
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 md:text-base">
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted md:text-base">
             {description}
           </p>
         )}

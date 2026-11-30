@@ -202,8 +202,8 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
       {
         selector: 'node',
         style: {
-          'background-color': '#0f172a',
-          'border-color': '#ffffff',
+          'background-color': '#1b1022',
+          'border-color': '#49354f',
           'border-width': 2,
           height: 18,
           label: '',
@@ -219,10 +219,10 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
           'background-color': '#01abf2',
           height: 28,
           label: 'data(label)',
-          color: '#0f172a',
+          color: '#f7f2fa',
           'font-size': 10,
           'font-weight': 700,
-          'text-background-color': '#ffffff',
+          'text-background-color': '#1b1022',
           'text-background-opacity': 0.92,
           'text-background-padding': '3px',
           'text-background-shape': 'roundrectangle',
@@ -236,12 +236,12 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         selector: 'node[nodeType = "story"]',
         style: {
           'background-color': '#ffe306',
-          color: '#0f172a',
+          color: '#f7f2fa',
           'font-size': 9,
           'font-weight': 600,
           label: 'data(label)',
           shape: 'round-rectangle',
-          'text-background-color': '#ffffff',
+          'text-background-color': '#1b1022',
           'text-background-opacity': 0.9,
           'text-background-padding': '2px',
           'text-background-shape': 'roundrectangle',
@@ -254,12 +254,12 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         selector: 'node[nodeType = "resource"]',
         style: {
           'background-color': '#fb2398',
-          color: '#0f172a',
+          color: '#f7f2fa',
           'font-size': 9,
           'font-weight': 600,
           label: 'data(label)',
           shape: 'diamond',
-          'text-background-color': '#ffffff',
+          'text-background-color': '#1b1022',
           'text-background-opacity': 0.9,
           'text-background-padding': '2px',
           'text-background-shape': 'roundrectangle',
@@ -272,12 +272,12 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         selector: 'node[nodeType = "book"]',
         style: {
           'background-color': '#7811a7',
-          color: '#0f172a',
+          color: '#f7f2fa',
           'font-size': 9,
           'font-weight': 600,
           label: 'data(label)',
           shape: 'rectangle',
-          'text-background-color': '#ffffff',
+          'text-background-color': '#1b1022',
           'text-background-opacity': 0.9,
           'text-background-padding': '2px',
           'text-background-shape': 'roundrectangle',
@@ -290,7 +290,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         selector: 'edge',
         style: {
           'curve-style': 'bezier',
-          'line-color': '#cbd5e1',
+          'line-color': '#49354f',
           opacity: 0.85,
           'target-arrow-shape': 'none',
           width: 1.8,
@@ -299,13 +299,13 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
       {
         selector: 'edge[edgeType = "topic_relation"]',
         style: {
-          'line-color': '#64748b',
+          'line-color': '#aa93b4',
           width: 2.2,
         },
       },
       {
         selector: 'edge[?directed]',
-        style: { 'target-arrow-color': '#64748b', 'target-arrow-shape': 'triangle' },
+        style: { 'target-arrow-color': '#aa93b4', 'target-arrow-shape': 'triangle' },
       },
       {
         selector: '.is-hidden',
@@ -322,7 +322,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
       {
         selector: '.is-selected',
         style: {
-          'border-color': '#0f172a',
+          'border-color': '#ffe306',
           'border-width': 4,
           opacity: 1,
         },
@@ -524,14 +524,14 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+      <div className="rounded-[2rem] border border-line bg-panel p-5 shadow-sm md:p-6">
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">
                 {labels.browseTitle}
               </h2>
-              <p className="mt-1 text-sm leading-6 text-slate-500">
+              <p className="mt-1 text-sm leading-6 text-subtle">
                 {labels.searchHelperText}
               </p>
             </div>
@@ -547,7 +547,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
 
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
             <label className="form-control w-full">
-              <span className="mb-2 text-sm font-medium text-slate-700">
+              <span className="mb-2 text-sm font-medium text-muted">
                 {labels.searchLabel}
               </span>
               <div ref={searchContainerRef} className="relative">
@@ -591,15 +591,15 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                           setIsSuggestionsOpen(false);
                         }}
                       >
-                        <span className="font-medium leading-snug text-slate-900">
+                        <span className="font-medium leading-snug text-ink">
                           {node.label}
                         </span>
                         {node.itemBn && (
-                          <span lang="bn" className="text-sm leading-snug text-slate-700">
+                          <span lang="bn" className="text-sm leading-snug text-muted">
                             {node.itemBn}
                           </span>
                         )}
-                        <span className="text-sm text-slate-500">
+                        <span className="text-sm text-subtle">
                           {entityLabels[node.type]}
                         </span>
                       </button>
@@ -608,18 +608,18 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                 )}
               </div>
               {normalizedSearchQuery && nodeSuggestions.length === 0 && (
-                <span className="mt-2 text-sm text-slate-500">
+                <span className="mt-2 text-sm text-subtle">
                   {labels.noMatchingTopicsLabel}
                 </span>
               )}
             </label>
 
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-slate-700">
+              <span className="text-sm font-medium text-muted">
                 {labels.entityTypesLabel}
               </span>
               <div className="flex flex-wrap gap-2">
-                <span className="badge border px-3 py-3 text-slate-700">
+                <span className="badge border px-3 py-3 text-muted">
                   {entityLabels.topic}
                 </span>
                 {TOGGLEABLE_ENTITY_TYPES.map((entity) => {
@@ -646,21 +646,21 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-[2rem] border border-line bg-panel shadow-sm">
         {focusedNodeId && (
-          <div className="flex justify-end border-b border-slate-200 px-5 py-4">
+          <div className="flex justify-end border-b border-line px-5 py-4">
             <button type="button" className="btn btn-ghost btn-sm" onClick={clearFocus}>
               {labels.clearFocusLabel}
             </button>
           </div>
         )}
         {!focusedNodeId && false && (
-        <div className="flex flex-col gap-4 border-b border-slate-200 px-5 py-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-line px-5 py-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
               {labels.graphTitle}
             </p>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-ink">
               {visibleGraph.visibleNodeCount} {labels.visibleNodesLabel}
               {' '}•{' '}
               {visibleGraph.visibleEdgeCount} {labels.visibleEdgesLabel}
@@ -673,7 +673,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                 {labels.clearFocusLabel}
               </button>
             )}
-            <span className="rounded-full border border-slate-200 px-3 py-2 text-sm text-slate-500">
+            <span className="rounded-full border border-line px-3 py-2 text-sm text-subtle">
               {labels.graphSummaryLabel}
             </span>
           </div>
@@ -684,10 +684,10 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
           <div id={graphId} ref={graphContainerRef} className="h-[32rem] w-full lg:h-[46rem]" />
           {selectedNode && selectedNode.href && (
             <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-10 flex justify-end lg:bottom-6 lg:left-auto lg:right-6">
-              <div className="pointer-events-auto w-full max-w-sm rounded-[1.5rem] border border-slate-200 bg-white/96 p-4 shadow-xl shadow-slate-900/10 backdrop-blur">
+              <div className="pointer-events-auto w-full max-w-sm rounded-[1.5rem] border border-line bg-panel/96 p-4 shadow-xl shadow-black/10 backdrop-blur">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-subtle">
                       {[
                         selectedNode.topicBeingKind
                           ? SUPERNATURAL_BEING_KIND_LABELS[selectedNode.topicBeingKind]
@@ -696,11 +696,11 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                       ]
                         .filter(Boolean).join(' · ')}
                     </p>
-                    <h3 className="mt-1 text-lg font-semibold leading-snug text-slate-900">
+                    <h3 className="mt-1 text-lg font-semibold leading-snug text-ink">
                       {selectedNode.label}
                     </h3>
                     {selectedNode.itemBn && (
-                      <p lang="bn" className="mt-1 text-base leading-snug text-slate-700">
+                      <p lang="bn" className="mt-1 text-base leading-snug text-muted">
                         {selectedNode.itemBn}
                       </p>
                     )}
@@ -708,7 +708,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                   <button
                     type="button"
                     aria-label="Close selection"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:text-slate-900"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-subtle transition hover:border-line hover:text-ink"
                     onClick={() => setFocusedNodeId(null)}
                   >
                     <svg
@@ -729,7 +729,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                 <div className="mt-4">
                   <a
                     href={selectedNode.href}
-                    className="inline-flex items-center rounded-full border border-slate-900 px-4 py-2 text-sm font-medium text-slate-900 no-underline transition hover:bg-slate-900 hover:text-white"
+                    className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-medium text-ink no-underline transition hover:bg-panel-raised hover:text-white"
                   >
                     {labels.openItemLabel}
                   </a>
@@ -739,7 +739,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
           )}
           {visibleGraph.visibleNodeCount === 0 && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6">
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white/95 px-6 py-5 text-center text-sm leading-6 text-slate-500">
+              <div className="rounded-2xl border border-dashed border-line bg-panel/95 px-6 py-5 text-center text-sm leading-6 text-subtle">
                 {labels.noVisibleResultsLabel}
               </div>
             </div>

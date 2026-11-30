@@ -172,7 +172,7 @@ const schemaData = {
             ) : (
               <div
                 aria-hidden="true"
-                class="h-72 w-48 shrink-0 rounded-2xl border border-dashed border-base-300 bg-slate-100"
+                class="h-72 w-48 shrink-0 rounded-2xl border border-dashed border-base-300 bg-panel-raised"
               />
             )
           }
@@ -182,7 +182,7 @@ const schemaData = {
               <h1 data-pagefind-body class="text-3xl font-bold tracking-tight md:text-4xl">
                 {book.data.name}
               </h1>
-              <p class="text-base text-slate-600 md:text-lg" data-pagefind-body={book.data.author ? "" : undefined}>
+              <p class="text-base text-muted md:text-lg" data-pagefind-body={book.data.author ? "" : undefined}>
                 {book.data.author ?? "Author unknown"}
               </p>
             </div>

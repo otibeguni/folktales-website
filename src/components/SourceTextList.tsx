@@ -194,12 +194,12 @@ const SourceTextList = ({
           <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
             {labels.pageTitle}
           </h1>
-          <p className="max-w-3xl text-base text-slate-600">
+          <p className="max-w-3xl text-base text-muted">
             {labels.pageDescription}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-base-300 bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-base-300 bg-panel p-4 shadow-sm">
           <div className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(12rem,0.8fr)_minmax(10rem,0.6fr)_auto] md:items-end">
             <label className="form-control w-full">
               <span className="label pb-1 text-sm font-semibold">
@@ -270,7 +270,7 @@ const SourceTextList = ({
         </div>
 
         <div className="flex items-center justify-between gap-4">
-          <p className="text-sm font-medium text-slate-600">
+          <p className="text-sm font-medium text-muted">
             {filteredSourceTexts.length} {labels.resultsLabel}
           </p>
         </div>
@@ -280,22 +280,22 @@ const SourceTextList = ({
             {paginatedSourceTexts.map((sourceText) => (
               <article
                 key={sourceText.slug}
-                className="rounded-xl border border-base-300 bg-white p-4 shadow-sm transition hover:border-primary/50"
+                className="rounded-xl border border-base-300 bg-panel p-4 shadow-sm transition hover:border-primary/50"
               >
                 <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                   <div className="min-w-0 space-y-2">
                     <h2 className="text-xl font-semibold leading-tight">
                       <a
                         href={sourceText.sourceTextHref}
-                        className="link-hover text-slate-950"
+                        className="link-hover text-ink"
                       >
                         {sourceText.title}
                       </a>
                     </h2>
-                    <p className="text-sm text-slate-600">
+                    <p className="text-sm text-muted">
                       <a
                         href={sourceText.sourceBookHref}
-                        className="link-hover font-medium text-slate-700"
+                        className="link-hover font-medium text-muted"
                       >
                         {sourceText.sourceBookName}
                       </a>
@@ -304,11 +304,11 @@ const SourceTextList = ({
                         : ''}
                     </p>
                     {sourceText.storyTitle && sourceText.storyHref ? (
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-muted">
                         {labels.storyLabel}{' '}
                         <a
                           href={sourceText.storyHref}
-                          className="link-hover font-medium text-slate-700"
+                          className="link-hover font-medium text-muted"
                         >
                           {sourceText.storyTitle}
                         </a>
@@ -321,7 +321,7 @@ const SourceTextList = ({
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-base-300 bg-white p-8 text-center text-slate-600">
+          <div className="rounded-xl border border-dashed border-base-300 bg-panel p-8 text-center text-muted">
             {labels.noSourceTextsFoundLabel}
           </div>
         )}
@@ -336,7 +336,7 @@ const SourceTextList = ({
             >
               {labels.previousLabel}
             </button>
-            <span className="text-sm text-slate-600">
+            <span className="text-sm text-muted">
               {labels.pageLabel} {currentPage} / {totalPages}
             </span>
             <button

@@ -318,7 +318,7 @@ const BookList = ({
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
             {labels.pageTitle}
           </h1>
-          <p className="max-w-2xl text-base text-slate-600 md:text-lg">
+          <p className="max-w-2xl text-base text-muted md:text-lg">
             {labels.pageDescription}
           </p>
         </div>
@@ -328,7 +328,7 @@ const BookList = ({
             <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
                 <h2 className="text-xl font-semibold">{labels.browseLabel}</h2>
-                <p className="text-sm text-slate-600 md:text-base">
+                <p className="text-sm text-muted md:text-base">
                   {filteredBooks.length} {labels.resultsLabel}
                 </p>
               </div>
@@ -350,7 +350,7 @@ const BookList = ({
 
             <div className="grid gap-4 md:grid-cols-3">
               <label className="form-control w-full md:col-span-3">
-                <span className="mb-2 text-sm font-medium text-slate-700">
+                <span className="mb-2 text-sm font-medium text-muted">
                   {labels.searchLabel}
                 </span>
                 <input
@@ -360,13 +360,13 @@ const BookList = ({
                   className="input input-bordered w-full"
                   placeholder={labels.searchPlaceholder}
                 />
-                <span className="mt-2 text-sm text-slate-500">
+                <span className="mt-2 text-sm text-subtle">
                   {labels.searchHelperText}
                 </span>
               </label>
 
               <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-slate-700">
+                <span className="mb-2 text-sm font-medium text-muted">
                   {labels.languageLabel}
                 </span>
                 <select
@@ -380,7 +380,7 @@ const BookList = ({
               </label>
 
               <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-slate-700">
+                <span className="mb-2 text-sm font-medium text-muted">
                   {labels.availabilityLabel}
                 </span>
                 <select
@@ -395,7 +395,7 @@ const BookList = ({
               </label>
 
               <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-slate-700">
+                <span className="mb-2 text-sm font-medium text-muted">
                   {labels.categoryLabel}
                 </span>
                 <select
@@ -416,10 +416,10 @@ const BookList = ({
             {availableTopics.length > 0 && (
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
-                  <p className="text-sm font-medium text-slate-700">
+                  <p className="text-sm font-medium text-muted">
                     {labels.topicsLabel}
                   </p>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-subtle">
                     {labels.topicHelperText}
                   </p>
                 </div>
@@ -456,7 +456,7 @@ const BookList = ({
                               {topic.item}
                             </span>
                             {typeLabel && (
-                              <span className="text-sm text-slate-600">
+                              <span className="text-sm text-muted">
                                 {typeLabel}
                               </span>
                             )}
@@ -466,7 +466,7 @@ const BookList = ({
                     </div>
                   )}
                   {normalizedTopicQuery && topicSuggestions.length === 0 && (
-                    <div className="mt-2 text-sm text-slate-500">
+                    <div className="mt-2 text-sm text-subtle">
                       {labels.noMatchingTopicsLabel}
                     </div>
                   )}

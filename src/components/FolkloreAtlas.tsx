@@ -113,17 +113,17 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
   return (
     <>
       <section className="space-y-4">
-        <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4">
+        <div className="overflow-hidden rounded-[2rem] border border-line bg-panel shadow-sm">
+          <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
                 Folklore Atlas
               </p>
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-ink">
                 {entries.length} {labels.markerCountLabel}
               </h2>
             </div>
-            <p className="hidden max-w-sm text-right text-sm text-slate-500 md:block">
+            <p className="hidden max-w-sm text-right text-sm text-subtle md:block">
               {labels.panelPrompt}
             </p>
           </div>
@@ -141,7 +141,7 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                   : "translate-y-full opacity-0 lg:translate-x-[calc(100%+1rem)] lg:translate-y-0"
               }`}
             >
-              <div className="pointer-events-auto flex h-full max-h-full flex-col rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-900/15">
+              <div className="pointer-events-auto flex h-full max-h-full flex-col rounded-[2rem] border border-line bg-panel p-5 shadow-2xl shadow-black/15">
                 {selectedEntry ? (
                   <>
                     <div className="flex items-start justify-between gap-4">
@@ -156,7 +156,7 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                       <button
                         type="button"
                         aria-label="Close details panel"
-                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:text-slate-900"
+                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-subtle transition hover:border-line hover:text-ink"
                         onClick={() => setSelectedSlug(null)}
                       >
                         <svg
@@ -177,16 +177,16 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
 
                     <div className="mt-4 flex-1 overflow-y-auto pr-1">
                       <div>
-                        <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
+                        <h3 className="text-2xl font-semibold tracking-tight text-ink">
                           {selectedEntry.item}
                         </h3>
-                        <p className="mt-3 text-sm leading-6 text-slate-600 md:text-base">
+                        <p className="mt-3 text-sm leading-6 text-muted md:text-base">
                           {selectedEntry.description}
                         </p>
                       </div>
 
                       <div className="mt-6 flex flex-col gap-3">
-                        <h4 className="text-lg font-semibold text-slate-900">
+                        <h4 className="text-lg font-semibold text-ink">
                           {labels.relatedStoriesTitle}
                         </h4>
                       {selectedEntry.relatedStories.length > 0 ? (
@@ -195,16 +195,16 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                             <a
                                 key={story.slug}
                                 href={story.href}
-                                className="rounded-2xl border border-slate-200 px-4 py-3 no-underline transition hover:border-slate-300 hover:bg-slate-50"
+                                className="rounded-2xl border border-line px-4 py-3 no-underline transition hover:border-line hover:bg-panel"
                               >
-                                <span className="block text-base font-semibold text-slate-900">
+                                <span className="block text-base font-semibold text-ink">
                                   {story.title}
                                 </span>
                               </a>
                             ))}
                           </div>
                         ) : (
-                          <p className="rounded-2xl border border-dashed border-slate-300 px-4 py-4 text-sm leading-6 text-slate-500">
+                          <p className="rounded-2xl border border-dashed border-line px-4 py-4 text-sm leading-6 text-subtle">
                           {labels.noStoriesLabel}
                         </p>
                       )}
@@ -212,7 +212,7 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
 
                     {selectedEntry.relatedResources.length > 0 ? (
                       <div className="mt-6 flex flex-col gap-3">
-                        <h4 className="text-lg font-semibold text-slate-900">
+                        <h4 className="text-lg font-semibold text-ink">
                           {labels.relatedResourcesTitle}
                         </h4>
                         <div className="flex flex-col gap-3">
@@ -222,9 +222,9 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                               href={resource.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-2xl border border-slate-200 px-4 py-3 no-underline transition hover:border-slate-300 hover:bg-slate-50"
+                              className="rounded-2xl border border-line px-4 py-3 no-underline transition hover:border-line hover:bg-panel"
                             >
-                              <span className="block text-base font-semibold text-slate-900">
+                              <span className="block text-base font-semibold text-ink">
                                 {resource.title}
                               </span>
                             </a>
@@ -235,7 +235,7 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                   </div>
                 </>
               ) : (
-                  <div className="flex h-full items-center justify-center rounded-[1.5rem] border border-dashed border-slate-300 px-5 py-8 text-center text-sm leading-6 text-slate-500">
+                  <div className="flex h-full items-center justify-center rounded-[1.5rem] border border-dashed border-line px-5 py-8 text-center text-sm leading-6 text-subtle">
                     {labels.panelPrompt}
                   </div>
                 )}

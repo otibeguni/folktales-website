@@ -5,12 +5,12 @@ const CardTopic = (props: WikidataItemAlt) => {
   const sortedTags = getTopicDisplayLabels(props);
 
   return (
-    <div className="card bg-base-100 card-md shadow-sm transition hover:scale-105">
+    <div className="card border border-line bg-panel card-md shadow-sm transition hover:scale-105">
       <div className="card-body">
         <a href={`/topics/${props.slug}`} className="flex flex-col gap-4">
           <div className="card-title">{props.item}</div>
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+            <span className="text-xs font-bold uppercase tracking-wide text-subtle">
               Classification
             </span>
             <div className="flex flex-wrap gap-2">

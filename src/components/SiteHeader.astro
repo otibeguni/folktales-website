@@ -4,13 +4,13 @@ import ZohoSignupButton from "@/components/ZohoSignupButton.astro";
 ---
 
 <header
-  class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur"
+  class="sticky top-0 z-30 border-b border-line/80 bg-panel/95 shadow-sm backdrop-blur"
   data-pagefind-ignore
 >
   <div class="site-header-inner flex min-h-[4.5rem] items-center justify-start gap-3 px-4 sm:px-6">
     <button
       type="button"
-      class="site-header-open inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-900 lg:invisible lg:pointer-events-none"
+      class="site-header-open inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-panel text-muted shadow-sm transition hover:border-line hover:text-ink lg:invisible lg:pointer-events-none"
       aria-controls="site-sidebar"
       aria-expanded="false"
       aria-label="Open navigation menu"
@@ -33,7 +33,7 @@ import ZohoSignupButton from "@/components/ZohoSignupButton.astro";
 
     <a
       href={localizePath("/")}
-      class="site-header-brand min-w-0 text-left text-lg font-semibold tracking-tight text-slate-900 no-underline"
+      class="site-header-brand min-w-0 text-left text-lg font-semibold tracking-tight text-ink no-underline"
     >
       Otibeguni
     </a>

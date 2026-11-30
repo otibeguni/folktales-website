@@ -48,7 +48,7 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
     {schema && <Schema item={schema} />}
     {breadcrumbStructuredData && <Schema item={breadcrumbStructuredData} />}
   </head>
-  <body class="bg-white text-slate-900">
+  <body class="bg-panel text-ink">
     <AppShell breadcrumbs={breadcrumbs} site={Astro.site} currentPath={Astro.url.pathname}>
       <section>
         <div class="mx-auto max-w-4xl pb-12 pt-2 sm:pb-16 sm:pt-4 lg:pb-20 lg:pt-6">

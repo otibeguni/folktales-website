@@ -89,9 +89,9 @@ const RelatedTopicGraphCanvas = ({
         selector: 'node',
         style: {
           'background-color': '#01abf2',
-          'border-color': '#ffffff',
+          'border-color': '#ffe306',
           'border-width': 3,
-          color: '#0f172a',
+          color: '#06151c',
           'font-size': isNarrow ? 16 : 13,
           'font-weight': 700,
           height: 'data(nodeHeight)',
@@ -131,16 +131,16 @@ const RelatedTopicGraphCanvas = ({
         selector: 'edge',
         style: {
           'arrow-scale': 0.9,
-          color: '#475569',
+          color: '#d0bed7',
           'curve-style': 'bezier',
           'font-size': isNarrow ? 12 : 11,
           'font-weight': 600,
           label: 'data(label)',
-          'line-color': '#94a3b8',
+          'line-color': '#49354f',
           'source-distance-from-node': 3,
-          'target-arrow-color': '#64748b',
+          'target-arrow-color': '#01abf2',
           'target-distance-from-node': 3,
-          'text-background-color': '#ffffff',
+          'text-background-color': '#100a15',
           'text-background-opacity': 0.96,
           'text-background-padding': '3px',
           'text-background-shape': 'roundrectangle',
@@ -244,9 +244,9 @@ const RelatedTopicGraphCanvas = ({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-        <p className="text-sm leading-6 text-slate-500">
+    <div className="overflow-hidden rounded-2xl border border-line bg-panel">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
+        <p className="text-sm leading-6 text-subtle">
           Select a topic to open it. Drag to pan; use the wheel or pinch to zoom.
         </p>
         <div className="flex items-center gap-1">
@@ -267,7 +267,7 @@ const RelatedTopicGraphCanvas = ({
           aria-label={accessibleLabel}
         />
         <div
-          className="absolute right-3 top-3 flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md"
+          className="absolute right-3 top-3 flex flex-col overflow-hidden rounded-xl border border-line bg-panel shadow-md"
           role="group"
           aria-label="Graph zoom controls"
         >
@@ -282,7 +282,7 @@ const RelatedTopicGraphCanvas = ({
           </button>
           <button
             type="button"
-            className="btn btn-ghost btn-square btn-sm rounded-none border-t border-slate-200 text-xl"
+            className="btn btn-ghost btn-square btn-sm rounded-none border-t border-line text-xl"
             onClick={() => zoomBy(0.8)}
             aria-label="Zoom out"
             title="Zoom out"

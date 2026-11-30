@@ -102,7 +102,7 @@ const VintageIllustrationsGallery = () => {
 
   if (status === "loading") {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center text-slate-600">
+      <div className="rounded-2xl border border-line bg-panel px-6 py-12 text-center text-muted">
         Loading illustrations.
       </div>
     );
@@ -110,7 +110,7 @@ const VintageIllustrationsGallery = () => {
 
   if (status === "error") {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center text-slate-600">
+      <div className="rounded-2xl border border-line bg-panel px-6 py-12 text-center text-muted">
         Illustrations could not be loaded.
       </div>
     );
@@ -118,7 +118,7 @@ const VintageIllustrationsGallery = () => {
 
   if (status === "empty") {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center text-slate-600">
+      <div className="rounded-2xl border border-line bg-panel px-6 py-12 text-center text-muted">
         No illustrations found.
       </div>
     );
@@ -131,7 +131,7 @@ const VintageIllustrationsGallery = () => {
           <button
             key={item.key}
             type="button"
-            className="group aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="group aspect-square overflow-hidden rounded-2xl border border-line bg-panel p-0 shadow-sm transition hover:-translate-y-0.5 hover:border-line hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow focus-visible:ring-offset-2"
             onClick={() => setSelectedIndex(index)}
             aria-label={`Open ${item.filename}`}
           >
@@ -147,7 +147,7 @@ const VintageIllustrationsGallery = () => {
 
       {selectedItem && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-canvas/85 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`Vintage illustration ${selectedItem.filename}`}
@@ -161,7 +161,7 @@ const VintageIllustrationsGallery = () => {
             <button
               ref={closeButtonRef}
               type="button"
-              className="absolute right-2 top-2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-slate-950/80 text-lg font-semibold leading-none text-white shadow-sm transition hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute right-2 top-2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-canvas/80 text-lg font-semibold leading-none text-white shadow-sm transition hover:bg-panel-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
               aria-label="Close illustration"
               onClick={() => setSelectedIndex(null)}
             >
@@ -170,7 +170,7 @@ const VintageIllustrationsGallery = () => {
             <img
               src={selectedItem.fullUrl}
               alt={`Vintage illustration ${selectedItem.filename}`}
-              className="max-h-[calc(100vh-2rem)] max-w-[calc(100vw-2rem)] rounded-lg bg-white object-contain"
+              className="max-h-[calc(100vh-2rem)] max-w-[calc(100vw-2rem)] rounded-lg bg-panel object-contain"
             />
           </div>
         </div>

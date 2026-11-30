@@ -8,7 +8,7 @@ const { related_wikidata } = Astro.props;
 
 <div class="py-8">
   <h1 class="text-3xl">Related Topics</h1>
-  <section class="splide text-black" aria-label="Related Topics Carousel">
+  <section class="splide text-ink" aria-label="Related Topics Carousel">
     <div class="splide__track">
       <div class="splide__list">
         {
@@ -16,15 +16,15 @@ const { related_wikidata } = Astro.props;
             <li class="splide__slide p-2">
               <a
                 href={localizePath(`/topics/${item.slug}`)}
-                class="card bg-base-100 card-md no-underline shadow-sm transition hover:scale-105"
+                class="card border border-line bg-panel card-md no-underline shadow-sm transition hover:scale-105"
               >
                 <div class="card-body">
                   <div class="flex flex-col gap-4">
-                    <div class="!prose-gray flex flex-col">
+                    <div class="text-ink flex flex-col">
                       <span class="text-xs font-bold">Topic</span>
                       {item.item}
                     </div>
-                    <div class="!prose-slate flex flex-col">
+                    <div class="text-ink flex flex-col">
                       <span class="text-xs font-bold">Classification</span>
                       <div class="mt-1 flex flex-wrap gap-2">
                         {getTopicDisplayLabels(item).map((tag) => (
@@ -55,7 +55,7 @@ const { related_wikidata } = Astro.props;
         prev: 'splide__arrow--prev !-left-10',
         next: 'splide__arrow--next !-right-10',
         pagination: 'splide__pagination !-bottom-6',
-        page: 'splide__pagination__page !bg-neutral-content',
+        page: 'splide__pagination__page !bg-brand-yellow',
       },
       breakpoints: {
         1024: {

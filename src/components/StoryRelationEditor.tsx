@@ -236,12 +236,12 @@ const StoryRelationEditor = ({
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/60 p-4">
           <div className="bg-base-100 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-base-300 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-base-300 px-6 py-5">
               <div>
                 <h4 className="text-2xl font-semibold">Add {label}</h4>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-muted">
                   Attach an existing {label.toLowerCase()} or create a new one
                   for this story.
                 </p>
@@ -284,7 +284,7 @@ const StoryRelationEditor = ({
 
             {errorMessage && (
               <div className="px-6 pt-4">
-                <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="rounded-2xl border border-brand-magenta/50 bg-brand-magenta/10 px-4 py-3 text-sm text-brand-magenta">
                   {errorMessage}
                 </div>
               </div>
@@ -293,7 +293,7 @@ const StoryRelationEditor = ({
             {mode === 'attach-existing' ? (
               <div className="px-6 py-5">
                 <label className="form-control w-full">
-                  <span className="mb-2 text-sm font-medium text-slate-700">
+                  <span className="mb-2 text-sm font-medium text-muted">
                     Search {label.toLowerCase()}s
                   </span>
                   <input
@@ -315,7 +315,7 @@ const StoryRelationEditor = ({
                         >
                           <div className="min-w-0">
                             <div className="font-semibold">{topic.item}</div>
-                            <div className="mt-1 text-sm text-slate-500">
+                            <div className="mt-1 text-sm text-subtle">
                               {topic.slug}
                             </div>
                             <div className="mt-2 flex flex-wrap gap-2">
@@ -340,7 +340,7 @@ const StoryRelationEditor = ({
                         </div>
                       ))
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-base-300 px-5 py-6 text-sm text-slate-500">
+                      <div className="rounded-2xl border border-dashed border-base-300 px-5 py-6 text-sm text-subtle">
                         No attachable topics found.
                       </div>
                     )
@@ -352,7 +352,7 @@ const StoryRelationEditor = ({
                       >
                         <div className="min-w-0">
                           <div className="font-semibold">{resource.title}</div>
-                          <div className="mt-1 text-sm text-slate-500">
+                          <div className="mt-1 text-sm text-subtle">
                             {resource.slug}
                           </div>
                           <div className="mt-2 flex flex-wrap gap-2">
@@ -372,7 +372,7 @@ const StoryRelationEditor = ({
                       </div>
                     ))
                   ) : (
-                    <div className="rounded-2xl border border-dashed border-base-300 px-5 py-6 text-sm text-slate-500">
+                    <div className="rounded-2xl border border-dashed border-base-300 px-5 py-6 text-sm text-subtle">
                       No attachable resources found.
                     </div>
                   )}
@@ -383,7 +383,7 @@ const StoryRelationEditor = ({
                 {entityType === 'topic' ? (
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Slug
                       </span>
                       <input
@@ -402,7 +402,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Item
                       </span>
                       <input
@@ -421,7 +421,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Bengali Item
                       </span>
                       <input
@@ -438,7 +438,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Wikidata ID
                       </span>
                       <input
@@ -456,7 +456,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control md:col-span-2">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Description
                       </span>
                       <textarea
@@ -472,7 +472,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Latitude
                       </span>
                       <input
@@ -490,7 +490,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Longitude
                       </span>
                       <input
@@ -508,7 +508,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">Category</span>
+                      <span className="mb-2 text-sm font-medium text-muted">Category</span>
                       <select
                         className="select select-bordered"
                         value={topicForm.category}
@@ -523,7 +523,7 @@ const StoryRelationEditor = ({
                     </label>
                     {topicCategory && (
                       <label className="form-control">
-                        <span className="mb-2 text-sm font-medium text-slate-700">
+                        <span className="mb-2 text-sm font-medium text-muted">
                           {topicCategory} subtype
                         </span>
                         <select
@@ -542,7 +542,7 @@ const StoryRelationEditor = ({
                     )}
                     {topicCategory === 'Supernatural being' && (
                       <label className="form-control">
-                        <span className="mb-2 text-sm font-medium text-slate-700">Individual or class</span>
+                        <span className="mb-2 text-sm font-medium text-muted">Individual or class</span>
                         <select
                           className="select select-bordered"
                           value={topicForm.beingKind}
@@ -562,7 +562,7 @@ const StoryRelationEditor = ({
                 ) : (
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Slug
                       </span>
                       <input
@@ -581,7 +581,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Title
                       </span>
                       <input
@@ -599,7 +599,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control md:col-span-2">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         URL
                       </span>
                       <input
@@ -618,7 +618,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <label className="form-control md:col-span-2">
-                      <span className="mb-2 text-sm font-medium text-slate-700">
+                      <span className="mb-2 text-sm font-medium text-muted">
                         Type
                       </span>
                       <select
@@ -640,7 +640,7 @@ const StoryRelationEditor = ({
                     </label>
 
                     <div className="md:col-span-2">
-                      <div className="mb-2 text-sm font-medium text-slate-700">
+                      <div className="mb-2 text-sm font-medium text-muted">
                         Related Topics
                       </div>
                       <input

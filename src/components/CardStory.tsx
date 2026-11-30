@@ -35,7 +35,7 @@ const CardStory = ({
         <h3 className="text-base-content line-clamp-2 text-base font-semibold leading-snug sm:text-lg md:text-xl">
           {frontmatter.title}
         </h3>
-        <div className="mt-2 text-sm text-slate-600 sm:text-base">
+        <div className="mt-2 text-sm text-muted sm:text-base">
           {frontmatter.category || "Uncategorized"}
         </div>
         <p className="mt-2 text-sm leading-relaxed text-base-content/80 sm:text-base">

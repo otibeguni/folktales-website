@@ -49,7 +49,7 @@ const PdfCanvas = ({ documentId }: { documentId: string }) => (
   <GlobalPointerProvider documentId={documentId} className="h-full">
     <Viewport
       documentId={documentId}
-      className="h-full w-full overflow-auto bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.95),_rgba(241,245,249,0.96)_55%,_rgba(226,232,240,0.96))]"
+      className="h-full w-full overflow-auto bg-canvas"
     >
       <ZoomGestureWrapper documentId={documentId} className="min-h-full w-full py-6">
         <Scroller
@@ -58,7 +58,7 @@ const PdfCanvas = ({ documentId }: { documentId: string }) => (
             <RenderLayer
               documentId={documentId}
               pageIndex={pageIndex}
-              className="block rounded-sm shadow-[0_10px_30px_rgba(15,23,42,0.14)]"
+              className="block rounded-sm shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               style={{ width: '100%', height: '100%', backgroundColor: '#fff' }}
             />
           )}
@@ -69,10 +69,10 @@ const PdfCanvas = ({ documentId }: { documentId: string }) => (
 );
 
 const LoadedViewer = ({ documentId }: { documentId: string }) => (
-  <div className="overflow-hidden rounded-2xl border border-base-300 bg-white shadow-sm">
+  <div className="overflow-hidden rounded-2xl border border-base-300 bg-panel shadow-sm">
     <ViewerToolbar documentId={documentId} />
 
-    <div className="h-[min(75vh,900px)] min-h-[420px] bg-slate-100">
+    <div className="h-[min(75vh,900px)] min-h-[420px] bg-panel-raised">
       <PdfCanvas documentId={documentId} />
     </div>
   </div>
@@ -83,7 +83,7 @@ const DocumentViewerContent = ({ src, title }: BookPdfViewerProps) => {
 
   if (!activeDocumentId) {
     return (
-      <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-slate-600 shadow-sm">
+      <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-muted shadow-sm">
         Preparing {title}...
       </div>
     );
@@ -94,7 +94,7 @@ const DocumentViewerContent = ({ src, title }: BookPdfViewerProps) => {
       {({ documentState, isLoading, isError, isLoaded }) => {
         if (isLoading) {
           return (
-            <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-slate-600 shadow-sm">
+            <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-muted shadow-sm">
               Loading {title}...
             </div>
           );
@@ -102,13 +102,13 @@ const DocumentViewerContent = ({ src, title }: BookPdfViewerProps) => {
 
         if (isError || documentState.status === 'error') {
           return (
-            <div className="rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-slate-700">
+            <div className="rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-muted">
               <p>We could not load this PDF in the embedded viewer.</p>
               <a
                 href={src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex font-medium text-slate-900 underline underline-offset-4"
+                className="mt-2 inline-flex font-medium text-ink underline underline-offset-4"
               >
                 Open {title} in a new tab
               </a>
@@ -160,13 +160,13 @@ const SingleDocumentViewer = ({ src, title }: BookPdfViewerProps) => {
 
   if (engineError) {
     return (
-      <div className="rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-slate-700">
+      <div className="rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-muted">
         <p>We could not load this PDF in the embedded viewer.</p>
         <a
           href={src}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex font-medium text-slate-900 underline underline-offset-4"
+          className="mt-2 inline-flex font-medium text-ink underline underline-offset-4"
         >
           Open {title} in a new tab
         </a>
@@ -176,7 +176,7 @@ const SingleDocumentViewer = ({ src, title }: BookPdfViewerProps) => {
 
   if (isEngineLoading || !engine) {
     return (
-      <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-slate-600 shadow-sm">
+      <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-muted shadow-sm">
         Loading PDF engine...
       </div>
     );

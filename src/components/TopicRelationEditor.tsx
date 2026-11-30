@@ -132,12 +132,12 @@ const TopicRelationEditor = ({
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/60 p-4">
           <div className="bg-base-100 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-base-300 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-base-300 px-6 py-5">
               <div>
                 <h4 className="text-2xl font-semibold">Edit Topic Relations</h4>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-muted">
                   Manage typed links for {topicItem}.
                 </p>
               </div>
@@ -152,7 +152,7 @@ const TopicRelationEditor = ({
 
             {errorMessage && (
               <div className="px-6 pt-4">
-                <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="rounded-2xl border border-brand-magenta/50 bg-brand-magenta/10 px-4 py-3 text-sm text-brand-magenta">
                   {errorMessage}
                 </div>
               </div>
@@ -165,7 +165,7 @@ const TopicRelationEditor = ({
                 </div>
 
                 <label className="form-control">
-                  <span className="mb-2 text-sm font-medium text-slate-700">
+                  <span className="mb-2 text-sm font-medium text-muted">
                     Relation type
                   </span>
                   <select
@@ -185,7 +185,7 @@ const TopicRelationEditor = ({
                 </label>
 
                 <label className="form-control mt-4">
-                  <span className="mb-2 text-sm font-medium text-slate-700">
+                  <span className="mb-2 text-sm font-medium text-muted">
                     Search topics
                   </span>
                   <input
@@ -207,7 +207,7 @@ const TopicRelationEditor = ({
                         >
                           <div className="min-w-0">
                             <div className="font-semibold">{topic.item}</div>
-                            <div className="mt-1 text-sm text-slate-500">
+                            <div className="mt-1 text-sm text-subtle">
                               {topic.slug}
                             </div>
                             <div className="mt-2 flex flex-wrap gap-2">
@@ -233,7 +233,7 @@ const TopicRelationEditor = ({
                       ))}
                     </div>
                   ) : (
-                    <div className="px-5 py-6 text-sm text-slate-500">
+                    <div className="px-5 py-6 text-sm text-subtle">
                       No attachable topics found for this relation type.
                     </div>
                   )}
@@ -269,7 +269,7 @@ const TopicRelationEditor = ({
                             </div>
                             <div>
                               <div className="font-semibold">{relation.topicItem}</div>
-                              <div className="mt-1 text-sm text-slate-500">
+                              <div className="mt-1 text-sm text-subtle">
                                 {relation.topicSlug}
                               </div>
                             </div>
@@ -277,7 +277,7 @@ const TopicRelationEditor = ({
                               <div>
                                 <button
                                   type="button"
-                                  className="btn btn-ghost btn-sm text-red-700"
+                                  className="btn btn-ghost btn-sm text-brand-magenta"
                                   disabled={isSubmitting}
                                   onClick={() => handleRemove(relation.slug)}
                                 >
@@ -290,7 +290,7 @@ const TopicRelationEditor = ({
                       })}
                     </div>
                   ) : (
-                    <div className="px-5 py-6 text-sm text-slate-500">
+                    <div className="px-5 py-6 text-sm text-subtle">
                       No topic relations yet.
                     </div>
                   )}

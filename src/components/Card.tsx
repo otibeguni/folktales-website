@@ -6,7 +6,7 @@ const Card = (props: IStory) => {
   return (
     <a
       href={`${basePath}/stories/${props.slug}`}
-      className="card bg-base-100 card-md no-underline shadow-sm transition hover:scale-105"
+      className="card border border-line bg-panel card-md no-underline shadow-sm transition hover:scale-105"
     >
       <div className="card-body">
         <div className="card-title">{props.title}</div>

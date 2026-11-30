@@ -41,8 +41,8 @@ const BlogCard = ({
               loading="lazy"
             />
             {isVideoCover && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-sm sm:h-10 sm:w-10">
+              <div className="absolute inset-0 flex items-center justify-center bg-canvas/20">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-panel/90 text-ink shadow-sm sm:h-10 sm:w-10">
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -65,7 +65,7 @@ const BlogCard = ({
         >
           {dayjs(post.publishedAt).format("MMM DD, YYYY")}
         </time>
-        <h2 className="mt-2 text-xl font-semibold leading-tight text-base-content transition duration-200 group-hover:text-primary sm:text-2xl">
+        <h2 className="mt-2 text-xl font-semibold leading-tight text-base-content transition duration-200 group-hover:text-brand-blue sm:text-2xl">
           {post.title}
         </h2>
         {post.summary && (

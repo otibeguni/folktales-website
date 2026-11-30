@@ -19,7 +19,7 @@ const {
 <section
   class="reader-shell mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-10"
   data-reader-root
-  data-reader-theme="light"
+  data-reader-theme="dark"
   data-reader-storage-key={storageKey}
   style={`--reader-font-size: 1.28rem; --reader-line-height: 2.05; --reader-max-width: ${maxWidth};`}
 >
@@ -99,7 +99,7 @@ const {
 
     const storageKey = root.getAttribute("data-reader-storage-key") || "otibeguni-reader-prefs";
     const defaultPrefs = {
-      theme: "light",
+      theme: "dark",
       fontSize: 1.28,
       lineHeight: 2.05,
     };
@@ -227,29 +227,33 @@ const {
   }
 
   .reader-shell {
+    --reader-bg: #000000;
+    --reader-surface: #100a15;
+    --reader-border: #49354f;
+    --reader-ink: #f7f2fa;
+    --reader-muted: #d0bed7;
+    --reader-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+    --reader-accent: #7811a7;
+    --reader-accent-contrast: #ffffff;
+    --reader-controls-surface: #1b1022;
+    --reader-controls-border: #49354f;
+    --reader-controls-ink: #f7f2fa;
+    --reader-controls-muted: #d0bed7;
+    --reader-controls-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+    color: var(--reader-ink);
+  }
+
+  .reader-shell[data-reader-theme="dark"] {
+    --reader-bg: #000000;
+  }
+
+  .reader-shell[data-reader-theme="light"] {
     --reader-bg: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
     --reader-surface: rgba(255, 255, 255, 0.92);
     --reader-border: rgba(109, 122, 141, 0.14);
     --reader-ink: #1f2937;
     --reader-muted: #607086;
     --reader-shadow: 0 24px 80px rgba(67, 84, 104, 0.12);
-    --reader-accent: var(--color-primary, #2563eb);
-    --reader-accent-contrast: var(--color-primary-content, #f8fbff);
-    --reader-controls-surface: rgba(255, 255, 255, 0.96);
-    --reader-controls-border: rgba(109, 122, 141, 0.16);
-    --reader-controls-ink: #1f2937;
-    --reader-controls-muted: #607086;
-    --reader-controls-shadow: 0 18px 48px rgba(67, 84, 104, 0.1);
-    color: var(--reader-ink);
-  }
-
-  .reader-shell[data-reader-theme="dark"] {
-    --reader-bg: radial-gradient(circle at top, #263041 0%, #161d27 56%, #10151d 100%);
-    --reader-surface: rgba(18, 24, 34, 0.82);
-    --reader-border: rgba(163, 177, 199, 0.14);
-    --reader-ink: #e5dece;
-    --reader-muted: #a9b3c2;
-    --reader-shadow: 0 24px 80px rgba(3, 8, 18, 0.48);
   }
 
   .reader-shell[data-reader-theme="sepia"] {
@@ -264,7 +268,7 @@ const {
   .reader-stage {
     border-radius: 2rem;
     background: var(--reader-bg);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    border: 1px solid var(--reader-border);
     padding: 1rem;
   }
 
@@ -385,15 +389,8 @@ const {
     min-width: fit-content;
     border: 1px solid color-mix(in srgb, var(--reader-accent) 14%, var(--reader-controls-border));
     border-radius: 999px;
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--reader-accent) 7%, transparent),
-        transparent
-      ),
-      color-mix(in srgb, var(--reader-controls-surface) 92%, white 8%);
+    background: var(--reader-controls-surface);
     padding: 0.45rem 0.55rem 0.45rem 0.8rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
 
   .reader-chip-row {

@@ -1,7 +1,7 @@
 .story-gallery {
   container-type: inline-size;
   min-height: 360px;
-  background: #100a15;
+  background: #000;
   color: #fff;
 }
 
@@ -32,7 +32,7 @@
 
 .story-gallery__header {
   padding: 18px 18px 21px;
-  background: #100a15;
+  background: #000;
 }
 
 .story-gallery__heading-row {
@@ -266,7 +266,7 @@
   z-index: 2;
   inset: 0 0 auto;
   height: 95px;
-  background: linear-gradient(to bottom, #100a15, rgba(16, 10, 21, 0));
+  background: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0));
   content: '';
   pointer-events: none;
 }
@@ -286,7 +286,7 @@
   overflow: hidden;
   aspect-ratio: 1;
   border: 0;
-  background: #33253e;
+  background: var(--color-panel-raised);
   color: #fff;
   text-align: left;
 }
@@ -393,7 +393,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 17px;
-  background: #33253e;
+  background: var(--color-panel-raised);
   box-shadow: 0 20px 70px rgba(24, 6, 32, 0.3);
   color: #fff;
 }

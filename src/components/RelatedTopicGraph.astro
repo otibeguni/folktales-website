@@ -33,7 +33,7 @@ const relationshipLinks = graph.edges.flatMap((edge) => {
     <div
       slot="fallback"
       class:list={[
-        'flex items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm text-slate-500',
+        'flex items-center justify-center rounded-2xl border border-line bg-panel text-sm text-subtle',
         height === 'compact' ? 'h-[52rem] md:h-[48rem]' : 'h-[60rem] md:h-[56rem]',
       ]}
     >
@@ -41,8 +41,8 @@ const relationshipLinks = graph.edges.flatMap((edge) => {
     </div>
   </RelatedTopicGraphCanvas>
 
-  <details class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
-    <summary class="cursor-pointer font-semibold text-slate-900">
+  <details class="rounded-xl border border-line bg-panel px-4 py-3 text-sm text-muted">
+    <summary class="cursor-pointer font-semibold text-ink">
       Browse relationships as links
     </summary>
     {
@@ -50,11 +50,11 @@ const relationshipLinks = graph.edges.flatMap((edge) => {
         <ul class="mt-3 space-y-2 pl-5">
           {relationshipLinks.map(({ edge, source, target }) => (
             <li>
-              <a class="font-medium text-[#7811a7] underline-offset-2 hover:underline" href={source.href}>
+              <a class="font-medium text-brand-blue underline-offset-2 hover:underline" href={source.href}>
                 {source.label}
               </a>
-              <span class="text-slate-500"> — {edge.label} → </span>
-              <a class="font-medium text-[#7811a7] underline-offset-2 hover:underline" href={target.href}>
+              <span class="text-subtle"> — {edge.label} → </span>
+              <a class="font-medium text-brand-blue underline-offset-2 hover:underline" href={target.href}>
                 {target.label}
               </a>
             </li>
@@ -62,7 +62,7 @@ const relationshipLinks = graph.edges.flatMap((edge) => {
         </ul>
       ) : rootNode ? (
         <p class="mt-3">
-          <a class="font-medium text-[#7811a7] underline-offset-2 hover:underline" href={rootNode.href}>
+          <a class="font-medium text-brand-blue underline-offset-2 hover:underline" href={rootNode.href}>
             {rootNode.label}
           </a>
         </p>
