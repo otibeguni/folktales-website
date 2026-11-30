@@ -79,11 +79,11 @@ const {
       <div class="reader-paper mx-auto">
         <header class="reader-header">
           {kicker && <p class="reader-kicker">{kicker}</p>}
-          <h1 class="reader-title">{title}</h1>
+          <h1 class="reader-title" data-pagefind-body>{title}</h1>
           {subtitle && <p class="reader-subtitle">{subtitle}</p>}
         </header>
 
-        <div class="reader-body">
+        <div class="reader-body" data-pagefind-body>
           <slot />
         </div>
       </div>

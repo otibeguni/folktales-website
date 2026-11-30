@@ -51,7 +51,7 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
   </head>
   <body>
     <AppShell breadcrumbs={breadcrumbs} site={Astro.site} currentPath={Astro.url.pathname}>
-      <article class="prose mx-auto max-w-3xl pb-12">
+      <article class="prose mx-auto max-w-3xl pb-12" data-pagefind-body>
         <slot />
       </article>
     </AppShell>

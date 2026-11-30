@@ -23,7 +23,7 @@ const blogListItems = sortedBlogs.map(({ id, slug, title, postType, publishedAt,
   description={t("common.siteDescription")}
   breadcrumbs={[{ label: "Blog", href: "/blog" }]}
 >
-  <div class="not-prose" data-pagefind-body>
+  <div class="not-prose" data-pagefind-ignore="all">
     <BlogPaginatedList data={blogListItems} path="blog" client:load />
   </div>
 </MarkdownBreadcrumbLayout>

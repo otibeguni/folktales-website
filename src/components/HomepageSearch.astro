@@ -106,11 +106,8 @@ const resourceSearchIndex = (await getAllResources()).map(({ data }) => ({
   }
 
   function resourceMatches(resource: ResourceSearchEntry, queries: string[]): boolean {
-    const searchable = [resource.title, resource.type, resource.source]
-      .map(normalizeSearchText);
-    return queries.some((query) =>
-      searchable.some((value) => value.includes(normalizeSearchText(query)))
-    );
+    const title = normalizeSearchText(resource.title);
+    return queries.some((query) => title.includes(normalizeSearchText(query)));
   }
 
   function appendMatchedExcerpt(target: HTMLElement, excerpt: string) {
