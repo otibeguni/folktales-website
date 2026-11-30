@@ -17,6 +17,7 @@ interface Props {
   alternateLinks?: AlternateLink[];
   openGraphType?: string;
   breadcrumbs?: IBreadcrumbs[];
+  fullBleed?: boolean;
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   alternateLinks = [],
   openGraphType = schema ? "article" : "website",
   breadcrumbs = [],
+  fullBleed = false,
 } = Astro.props as Props;
 const schemaRecord =
   schema && typeof schema === "object" ? (schema as Record<string, unknown>) : null;
@@ -90,7 +92,7 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
     {breadcrumbStructuredData && <Schema item={breadcrumbStructuredData} />}
   </head>
   <body>
-    <AppShell breadcrumbs={breadcrumbs} site={Astro.site} currentPath={Astro.url.pathname}>
+    <AppShell breadcrumbs={breadcrumbs} site={Astro.site} currentPath={Astro.url.pathname} fullBleed={fullBleed}>
       <slot />
     </AppShell>
   </body>
