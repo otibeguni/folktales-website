@@ -1,38 +1,62 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import HomepageSearch from '@/components/HomepageSearch.astro';
 import HomepageMasonry from '@/components/HomepageMasonry';
 import HomepageEditor from '@/components/HomepageEditor';
 import homepageConfig from '@/data/homepage-tiles.json';
 import { getHomepageCatalog, resolveHomepageTiles } from '@/utils/homepage';
+import { siteNav } from '@/components/site-nav';
+import '@/styles/homepage-gallery.css';
 
 const catalog = await getHomepageCatalog();
 const { config, tiles } = resolveHomepageTiles(homepageConfig, catalog);
 const isDev = import.meta.env.DEV;
+const chipColors = ['purple', 'yellow', 'blue', 'magenta'];
+const chipColorAt = (index: number) =>
+  chipColors[(index + Math.floor(index / chipColors.length)) % chipColors.length];
+const sectionDescriptions = [
+  'Folktales and legends to read',
+  'Shrines, customs, and local lore',
+  'Explore folklore in new ways',
+  'Artwork from the archive',
+  'Notes, research, and discoveries',
+  'Stories and collections in print',
+  'Original works and translations',
+  'People, places, and motifs',
+  'Otibeguni editions and projects',
+  'Learn about our work',
+];
 ---
 
 <Layout
   title="Otibeguni | Reviving Bengali and Indigenous Folklore"
   description="We preserve, adapt, and share the rich cultural heritage of our oral traditions through books, archives, and storytelling projects built for modern audiences."
+  fullBleed
 >
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <section class="max-w-4xl space-y-6">
-      <div class="space-y-3">
-        <h1 class="max-w-4xl text-4xl font-bold leading-tight text-ink sm:text-5xl">
-          Reviving Bengali and Indigenous Folklore
-        </h1>
-        <p class="max-w-3xl text-base leading-7 text-muted sm:text-lg">
-          We preserve, adapt, and share the rich cultural heritage of our oral traditions
-          through books, archives, and storytelling projects built for modern audiences.
-        </p>
-      </div>
+  <div class="home-gallery">
+    <section class="home-gallery__intro" aria-label="Explore Otibeguni">
+      <h1>Reviving Bengali and Indigenous Folklore</h1>
+      <p>
+        We preserve, adapt, and share the rich cultural heritage of our oral traditions
+        through books, archives, and storytelling projects built for modern audiences.
+      </p>
 
-      <div>
-        <HomepageSearch />
-      </div>
+      <nav class="home-gallery__sections" aria-label="Explore site sections">
+        {
+          siteNav.map((item, index) => (
+            <a
+              href={item.href}
+              class={`home-gallery__chip home-gallery__chip--${chipColorAt(index)}`}
+              style={`--chip-index:${Math.min(index, 9)}`}
+            >
+              <span class="home-gallery__chip-title">{item.label}</span>
+              <span class="home-gallery__chip-description">{sectionDescriptions[index]}</span>
+            </a>
+          ))
+        }
+      </nav>
     </section>
 
-    <section class="mt-10" aria-label="Featured folklore and publications">
+    <section class="home-gallery__field" aria-label="Featured folklore and publications">
       {
         isDev ? (
           <HomepageEditor

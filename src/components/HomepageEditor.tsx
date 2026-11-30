@@ -349,9 +349,9 @@ export default function HomepageEditor({
   };
 
   return (
-    <div>
+    <div className="home-gallery__editor">
       {!isPreviewing && (
-        <div className="mb-4 flex justify-end">
+        <div className="home-gallery__editor-tools">
           <div
             className="inline-flex items-center gap-1 rounded-xl border border-line bg-panel/95 p-1.5 shadow-sm"
             role="toolbar"

@@ -1,13 +1,14 @@
 ---
 import { localizePath } from "@/utils/site-text";
-import ZohoSignupButton from "@/components/ZohoSignupButton.astro";
+import SiteSearch from "@/components/HomepageSearch.astro";
 ---
 
 <header
-  class="sticky top-0 z-30 border-b border-line/80 bg-panel/95 shadow-sm backdrop-blur"
+  class="site-header sticky top-0 z-30 border-b border-line/80 bg-panel/95 shadow-sm backdrop-blur"
+  data-site-header
   data-pagefind-ignore
 >
-  <div class="site-header-inner flex min-h-[4.5rem] items-center justify-start gap-3 px-4 sm:px-6">
+  <div class="site-header-inner relative flex min-h-[4.5rem] items-center gap-3 px-4 sm:px-6">
     <button
       type="button"
       class="site-header-open inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-panel text-muted shadow-sm transition hover:border-line hover:text-ink lg:invisible lg:pointer-events-none"
@@ -33,13 +34,181 @@ import ZohoSignupButton from "@/components/ZohoSignupButton.astro";
 
     <a
       href={localizePath("/")}
-      class="site-header-brand min-w-0 text-left text-lg font-semibold tracking-tight text-ink no-underline"
+      class="site-header-brand absolute left-1/2 max-w-[60%] -translate-x-1/2 truncate text-center text-lg font-semibold tracking-tight text-ink no-underline"
     >
       Otibeguni
     </a>
 
-    <div class="ml-auto shrink-0">
-      <ZohoSignupButton />
+    <button
+      type="button"
+      class="site-header-search-trigger ml-auto"
+      aria-label="Search Otibeguni"
+      aria-controls="site-header-search-panel"
+      aria-expanded="false"
+      data-header-search-trigger
+    >
+      <svg class="site-header-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.7" stroke="currentColor" stroke-width="2" />
+        <path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="site-header-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div
+      id="site-header-search-panel"
+      class="site-header-search-panel"
+      aria-hidden="true"
+      inert
+      data-header-search-panel
+    >
+      <SiteSearch />
     </div>
   </div>
 </header>
+
+<script>
+  const siteHeader = document.querySelector("[data-site-header]");
+
+  if (siteHeader instanceof HTMLElement) {
+    const searchTrigger = siteHeader.querySelector("[data-header-search-trigger]");
+    const searchPanel = siteHeader.querySelector("[data-header-search-panel]");
+    const searchInput = searchPanel?.querySelector("input");
+    let lastPosition = window.scrollY;
+    let frame = 0;
+
+    if (searchTrigger instanceof HTMLButtonElement && searchPanel instanceof HTMLElement) {
+      const setSearchOpen = (open: boolean) => {
+        siteHeader.classList.toggle("is-search-open", open);
+        searchTrigger.setAttribute("aria-expanded", String(open));
+        searchTrigger.setAttribute("aria-label", open ? "Close search" : "Search Otibeguni");
+        searchPanel.setAttribute("aria-hidden", String(!open));
+        searchPanel.inert = !open;
+        if (open && searchInput instanceof HTMLInputElement) searchInput.focus();
+      };
+
+      searchTrigger.addEventListener("click", () => {
+        setSearchOpen(!siteHeader.classList.contains("is-search-open"));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && siteHeader.classList.contains("is-search-open")) {
+          setSearchOpen(false);
+          searchTrigger.focus();
+        }
+      });
+      document.addEventListener("pointerdown", (event) => {
+        if (event.target instanceof Node &&
+          !searchTrigger.contains(event.target) &&
+          !searchPanel.contains(event.target)) {
+          setSearchOpen(false);
+        }
+      });
+    }
+
+    const setHidden = (hidden: boolean) => {
+      siteHeader.classList.toggle("is-hidden", hidden);
+      siteHeader.inert = hidden;
+      siteHeader.setAttribute("aria-hidden", String(hidden));
+    };
+
+    const syncScroll = () => {
+      frame = 0;
+      const position = window.scrollY;
+      const movement = position - lastPosition;
+
+      if (position < 24 || movement < -6) {
+        setHidden(false);
+      } else if (position > 96 && movement > 6 && !siteHeader.contains(document.activeElement)) {
+        setHidden(true);
+      }
+
+      if (Math.abs(movement) > 6 || position < 24) lastPosition = position;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!frame) frame = window.requestAnimationFrame(syncScroll);
+    }, { passive: true });
+    siteHeader.addEventListener("focusin", () => setHidden(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .site-header-search-trigger {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 11px;
+    background: var(--color-panel);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .site-header-search-trigger:hover,
+  .site-header.is-search-open .site-header-search-trigger {
+    border-color: var(--color-brand-yellow);
+    background: var(--color-panel-raised);
+  }
+
+  .site-header-search-trigger:focus-visible {
+    outline: 3px solid var(--color-brand-yellow);
+    outline-offset: 3px;
+  }
+
+  .site-header-search-trigger svg { width: 20px; height: 20px; }
+  .site-header-close-icon,
+  .site-header.is-search-open .site-header-search-icon { display: none; }
+  .site-header.is-search-open .site-header-close-icon { display: block; }
+
+  .site-header-search-panel {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 8px);
+    right: 1rem;
+    width: min(680px, calc(100vw - 2rem));
+    max-height: min(70vh, 600px);
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: var(--color-panel);
+    box-shadow: 0 20px 55px rgb(0 0 0 / 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 220ms;
+  }
+
+  .site-header.is-search-open .site-header-search-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .site-header-search-trigger,
+    .site-header-search-panel { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    .site-header-search-panel { padding: 12px; }
+  }
+</style>

@@ -38,6 +38,13 @@ export default function HomepageMasonry({
     const gridElement = gridElementRef.current;
     if (!gridElement) return;
 
+    if (!editable) {
+      gridElement.classList.remove("is-muuri");
+      setIsMuuriActive(false);
+      setIsReady(true);
+      return;
+    }
+
     let cancelled = false;
     let grid: Muuri | null = null;
     let resizeObserver: ResizeObserver | null = null;
@@ -225,6 +232,7 @@ export default function HomepageMasonry({
               )}
 
               <div className="homepage-tile-body">
+                <span className="homepage-tile-type">{tile.typeLabel}</span>
                 <h2 className="homepage-tile-title">{tile.title}</h2>
                 <p className="homepage-tile-description">{tile.description}</p>
               </div>
