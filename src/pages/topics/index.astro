@@ -12,24 +12,20 @@ const topics = (await getAllTopics()).map((topic) => ({
 
 <Layout
   title={"Topics | " + t("common.siteTitle")}
-  breadcrumbs={[{ label: "Topics", href: "/topics" }]}
+  description={t("pages.topics.pageDescription")}
+  fullBleed
 >
-  <div data-pagefind-body>
+  <div data-pagefind-ignore>
     <TopicList
       topics={topics}
       labels={{
         pageTitle: t("pages.topics.pageTitle"),
-        pageDescription: t("pages.topics.pageDescription"),
-        browseLabel: t("pages.topics.browseLabel"),
-        resultsLabel: t("pages.topics.resultsLabel"),
         searchLabel: t("pages.topics.searchLabel"),
         searchPlaceholder: t("pages.topics.searchPlaceholder"),
         categoryLabel: t("pages.topics.categoryLabel"),
         subtypeLabel: t("pages.topics.subtypeLabel"),
         allCategoriesLabel: t("pages.topics.allCategoriesLabel"),
         allSubtypesLabel: t("pages.topics.allSubtypesLabel"),
-        chooseCategoryForSubtypesLabel: t("pages.topics.chooseCategoryForSubtypesLabel"),
-        searchHelperText: t("pages.topics.searchHelperText"),
         clearFiltersLabel: t("pages.topics.clearFiltersLabel"),
         noTopicsFoundLabel: t("pages.topics.noTopicsFoundLabel"),
       }}
