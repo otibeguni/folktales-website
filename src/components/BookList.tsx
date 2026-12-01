@@ -1,531 +1,336 @@
-import { useDeferredValue, useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-import BookListItem from '@/components/BookListItem';
-import type { SourceItemAlt, WikidataItemAlt } from '@/types';
-import { getTopicDisplayLabels } from '@/utils/topic-labels';
+import type { SourceItemAlt } from '@/types';
+import '@/styles/book-gallery.css';
 
-const MAX_BOOKS = 12;
+const PAGE_SIZE = 36;
 const DEFAULT_LANGUAGE = 'bn';
+const ACCENTS = ['purple', 'blue', 'magenta', 'yellow'];
 const VALID_LANGUAGES = new Set(['bn', 'en']);
 const VALID_AVAILABILITY = new Set(['read-online', 'purchase']);
 
-const getOptionValue = (value: unknown) => {
-  if (typeof value === 'string') {
-    return value;
-  }
+type Filters = {
+  language: string;
+  availability: string;
+  category: string;
+  query: string;
+  page: number;
+};
 
+const defaultFilters: Filters = {
+  language: DEFAULT_LANGUAGE,
+  availability: '',
+  category: '',
+  query: '',
+  page: 1,
+};
+
+const getOptionValue = (value: unknown) => {
+  if (typeof value === 'string') return value;
   if (value && typeof value === 'object' && 'value' in value) {
     const nestedValue = (value as { value?: unknown }).value;
     return typeof nestedValue === 'string' ? nestedValue : '';
   }
-
   return '';
 };
 
-const parsePositivePage = (value: string | null) => {
-  if (!value) {
-    return 1;
-  }
-
-  const parsed = Number.parseInt(value, 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
-};
-
-const parseBookListState = ({
-  search,
-  validCategories,
-  validTopics,
-}: {
-  search: string;
-  validCategories: Set<string>;
-  validTopics: Set<string>;
-}) => {
+const parseFilters = (search: string, validCategories: Set<string>): Filters => {
   const params = new URLSearchParams(search);
-  const language = params.get('language');
-  const availability = params.get('availability');
-  const category = params.get('category');
-  const query = params.get('q')?.trim() ?? '';
-  const topics = params
-    .getAll('topic')
-    .filter((topic, index, allTopics) => {
-      return validTopics.has(topic) && allTopics.indexOf(topic) === index;
-    });
-
+  const language = params.get('language') ?? '';
+  const availability = params.get('availability') ?? '';
+  const category = params.get('category') ?? '';
+  const parsedPage = Number.parseInt(params.get('page') ?? '1', 10);
   return {
-    selectedLanguage: language && VALID_LANGUAGES.has(language)
-      ? language
-      : DEFAULT_LANGUAGE,
-    selectedAvailability:
-      availability && VALID_AVAILABILITY.has(availability) ? availability : '',
-    selectedCategory: category && validCategories.has(category) ? category : '',
-    searchQuery: query,
-    selectedTopics: topics,
-    currentPage: parsePositivePage(params.get('page')),
+    language: VALID_LANGUAGES.has(language) ? language : DEFAULT_LANGUAGE,
+    availability: VALID_AVAILABILITY.has(availability) ? availability : '',
+    category: validCategories.has(category) ? category : '',
+    query: params.get('q')?.trim() ?? '',
+    page: Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1,
   };
 };
 
-const BookList = ({
-  books,
-  topics,
-  labels,
-}: {
+const updateWithMotion = (update: () => void) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+  const previous = new Map<string, DOMRect>();
+  document.querySelectorAll<HTMLAnchorElement>('.book-gallery__tile').forEach((tile) => {
+    previous.set(tile.getAttribute('href') ?? '', tile.getBoundingClientRect());
+    tile.getAnimations().forEach((animation) => animation.cancel());
+  });
+  flushSync(update);
+  document.querySelectorAll<HTMLAnchorElement>('.book-gallery__tile').forEach((tile) => {
+    const rect = tile.getBoundingClientRect();
+    if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
+    const prior = previous.get(tile.getAttribute('href') ?? '');
+    if (!prior) {
+      tile.animate([
+        { opacity: 0, transform: 'scale(.96)' },
+        { opacity: 1, transform: 'scale(1)' },
+      ], { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+      return;
+    }
+    const x = prior.left - rect.left;
+    const y = prior.top - rect.top;
+    if (Math.abs(x) < 1 && Math.abs(y) < 1) return;
+    tile.animate([
+      { transform: `translate(${x}px, ${y}px)` },
+      { transform: 'translate(0, 0)' },
+    ], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+  });
+};
+
+const bookAccent = (slug: string) => {
+  let hash = 0;
+  for (const character of slug) hash = (hash * 31 + character.charCodeAt(0)) | 0;
+  return ACCENTS[Math.abs(hash) % ACCENTS.length];
+};
+
+const BookList = ({ books, labels }: {
   books: SourceItemAlt[];
-  topics: WikidataItemAlt[];
-  labels: { [key: string]: string };
+  labels: {
+    pageTitle: string;
+    resultsLabel: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    languageLabel: string;
+    availabilityLabel: string;
+    categoryLabel: string;
+    clearFiltersLabel: string;
+    allAvailabilityLabel: string;
+    freeLabel: string;
+    paidLabel: string;
+    allCategoryLabel: string;
+    noBooksFoundLabel: string;
+  };
 }) => {
-  const allCategories = Array.from(
-    new Set(
-      books
-        .map((book) => getOptionValue(book.category))
-        .filter((category) => Boolean(category)),
-    ),
-  );
-
-  const categories = allCategories.map((category) => ({
-    label: category,
-    value: category,
-  }));
-  const validCategories = new Set(categories.map((category) => category.value));
-
-  const availableTopicSlugs = new Set(
-    books.flatMap((book) => book.topic_slugs ?? []),
-  );
-  const availableTopics = [...topics]
-    .filter((topic) => availableTopicSlugs.has(topic.slug))
-    .sort((a, b) => a.item.localeCompare(b.item));
-  const validTopicSlugs = new Set(availableTopics.map((topic) => topic.slug));
-  const getInitialState = () =>
-    parseBookListState({
-      search:
-        typeof window === 'undefined' ? '' : window.location.search,
-      validCategories,
-      validTopics: validTopicSlugs,
-    });
-  const [selectedLanguage, setSelectedLanguage] = useState(
-    () => getInitialState().selectedLanguage,
-  );
-  const [selectedAvailability, setSelectedAvailability] = useState(
-    () => getInitialState().selectedAvailability,
-  );
-  const [selectedCategory, setSelectedCategory] = useState(
-    () => getInitialState().selectedCategory,
-  );
-  const [searchQuery, setSearchQuery] = useState(
-    () => getInitialState().searchQuery,
-  );
-  const [selectedTopics, setSelectedTopics] = useState<string[]>(
-    () => getInitialState().selectedTopics,
-  );
-  const [topicQuery, setTopicQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(
-    () => getInitialState().currentPage,
-  );
-  const deferredSearchQuery = useDeferredValue(searchQuery);
-  const deferredTopicQuery = useDeferredValue(topicQuery);
-  const normalizedTopicQuery = deferredTopicQuery.trim().toLowerCase();
-  const topicSuggestions = availableTopics
-    .filter((topic) => !selectedTopics.includes(topic.slug))
-    .filter((topic) => {
-      if (!normalizedTopicQuery) {
-        return false;
-      }
-
-      const sortedTags = getTopicDisplayLabels(topic);
-      const searchableText = [topic.item, topic.slug, ...sortedTags]
-        .join(' ')
-        .toLowerCase();
-
-      return searchableText.includes(normalizedTopicQuery);
-    })
-    .slice(0, 8);
-  const selectedTopicItems = selectedTopics
-    .map((slug) => availableTopics.find((topic) => topic.slug === slug))
-    .filter(Boolean) as WikidataItemAlt[];
-  const normalizedSearchQuery = deferredSearchQuery.trim().toLowerCase();
-
-  const filteredBooks = [
-    ...books
-      .filter((book) => {
-        if (!normalizedSearchQuery) {
-          return true;
-        }
-
-        const searchableText = [
-          book.name,
-          book.slug,
-          book.author ?? '',
-        ]
-          .join(' ')
-          .toLowerCase();
-
-        return searchableText.includes(normalizedSearchQuery);
-      })
-      .filter((book) => getOptionValue(book.language) === selectedLanguage)
-      .filter((book) => {
-        if (selectedAvailability) {
-          return getOptionValue(book.availability) === selectedAvailability;
-        }
-        return true;
-      })
-      .filter((book) => {
-        if (selectedCategory) {
-          return getOptionValue(book.category) === selectedCategory;
-        }
-        return true;
-      })
-      .filter((book) => {
-        if (selectedTopics.length > 0) {
-          const topicSlugs = book.topic_slugs ?? [];
-          return selectedTopics.every((selectedTopic) =>
-            topicSlugs.includes(selectedTopic),
-          );
-        }
-        return true;
-      }),
-  ];
-  const totalPages = Math.ceil(filteredBooks.length / MAX_BOOKS);
-  const paginatedBooks = filteredBooks.slice(
-    (currentPage - 1) * MAX_BOOKS,
-    currentPage * MAX_BOOKS,
-  );
+  const categories = useMemo(() => Array.from(new Set(
+    books.map((book) => getOptionValue(book.category)).filter(Boolean),
+  )).sort((a, b) => a.localeCompare(b)), [books]);
+  const validCategories = useMemo(() => new Set(categories), [categories]);
+  const [filters, setFilters] = useState<Filters>(defaultFilters);
+  const [visibleQuery, setVisibleQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const categoriesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages > 0 ? totalPages : 1);
-    }
-  }, [currentPage, totalPages]);
+    const initial = parseFilters(window.location.search, validCategories);
+    setFilters(initial);
+    setVisibleQuery(initial.query.toLocaleLowerCase());
+    setSearchOpen(Boolean(initial.query));
+    setReady(true);
+  }, [validCategories]);
 
   useEffect(() => {
+    if (!ready) return;
+    const normalized = filters.query.trim().toLocaleLowerCase();
+    if (normalized === visibleQuery) return;
+    const timeout = window.setTimeout(() => updateWithMotion(() => setVisibleQuery(normalized)), 130);
+    return () => window.clearTimeout(timeout);
+  }, [filters.query, ready, visibleQuery]);
+
+  useEffect(() => {
+    if (!ready) return;
     const params = new URLSearchParams();
-
-    if (selectedLanguage !== DEFAULT_LANGUAGE) {
-      params.set('language', selectedLanguage);
-    }
-
-    if (selectedAvailability) {
-      params.set('availability', selectedAvailability);
-    }
-
-    if (selectedCategory) {
-      params.set('category', selectedCategory);
-    }
-
-    if (searchQuery.trim()) {
-      params.set('q', searchQuery.trim());
-    }
-
-    selectedTopics.forEach((topic) => {
-      params.append('topic', topic);
-    });
-
-    if (currentPage > 1) {
-      params.set('page', String(currentPage));
-    }
-
+    if (filters.language !== DEFAULT_LANGUAGE) params.set('language', filters.language);
+    if (filters.availability) params.set('availability', filters.availability);
+    if (filters.category) params.set('category', filters.category);
+    if (filters.query.trim()) params.set('q', filters.query.trim());
+    if (filters.page > 1) params.set('page', String(filters.page));
     const nextSearch = params.toString();
-    const nextUrl = nextSearch
-      ? `${window.location.pathname}?${nextSearch}`
-      : window.location.pathname;
-    const currentUrl = `${window.location.pathname}${window.location.search}`;
-
-    if (currentUrl !== nextUrl) {
+    const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
       window.history.replaceState(window.history.state, '', nextUrl);
     }
-  }, [
-    currentPage,
-    searchQuery,
-    selectedAvailability,
-    selectedCategory,
-    selectedLanguage,
-    selectedTopics,
-  ]);
+  }, [filters, ready]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      const nextState = parseBookListState({
-        search: window.location.search,
-        validCategories,
-        validTopics: validTopicSlugs,
+    const onPopState = () => {
+      const next = parseFilters(window.location.search, validCategories);
+      updateWithMotion(() => {
+        setFilters(next);
+        setVisibleQuery(next.query.toLocaleLowerCase());
       });
-
-      setSelectedLanguage(nextState.selectedLanguage);
-      setSelectedAvailability(nextState.selectedAvailability);
-      setSelectedCategory(nextState.selectedCategory);
-      setSearchQuery(nextState.searchQuery);
-      setSelectedTopics(nextState.selectedTopics);
-      setCurrentPage(nextState.currentPage);
-      setTopicQuery('');
+      setSearchOpen(Boolean(next.query));
+      setCategoriesOpen(false);
     };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [validCategories]);
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, [validCategories, validTopicSlugs]);
+  useEffect(() => { if (searchOpen) searchRef.current?.focus(); }, [searchOpen]);
 
-  const handleLanguageChange = (
-    event: React.ChangeEvent<HTMLSelectElement>,
-  ) => {
-    event.preventDefault();
-    setCurrentPage(1);
-    setSelectedLanguage(event.target.value);
-  };
+  useEffect(() => {
+    if (!categoriesOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!categoriesRef.current?.contains(event.target as Node)) setCategoriesOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setCategoriesOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [categoriesOpen]);
 
-  const handleCategoryChange = (
-    event: React.ChangeEvent<HTMLSelectElement>,
-  ) => {
-    event.preventDefault();
-    setCurrentPage(1);
-    setSelectedCategory(event.target.value);
-  };
+  const filteredBooks = useMemo(() => books.filter((book) => {
+    if (getOptionValue(book.language) !== filters.language) return false;
+    if (filters.availability && getOptionValue(book.availability) !== filters.availability) return false;
+    if (filters.category && getOptionValue(book.category) !== filters.category) return false;
+    if (!visibleQuery) return true;
+    return [book.name, book.slug, book.author ?? '']
+      .join(' ').toLocaleLowerCase().includes(visibleQuery);
+  }), [books, filters.language, filters.availability, filters.category, visibleQuery]);
+  const visibleBooks = filteredBooks.slice(0, filters.page * PAGE_SIZE);
 
-  const handleAvailabilityChange = (
-    event: React.ChangeEvent<HTMLSelectElement>,
-  ) => {
-    event.preventDefault();
-    setCurrentPage(1);
-    setSelectedAvailability(event.target.value);
-  };
-
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    event.preventDefault();
-    setCurrentPage(1);
-    setSearchQuery(event.target.value);
-  };
-
-  const toggleTopic = (topicSlug: string) => {
-    setCurrentPage(1);
-    setSelectedTopics((current) =>
-      current.includes(topicSlug)
-        ? current.filter((item) => item !== topicSlug)
-        : [...current, topicSlug],
-    );
-    setTopicQuery('');
-  };
-
+  const changeFilter = (changes: Partial<Filters>) => updateWithMotion(() =>
+    setFilters((current) => ({ ...current, ...changes, page: 1 })));
   const clearFilters = () => {
-    setCurrentPage(1);
-    setSelectedLanguage(DEFAULT_LANGUAGE);
-    setSelectedAvailability('');
-    setSelectedCategory('');
-    setSearchQuery('');
-    setSelectedTopics([]);
-    setTopicQuery('');
+    updateWithMotion(() => {
+      setFilters(defaultFilters);
+      setVisibleQuery('');
+    });
+    setSearchOpen(false);
   };
 
   return (
-    <div className="container mx-auto min-h-screen max-w-4xl">
-      <div className="mx-3 my-8 flex flex-col gap-6 lg:mx-0">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            {labels.pageTitle}
-          </h1>
-          <p className="max-w-2xl text-base text-muted md:text-lg">
-            {labels.pageDescription}
-          </p>
+    <section className="book-gallery" aria-label={labels.pageTitle}>
+      <div className="book-gallery__header">
+        <div className="book-gallery__heading-row">
+          <h1>{labels.pageTitle}</h1>
+          <span className="book-gallery__count" aria-live="polite">
+            {filteredBooks.length} {labels.resultsLabel}
+          </span>
+        </div>
+        <div className="book-gallery__controls">
+          <div className={`book-gallery__search${searchOpen ? ' is-open' : ''}${filters.query ? ' has-query' : ''}`}>
+            <button type="button" className="book-gallery__search-trigger"
+              aria-label={labels.searchLabel} aria-expanded={searchOpen}
+              aria-controls="book-gallery-search-input"
+              onClick={() => searchOpen ? searchRef.current?.focus() : setSearchOpen(true)}>
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+            </button>
+            <input ref={searchRef} id="book-gallery-search-input" type="search"
+              aria-label={labels.searchLabel} placeholder={labels.searchPlaceholder}
+              value={filters.query} disabled={!searchOpen}
+              onChange={(event) => setFilters((current) => ({ ...current, query: event.target.value, page: 1 }))} />
+            <button type="button" className="book-gallery__search-close"
+              aria-label="Close and clear search" disabled={!searchOpen}
+              onClick={() => {
+                updateWithMotion(() => {
+                  setFilters((current) => ({ ...current, query: '', page: 1 }));
+                  setVisibleQuery('');
+                });
+                setSearchOpen(false);
+              }}>
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="book-gallery__availability" role="group" aria-label={labels.availabilityLabel}>
+            {[
+              { value: '', label: labels.allAvailabilityLabel },
+              { value: 'read-online', label: labels.freeLabel },
+              { value: 'purchase', label: labels.paidLabel },
+            ].map((option) => (
+              <button key={option.value || 'all'} type="button"
+                className={filters.availability === option.value ? 'is-active' : ''}
+                aria-label={option.label} aria-pressed={filters.availability === option.value}
+                onClick={() => changeFilter({ availability: option.value })}>
+                {option.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="book-gallery__language" role="group" aria-label={labels.languageLabel}>
+            {[
+              { value: 'bn', label: 'বাংলা' },
+              { value: 'en', label: 'English' },
+            ].map((option) => (
+              <button key={option.value} type="button" className={filters.language === option.value ? 'is-active' : ''}
+                aria-label={option.value === 'bn' ? 'Bengali' : 'English'}
+                aria-pressed={filters.language === option.value}
+                onClick={() => changeFilter({ language: option.value })}>
+                {option.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <section className="bg-base-200/50 rounded-3xl border border-base-300 p-4 md:p-6">
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h2 className="text-xl font-semibold">{labels.browseLabel}</h2>
-                <p className="text-sm text-muted md:text-base">
-                  {filteredBooks.length} {labels.resultsLabel}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm self-start md:self-auto"
-                disabled={
-                  selectedLanguage === DEFAULT_LANGUAGE &&
-                  !searchQuery.trim() &&
-                  !selectedAvailability &&
-                  !selectedCategory &&
-                  selectedTopics.length === 0
-                }
-                onClick={clearFilters}
-              >
-                {labels.clearFiltersLabel}
-              </button>
+        <div ref={categoriesRef} className={`book-gallery__categories${categoriesOpen ? ' is-open' : ''}`}>
+          <button type="button" className="book-gallery__category-current"
+            aria-label={`${labels.categoryLabel}: ${filters.category || labels.allCategoryLabel}`}
+            aria-expanded={categoriesOpen} aria-controls="book-gallery-category-options"
+            onClick={() => setCategoriesOpen((open) => !open)}>
+            {filters.category || labels.allCategoryLabel}
+          </button>
+          <div id="book-gallery-category-options" className="book-gallery__category-options-wrap"
+            aria-hidden={!categoriesOpen}>
+            <div className="book-gallery__category-options" role="group" aria-label={labels.categoryLabel}>
+              {['', ...categories].filter((category) => category !== filters.category).map((category) => (
+                <button key={category || 'all'} type="button" disabled={!categoriesOpen}
+                  onClick={() => {
+                    changeFilter({ category });
+                    setCategoriesOpen(false);
+                  }}>
+                  {category || labels.allCategoryLabel}
+                </button>
+              ))}
             </div>
-
-            <div className="grid gap-4 md:grid-cols-3">
-              <label className="form-control w-full md:col-span-3">
-                <span className="mb-2 text-sm font-medium text-muted">
-                  {labels.searchLabel}
-                </span>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={handleSearchChange}
-                  className="input input-bordered w-full"
-                  placeholder={labels.searchPlaceholder}
-                />
-                <span className="mt-2 text-sm text-subtle">
-                  {labels.searchHelperText}
-                </span>
-              </label>
-
-              <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-muted">
-                  {labels.languageLabel}
-                </span>
-                <select
-                  value={selectedLanguage}
-                  onChange={handleLanguageChange}
-                  className="select select-bordered w-full"
-                >
-                  <option value="en">English</option>
-                  <option value="bn">Bengali</option>
-                </select>
-              </label>
-
-              <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-muted">
-                  {labels.availabilityLabel}
-                </span>
-                <select
-                  value={selectedAvailability}
-                  onChange={handleAvailabilityChange}
-                  className="select select-bordered w-full"
-                >
-                  <option value="">{labels.allAvailabilityLabel}</option>
-                  <option value="read-online">{labels.readOnlineLabel}</option>
-                  <option value="purchase">{labels.availableForPurchaseLabel}</option>
-                </select>
-              </label>
-
-              <label className="form-control w-full">
-                <span className="mb-2 text-sm font-medium text-muted">
-                  {labels.categoryLabel}
-                </span>
-                <select
-                  value={selectedCategory}
-                  onChange={handleCategoryChange}
-                  className="select select-bordered w-full"
-                >
-                  <option value="">{labels.allCategoryLabel}</option>
-                  {categories.map((category) => (
-                    <option key={category.value} value={category.value}>
-                      {category.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            {availableTopics.length > 0 && (
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-col gap-1">
-                  <p className="text-sm font-medium text-muted">
-                    {labels.topicsLabel}
-                  </p>
-                  <p className="text-sm text-subtle">
-                    {labels.topicHelperText}
-                  </p>
-                </div>
-                <div className="relative">
-                  <input
-                    type="text"
-                    value={topicQuery}
-                    onChange={(event) => setTopicQuery(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' && topicSuggestions[0]) {
-                        event.preventDefault();
-                        toggleTopic(topicSuggestions[0].slug);
-                      }
-                    }}
-                    className="input input-bordered w-full"
-                    placeholder={labels.topicSearchPlaceholder}
-                  />
-                  {topicSuggestions.length > 0 && (
-                    <div className="bg-base-100 absolute z-10 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-base-300 shadow-lg">
-                      {topicSuggestions.map((topic) => {
-                        const typeLabel = getTopicDisplayLabels(topic).join(' / ');
-
-                        return (
-                          <button
-                            key={topic.slug}
-                            type="button"
-                            className="hover:bg-base-200 flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition"
-                            onMouseDown={(event) => {
-                              event.preventDefault();
-                              toggleTopic(topic.slug);
-                            }}
-                          >
-                            <span className="font-medium leading-snug">
-                              {topic.item}
-                            </span>
-                            {typeLabel && (
-                              <span className="text-sm text-muted">
-                                {typeLabel}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                  {normalizedTopicQuery && topicSuggestions.length === 0 && (
-                    <div className="mt-2 text-sm text-subtle">
-                      {labels.noMatchingTopicsLabel}
-                    </div>
-                  )}
-                </div>
-                {selectedTopicItems.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {selectedTopicItems.map((topic) => (
-                      <button
-                        key={topic.slug}
-                        type="button"
-                        className="badge badge-primary gap-2 border px-3 py-3 text-primary-content"
-                        onClick={() => toggleTopic(topic.slug)}
-                      >
-                        <span>{topic.item}</span>
-                        <span aria-hidden="true">x</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
           </div>
-        </section>
+        </div>
       </div>
 
-      {paginatedBooks.length > 0 ? (
-        <div className="mx-3 flex flex-col gap-4 xl:mx-0">
-          {paginatedBooks.map((book) => (
-            <BookListItem key={book.slug} book={book} />
-          ))}
+      {visibleBooks.length > 0 ? (
+        <div className="book-gallery__field">
+          <div className="book-gallery__grid" aria-label="Book covers">
+            {visibleBooks.map((book, index) => (
+              <a key={book.slug} href={book.detailHref || `/books/${book.slug}`}
+                className={`book-gallery__tile${book.cover_image ? '' : ` book-gallery__tile--fallback book-gallery__tile--${bookAccent(book.slug)}`}`}
+                aria-label={`View ${book.name}`}>
+                {book.cover_image ? (
+                  <>
+                    <img src={book.cover_image} alt="" loading={index < 12 ? 'eager' : 'lazy'} decoding="async" />
+                    <span className="book-gallery__caption">
+                      <strong>{book.name}</strong>
+                      {book.author && <small>{book.author}</small>}
+                    </span>
+                  </>
+                ) : (
+                  <span className="book-gallery__fallback">
+                    <strong>{book.name}</strong>
+                    {book.author && <small>{book.author}</small>}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
         </div>
       ) : (
-        <div className="mx-3 rounded-2xl border border-dashed border-base-300 px-6 py-12 text-center italic xl:mx-0">
-          {labels.noBooksFoundLabel}
+        <div className="book-gallery__empty" role="status">
+          <p>{labels.noBooksFoundLabel}</p>
+          <button type="button" onClick={clearFilters}>{labels.clearFiltersLabel}</button>
         </div>
       )}
 
-      {totalPages > 1 && (
-        <div className="mt-12 flex justify-center gap-4">
-          <button
-            className="btn"
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((prev) => prev - 1)}
-          >
-            Prev
+      {visibleBooks.length < filteredBooks.length && (
+        <div className="book-gallery__more">
+          <button type="button" onClick={() => updateWithMotion(() =>
+            setFilters((current) => ({ ...current, page: current.page + 1 })))}>
+            Show more books
           </button>
-          <span className="self-center">
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            className="btn"
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((prev) => prev + 1)}
-          >
-            Next
-          </button>
+          <span>{visibleBooks.length} of {filteredBooks.length}</span>
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

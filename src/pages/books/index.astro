@@ -4,7 +4,6 @@ import BookList from "@/components/BookList";
 import Layout from "@/layouts/Layout.astro";
 import {
   getAllBooks,
-  getAllTopics,
   getBookAvailability,
   getBookCategoryLabel,
   getBookDetailPath,
@@ -18,39 +17,28 @@ const books = (await getAllBooks()).map((book) => ({
   detailHref: bookHasDetailPage(book) ? getBookDetailPath(book.slug) : undefined,
   availability: getBookAvailability(book),
 }));
-const topics = (await getAllTopics()).map((topic) => ({
-  ...topic.data,
-  slug: topic.slug,
-}));
 ---
 
 <Layout
   title={"Books | " + t("common.siteTitle")}
-  breadcrumbs={[{ label: "Books", href: "/books" }]}
+  description={t("pages.books.pageDescription")}
+  fullBleed
 >
   <BookList
     books={books}
-    topics={topics}
     labels={{
       pageTitle: t("pages.books.pageTitle"),
-      pageDescription: t("pages.books.pageDescription"),
-      browseLabel: t("pages.books.browseLabel"),
       resultsLabel: t("pages.books.resultsLabel"),
       searchLabel: t("pages.books.searchLabel"),
       searchPlaceholder: t("pages.books.searchPlaceholder"),
-      searchHelperText: t("pages.books.searchHelperText"),
       languageLabel: t("pages.books.languageLabel"),
       availabilityLabel: t("pages.books.availabilityLabel"),
       categoryLabel: t("pages.books.categoryLabel"),
-      topicsLabel: t("pages.books.topicsLabel"),
-      topicHelperText: t("pages.books.topicHelperText"),
       clearFiltersLabel: t("pages.books.clearFiltersLabel"),
       allAvailabilityLabel: t("pages.books.allAvailabilityLabel"),
-      readOnlineLabel: t("pages.books.readOnlineLabel"),
-      availableForPurchaseLabel: t("pages.books.availableForPurchaseLabel"),
+      freeLabel: t("pages.books.freeLabel"),
+      paidLabel: t("pages.books.paidLabel"),
       allCategoryLabel: t("pages.books.allCategoryLabel"),
-      topicSearchPlaceholder: t("pages.books.topicSearchPlaceholder"),
-      noMatchingTopicsLabel: t("pages.books.noMatchingTopicsLabel"),
       noBooksFoundLabel: t("pages.books.noBooksFoundLabel"),
     }}
     client:load

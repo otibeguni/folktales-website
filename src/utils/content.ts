@@ -530,7 +530,7 @@ export function getBookCategoryLabel(category?: string) {
 export function bookHasDetailPage(
   book: Pick<BookEntry, "slug" | "data"> | BookLinkFields,
 ) {
-  return Boolean(getBookAvailability(book));
+  return Boolean(book.slug);
 }
 
 export function getBookDetailPath(slug: string) {

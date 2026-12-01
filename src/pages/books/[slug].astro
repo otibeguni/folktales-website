@@ -115,7 +115,9 @@ const descriptionSegments = [
   `in ${languageLabel}`,
   isReadOnline
     ? "from Otibeguni's folklore library"
-    : "with related stories and topics from Otibeguni",
+    : book.data.url
+      ? "with related stories and topics from Otibeguni"
+      : "in the Otibeguni book catalog",
 ].filter(Boolean);
 
 const pageDescription = `${descriptionSegments.join(" ")}.`;
@@ -140,10 +142,12 @@ const schemaData = {
   }),
   ...(categoryLabel && { genre: categoryLabel }),
   ...(book.data.url && { sameAs: [book.data.url] }),
-  potentialAction: {
-    "@type": "ReadAction",
-    target: canonicalUrl,
-  },
+  ...(isReadOnline && {
+    potentialAction: {
+      "@type": "ReadAction",
+      target: canonicalUrl,
+    },
+  }),
 };
 
 ---
@@ -205,6 +209,7 @@ const schemaData = {
                 )
               }
             </div>
+            {!availability && <p class="text-sm text-muted">No reading link is listed for this book.</p>}
           </div>
         </div>
       </section>
