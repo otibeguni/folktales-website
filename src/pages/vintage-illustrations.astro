@@ -3,24 +3,13 @@ import VintageIllustrationsGallery from "@/components/VintageIllustrationsGaller
 import Layout from "@/layouts/Layout.astro";
 import { t } from "@/utils/site-text";
 
-const breadcrumbs = [
-  { label: t("pages.vintageIllustrations.pageTitle"), href: "/vintage-illustrations" },
-];
 ---
 
 <Layout
   title={`${t("pages.vintageIllustrations.pageTitle")} | ${t("common.siteTitle")}`}
   description={t("pages.vintageIllustrations.pageDescription")}
   pagefindSummary={false}
-  breadcrumbs={breadcrumbs}
+  fullBleed
 >
-  <section class="mx-auto flex max-w-6xl flex-col gap-8">
-    <div class="flex flex-col gap-3">
-      <h1 class="text-4xl font-bold tracking-tight text-ink md:text-5xl" data-pagefind-body>
-        {t("pages.vintageIllustrations.pageTitle")}
-      </h1>
-    </div>
-
-    <VintageIllustrationsGallery client:load />
-  </section>
+  <VintageIllustrationsGallery client:load />
 </Layout>

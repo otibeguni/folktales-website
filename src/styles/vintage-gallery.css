@@ -1,0 +1,253 @@
+.vintage-gallery {
+  container-type: inline-size;
+  min-height: 360px;
+  background: #000;
+  color: #fff;
+}
+
+.vintage-gallery *,
+.vintage-gallery *::before,
+.vintage-gallery *::after { box-sizing: border-box; }
+
+.vintage-gallery button { font: inherit; cursor: pointer; }
+.vintage-gallery button:focus-visible {
+  outline: 3px solid var(--color-brand-yellow);
+  outline-offset: -3px;
+}
+
+.vintage-gallery__header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 18px 18px 22px;
+  background: #000;
+}
+
+.vintage-gallery__header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 760;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.vintage-gallery__header span {
+  color: #d0bed7;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vintage-gallery__field { position: relative; }
+.vintage-gallery__field::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 80px;
+  background: linear-gradient(to bottom, #000, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.vintage-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+}
+
+.vintage-gallery__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  background: #100a15;
+}
+
+.vintage-gallery__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(.16,1,.3,1), filter 250ms ease;
+}
+
+.vintage-gallery__tile:hover img,
+.vintage-gallery__tile:focus-visible img { transform: scale(1.045); }
+.vintage-gallery__tile.is-loading img { filter: brightness(.5); }
+
+.vintage-gallery__tile-loading {
+  position: absolute;
+  inset: auto 8px 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 1px 8px #000;
+}
+
+.vintage-gallery__status {
+  min-height: 280px;
+  padding: 55px 18px;
+  color: #d0bed7;
+  font-size: 14px;
+}
+
+.vintage-gallery__status p { margin: 0 0 14px; }
+.vintage-gallery__status button {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid rgb(255 255 255 / .32);
+  border-radius: 10px;
+  background: #7811a7;
+  color: #fff;
+  font-weight: 700;
+}
+
+.vintage-gallery__load-error {
+  margin: 0;
+  padding: 0 18px 16px;
+  color: #ffe306;
+  font-size: 13px;
+}
+
+.vintage-gallery__dialog {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 4px;
+  background: #0b0711;
+  box-shadow: 0 24px 80px rgb(0 0 0 / .5);
+  color: #fff;
+  transition: width 300ms cubic-bezier(.2,.8,.2,1), height 300ms cubic-bezier(.2,.8,.2,1);
+}
+
+.vintage-gallery__dialog::backdrop {
+  background: rgb(0 0 0 / .88);
+  backdrop-filter: blur(10px);
+  animation: vintage-backdrop-in 400ms ease-out both;
+}
+
+.vintage-gallery__dialog.is-closing::backdrop {
+  animation: vintage-backdrop-out 380ms ease-in forwards;
+}
+
+@keyframes vintage-backdrop-in {
+  from { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); }
+  to { background: rgb(0 0 0 / .88); backdrop-filter: blur(10px); }
+}
+
+@keyframes vintage-backdrop-out {
+  from { background: rgb(0 0 0 / .88); backdrop-filter: blur(10px); }
+  to { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); }
+}
+
+.vintage-gallery__dialog > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  animation: vintage-image-in 280ms ease-out both;
+}
+
+@keyframes vintage-image-in {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+.vintage-gallery__dialog-close,
+.vintage-gallery__dialog-arrow {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / .35);
+  border-radius: 50%;
+  background: rgb(10 5 18 / .72);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.vintage-gallery__dialog-close:hover,
+.vintage-gallery__dialog-arrow:hover {
+  background: #7811a7;
+  transform: scale(1.06);
+}
+
+.vintage-gallery__dialog-close { top: 10px; right: 10px; }
+.vintage-gallery__dialog-arrow { top: calc(50% - 20px); }
+.vintage-gallery__dialog-arrow--previous { left: 10px; }
+.vintage-gallery__dialog-arrow--next { right: 10px; }
+
+.vintage-gallery__dialog-count,
+.vintage-gallery__dialog-error {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 50%;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgb(10 5 18 / .75);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.vintage-gallery__dialog-error {
+  bottom: 45px;
+  max-width: calc(100% - 20px);
+  color: #ffe306;
+  white-space: normal;
+  text-align: center;
+}
+
+@container (max-width: 900px) {
+  .vintage-gallery__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@container (max-width: 680px) {
+  .vintage-gallery__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container (max-width: 500px) {
+  .vintage-gallery__header { padding: 11px 10px 17px; }
+  .vintage-gallery__header h1 { font-size: 24px; }
+  .vintage-gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vintage-gallery__dialog-arrow { width: 36px; height: 36px; top: calc(50% - 18px); }
+  .vintage-gallery__dialog-arrow--previous { left: 7px; }
+  .vintage-gallery__dialog-arrow--next { right: 7px; }
+}
+
+@container (max-width: 340px) {
+  .vintage-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vintage-gallery__tile img,
+  .vintage-gallery__dialog,
+  .vintage-gallery__dialog-close,
+  .vintage-gallery__dialog-arrow { transition: none; }
+  .vintage-gallery__dialog::backdrop,
+  .vintage-gallery__dialog.is-closing::backdrop,
+  .vintage-gallery__dialog > img { animation: none; }
+}
