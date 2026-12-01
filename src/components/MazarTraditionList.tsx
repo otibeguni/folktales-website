@@ -1,360 +1,177 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-import type { IMazarTraditionListItem, WikidataItemAlt } from '@/types';
-import { getTopicDisplayLabels } from '@/utils/topic-labels';
+import type { IMazarTraditionListItem } from '@/types';
+import '@/styles/mazar-gallery.css';
 
-const ITEMS_PER_PAGE = 12;
+type Tradition = Pick<IMazarTraditionListItem, 'slug' | 'title' | 'summary'>;
+const ACCENTS = ['purple', 'blue', 'magenta', 'yellow'];
 
-const parsePositivePage = (value: string | null) => {
-  if (!value) return 1;
-  const parsed = Number.parseInt(value, 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const detailTransform = (tile: DOMRect, pane: DOMRect) => {
+  const x = tile.left + tile.width / 2 - (pane.left + pane.width / 2);
+  const y = tile.top + tile.height / 2 - (pane.top + pane.height / 2);
+  return `translate(${x}px, ${y}px) scale(${tile.width / pane.width}, ${tile.height / pane.height})`;
 };
-
-const parseListState = (search: string, validTopics: Set<string>) => {
-  const params = new URLSearchParams(search);
-  const topics = params
-    .getAll('topic')
-    .filter((topic, index, allTopics) => {
-      return validTopics.has(topic) && allTopics.indexOf(topic) === index;
-    });
-
-  return {
-    searchQuery: params.get('q')?.trim() ?? '',
-    selectedTopics: topics,
-    currentPage: parsePositivePage(params.get('page')),
-  };
-};
-
-interface Labels {
-  pageTitle: string;
-  pageDescription: string;
-  browseLabel: string;
-  resultsLabel: string;
-  searchLabel: string;
-  searchPlaceholder: string;
-  searchHelperText: string;
-  topicsLabel: string;
-  topicHelperText: string;
-  topicSearchPlaceholder: string;
-  noMatchingTopicsLabel: string;
-  clearFiltersLabel: string;
-  noSaintsFoundLabel: string;
-  previousLabel: string;
-  nextLabel: string;
-  pageLabel: string;
-}
 
 const MazarTraditionList = ({
   traditions,
-  topics,
-  labels,
+  title,
 }: {
-  traditions: IMazarTraditionListItem[];
-  topics: WikidataItemAlt[];
-  labels: Labels;
+  traditions: Tradition[];
+  title: string;
 }) => {
-  const availableTopics = useMemo(() => {
-    const availableSlugs = new Set(
-      traditions.flatMap((tradition) => tradition.topic_slugs),
-    );
-    return topics
-      .filter((topic) => availableSlugs.has(topic.slug))
-      .sort((left, right) => left.item.localeCompare(right.item));
-  }, [topics, traditions]);
-  const validTopicSlugs = useMemo(
-    () => new Set(availableTopics.map((topic) => topic.slug)),
-    [availableTopics],
-  );
-  const getInitialState = () =>
-    parseListState(
-      typeof window === 'undefined' ? '' : window.location.search,
-      validTopicSlugs,
-    );
-  const [searchQuery, setSearchQuery] = useState(
-    () => getInitialState().searchQuery,
-  );
-  const [selectedTopics, setSelectedTopics] = useState<string[]>(
-    () => getInitialState().selectedTopics,
-  );
-  const [topicQuery, setTopicQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(
-    () => getInitialState().currentPage,
-  );
-  const deferredSearchQuery = useDeferredValue(searchQuery);
-  const deferredTopicQuery = useDeferredValue(topicQuery);
-  const normalizedSearchQuery = deferredSearchQuery.trim().toLowerCase();
-  const normalizedTopicQuery = deferredTopicQuery.trim().toLowerCase();
+  const [activeTradition, setActiveTradition] = useState<Tradition | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [bodyHtml, setBodyHtml] = useState('');
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const activeTileRef = useRef<HTMLButtonElement | null>(null);
+  const detailMovingRef = useRef(false);
 
-  const topicSuggestions = availableTopics
-    .filter((topic) => !selectedTopics.includes(topic.slug))
-    .filter((topic) => {
-      if (!normalizedTopicQuery) return false;
-      return [topic.item, topic.slug, ...getTopicDisplayLabels(topic)]
-        .join(' ')
-        .toLowerCase()
-        .includes(normalizedTopicQuery);
-    })
-    .slice(0, 8);
-  const selectedTopicItems = selectedTopics
-    .map((slug) => availableTopics.find((topic) => topic.slug === slug))
-    .filter((topic): topic is WikidataItemAlt => Boolean(topic));
+  const openTradition = (tradition: Tradition, index: number, tile: HTMLButtonElement) => {
+    const dialog = dialogRef.current;
+    const template = document.getElementById(`mazar-tradition-body-${tradition.slug}`);
+    if (!dialog || dialog.open || detailMovingRef.current ||
+      !(template instanceof HTMLTemplateElement)) return;
 
-  const filteredTraditions = traditions
-    .filter((tradition) => {
-      if (!normalizedSearchQuery) return true;
-      const searchableText = [
-        tradition.title,
-        tradition.slug,
-        tradition.summary,
-        ...tradition.topics.flatMap((topic) => [
-          topic.item,
-          topic.slug,
-          ...getTopicDisplayLabels(topic),
-        ]),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return searchableText.includes(normalizedSearchQuery);
-    })
-    .filter((tradition) => {
-      return selectedTopics.every((topic) =>
-        tradition.topic_slugs.includes(topic),
-      );
+    const tileRect = tile.getBoundingClientRect();
+    activeTileRef.current = tile;
+    // The template contains Markdown rendered by Astro from this repository.
+    flushSync(() => {
+      setActiveTradition(tradition);
+      setActiveIndex(index);
+      setBodyHtml(template.innerHTML);
     });
+    tile.style.visibility = 'hidden';
+    dialog.showModal();
+    if (prefersReducedMotion()) return;
 
-  const totalPages = Math.ceil(filteredTraditions.length / ITEMS_PER_PAGE);
-  const paginatedTraditions = filteredTraditions.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE,
-  );
-
-  useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages > 0 ? totalPages : 1);
-    }
-  }, [currentPage, totalPages]);
-
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (searchQuery.trim()) params.set('q', searchQuery.trim());
-    selectedTopics.forEach((topic) => params.append('topic', topic));
-    if (currentPage > 1) params.set('page', String(currentPage));
-
-    const nextSearch = params.toString();
-    const nextUrl = nextSearch
-      ? `${window.location.pathname}?${nextSearch}`
-      : window.location.pathname;
-    const currentUrl = `${window.location.pathname}${window.location.search}`;
-    if (currentUrl !== nextUrl) {
-      window.history.replaceState(window.history.state, '', nextUrl);
-    }
-  }, [currentPage, searchQuery, selectedTopics]);
-
-  useEffect(() => {
-    const handlePopState = () => {
-      const nextState = parseListState(
-        window.location.search,
-        validTopicSlugs,
-      );
-      setSearchQuery(nextState.searchQuery);
-      setSelectedTopics(nextState.selectedTopics);
-      setCurrentPage(nextState.currentPage);
-      setTopicQuery('');
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, [validTopicSlugs]);
-
-  const toggleTopic = (slug: string) => {
-    setCurrentPage(1);
-    setSelectedTopics((current) =>
-      current.includes(slug)
-        ? current.filter((topic) => topic !== slug)
-        : [...current, slug],
+    detailMovingRef.current = true;
+    const paneRect = dialog.getBoundingClientRect();
+    const paneMotion = dialog.animate(
+      [
+        { transform: detailTransform(tileRect, paneRect), borderRadius: '4px' },
+        { transform: 'translate(0, 0) scale(1)', borderRadius: '17px' },
+      ],
+      { duration: 500, easing: 'cubic-bezier(.18,.8,.18,1)', fill: 'both' },
     );
-    setTopicQuery('');
+    const copyMotion = dialog.querySelector<HTMLElement>('.mazar-gallery__dialog-scroll')
+      ?.animate(
+        [{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }],
+        { duration: 500, easing: 'ease-out', fill: 'both' },
+      );
+    void paneMotion.finished.catch(() => {}).finally(() => {
+      paneMotion.cancel();
+      copyMotion?.cancel();
+      detailMovingRef.current = false;
+    });
   };
 
-  const hasActiveFilters = Boolean(searchQuery.trim() || selectedTopics.length);
+  const closeTradition = async () => {
+    const dialog = dialogRef.current;
+    if (!dialog?.open || detailMovingRef.current) return;
+    const tile = activeTileRef.current;
+
+    if (tile && !prefersReducedMotion()) {
+      detailMovingRef.current = true;
+      dialog.classList.add('is-closing');
+      const paneRect = dialog.getBoundingClientRect();
+      const tileRect = tile.getBoundingClientRect();
+      const copyMotion = dialog.querySelector<HTMLElement>('.mazar-gallery__dialog-scroll')
+        ?.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 160, easing: 'ease-in', fill: 'forwards' },
+        );
+      const paneMotion = dialog.animate(
+        [
+          { transform: 'translate(0, 0) scale(1)', borderRadius: '17px' },
+          { transform: detailTransform(tileRect, paneRect), borderRadius: '4px' },
+        ],
+        { duration: 400, easing: 'cubic-bezier(.65,0,.8,.2)', fill: 'both' },
+      );
+      await paneMotion.finished.catch(() => {});
+      paneMotion.cancel();
+      copyMotion?.cancel();
+      dialog.classList.remove('is-closing');
+    }
+
+    dialog.close();
+    if (tile) {
+      tile.style.visibility = '';
+      tile.focus();
+    }
+    activeTileRef.current = null;
+    detailMovingRef.current = false;
+    setActiveTradition(null);
+    setBodyHtml('');
+  };
 
   return (
-    <div className="container mx-auto min-h-screen max-w-4xl">
-      <div className="mx-3 my-8 flex flex-col gap-6 lg:mx-0">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            {labels.pageTitle}
-          </h1>
-          <p className="max-w-3xl text-base text-muted md:text-lg">
-            {labels.pageDescription}
-          </p>
-        </div>
-
-        <section className="bg-base-200/50 rounded-3xl border border-base-300 p-4 md:p-6">
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <h2 className="text-xl font-semibold">{labels.browseLabel}</h2>
-                <p className="text-sm text-muted md:text-base">
-                  {filteredTraditions.length} {labels.resultsLabel}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm self-start md:self-auto"
-                disabled={!hasActiveFilters}
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedTopics([]);
-                  setTopicQuery('');
-                  setCurrentPage(1);
-                }}
-              >
-                {labels.clearFiltersLabel}
-              </button>
-            </div>
-
-            <label className="form-control w-full">
-              <span className="mb-2 text-sm font-medium text-muted">
-                {labels.searchLabel}
-              </span>
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(event) => {
-                  setCurrentPage(1);
-                  setSearchQuery(event.target.value);
-                }}
-                className="input input-bordered w-full"
-                placeholder={labels.searchPlaceholder}
-              />
-              <span className="mt-2 text-sm text-subtle">
-                {labels.searchHelperText}
-              </span>
-            </label>
-
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-medium text-muted">
-                  {labels.topicsLabel}
-                </p>
-                <p className="text-sm text-subtle">
-                  {labels.topicHelperText}
-                </p>
-              </div>
-              <div className="relative">
-                <input
-                  type="search"
-                  value={topicQuery}
-                  onChange={(event) => setTopicQuery(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' && topicSuggestions[0]) {
-                      event.preventDefault();
-                      toggleTopic(topicSuggestions[0].slug);
-                    }
-                  }}
-                  className="input input-bordered w-full"
-                  placeholder={labels.topicSearchPlaceholder}
-                />
-                {topicSuggestions.length > 0 && (
-                  <div className="bg-base-100 absolute z-10 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl border border-base-300 shadow-lg">
-                    {topicSuggestions.map((topic) => (
-                      <button
-                        key={topic.slug}
-                        type="button"
-                        className="hover:bg-base-200 flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition"
-                        onMouseDown={(event) => {
-                          event.preventDefault();
-                        }}
-                        onClick={() => toggleTopic(topic.slug)}
-                      >
-                        <span className="font-medium leading-snug">
-                          {topic.item}
-                        </span>
-                        <span className="text-sm text-muted">
-                          {getTopicDisplayLabels(topic).join(' / ')}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {normalizedTopicQuery && topicSuggestions.length === 0 && (
-                  <div className="mt-2 text-sm text-subtle">
-                    {labels.noMatchingTopicsLabel}
-                  </div>
-                )}
-              </div>
-              {selectedTopicItems.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {selectedTopicItems.map((topic) => (
-                    <button
-                      key={topic.slug}
-                      type="button"
-                      className="badge badge-primary gap-2 border px-3 py-3 text-primary-content"
-                      onClick={() => toggleTopic(topic.slug)}
-                      aria-label={`Remove ${topic.item} filter`}
-                    >
-                      <span>{topic.item}</span>
-                      <span aria-hidden="true">x</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+    <section className="mazar-gallery" aria-label={title}>
+      <div className="mazar-gallery__header">
+        <h1>{title}</h1>
+        <span className="mazar-gallery__count">
+          {traditions.length} {traditions.length === 1 ? 'tradition' : 'traditions'}
+        </span>
       </div>
 
-      {paginatedTraditions.length > 0 ? (
-        <div className="mx-3 flex flex-col gap-4 xl:mx-0">
-          {paginatedTraditions.map((tradition) => (
-            <a
-              key={tradition.slug}
-              href={`/mazar-traditions/${tradition.slug}`}
-              className="bg-base-100 hover:bg-base-200/60 flex flex-col gap-3 rounded-2xl border border-base-300 px-4 py-4 no-underline transition md:px-5 md:py-5"
-            >
-              <div>
-                <h2 className="text-lg font-semibold leading-snug md:text-xl">
-                  {tradition.title}
-                </h2>
-                <p className="mt-1 text-sm leading-6 text-muted md:text-base">
-                  {tradition.summary}
-                </p>
-              </div>
-            </a>
-          ))}
+      {traditions.length > 0 ? (
+        <div className="mazar-gallery__field">
+          <div className="mazar-gallery__grid" aria-label="Mazar tradition covers">
+            {traditions.map((tradition, index) => (
+              <button
+                key={tradition.slug}
+                type="button"
+                className={`mazar-gallery__tile mazar-gallery__tile--${ACCENTS[index % ACCENTS.length]}`}
+                aria-label={`Read ${tradition.title}`}
+                onClick={(event) => openTradition(tradition, index, event.currentTarget)}
+              >
+                <span className="mazar-gallery__tile-title">{tradition.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
-        <div className="mx-3 rounded-2xl border border-dashed border-base-300 px-6 py-12 text-center italic xl:mx-0">
-          {labels.noSaintsFoundLabel}
-        </div>
+        <p className="mazar-gallery__empty">No traditions are available yet.</p>
       )}
 
-      {totalPages > 1 && (
-        <div className="mt-12 flex justify-center gap-4">
-          <button
-            type="button"
-            className="btn"
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-          >
-            {labels.previousLabel}
-          </button>
-          <span className="self-center">
-            {labels.pageLabel} {currentPage} / {totalPages}
-          </span>
-          <button
-            type="button"
-            className="btn"
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((page) => page + 1)}
-          >
-            {labels.nextLabel}
-          </button>
-        </div>
-      )}
-    </div>
+      <dialog
+        ref={dialogRef}
+        className={`mazar-gallery__dialog mazar-gallery__dialog--${ACCENTS[activeIndex % ACCENTS.length]}`}
+        aria-labelledby="mazar-gallery-dialog-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          void closeTradition();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) void closeTradition();
+        }}
+      >
+        {activeTradition && (
+          <>
+            <button
+              type="button"
+              className="mazar-gallery__dialog-close"
+              aria-label="Close tradition"
+              onClick={() => void closeTradition()}
+            >
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
+            <div className="mazar-gallery__dialog-scroll">
+              <p className="mazar-gallery__dialog-label">Mazar tradition</p>
+              <h2 id="mazar-gallery-dialog-title">{activeTradition.title}</h2>
+              <p className="mazar-gallery__dialog-summary">{activeTradition.summary}</p>
+              <div
+                className="mazar-gallery__dialog-body"
+                dangerouslySetInnerHTML={{ __html: bodyHtml }}
+              />
+            </div>
+          </>
+        )}
+      </dialog>
+    </section>
   );
 };
 
