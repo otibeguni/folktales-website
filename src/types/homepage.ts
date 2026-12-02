@@ -46,6 +46,11 @@ export type HomepageCatalogItem = {
   description: string;
   image?: string;
   href: string;
+  bookmarkLink?: {
+    href: string;
+    icon: 'facebook' | 'youtube' | 'link';
+  };
+  publishedAt?: string;
   language?: string;
   isExternal?: boolean;
   searchText: string;

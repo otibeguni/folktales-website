@@ -4,11 +4,13 @@ import HomepageMasonry from '@/components/HomepageMasonry';
 import HomepageEditor from '@/components/HomepageEditor';
 import homepageConfig from '@/data/homepage-tiles.json';
 import { getHomepageCatalog, resolveHomepageTiles } from '@/utils/homepage';
+import { getChronologicalBlogTiles } from '@/utils/homepage-feed';
 import { siteNav } from '@/components/site-nav';
 import '@/styles/homepage-gallery.css';
 
 const catalog = await getHomepageCatalog();
 const { config, tiles } = resolveHomepageTiles(homepageConfig, catalog);
+const recentTiles = getChronologicalBlogTiles(catalog, tiles);
 const isDev = import.meta.env.DEV;
 const chipColors = ['purple', 'yellow', 'blue', 'magenta'];
 const chipColorAt = (index: number) =>
@@ -56,7 +58,7 @@ const sectionDescriptions = [
       </nav>
     </section>
 
-    <section class="home-gallery__field" aria-label="Featured folklore and publications">
+    <section class="home-gallery__field" aria-label="Featured content and latest blog posts">
       {
         isDev ? (
           <HomepageEditor
@@ -66,7 +68,7 @@ const sectionDescriptions = [
             client:load
           />
         ) : (
-          <HomepageMasonry tiles={tiles} client:load />
+          <HomepageMasonry tiles={tiles} recentTiles={recentTiles} client:load />
         )
       }
     </section>

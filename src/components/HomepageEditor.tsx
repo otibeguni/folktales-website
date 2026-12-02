@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import HomepageMasonry from "@/components/HomepageMasonry";
+import { getChronologicalBlogTiles } from "@/utils/homepage-feed";
 import type {
   HomepageCatalogItem,
   HomepageConfig,
@@ -161,6 +162,10 @@ export default function HomepageEditor({
   const resolvedTiles = useMemo(
     () => resolveDraftTiles(draftConfig, allCatalog, initialTiles),
     [allCatalog, draftConfig, initialTiles],
+  );
+  const recentTiles = useMemo(
+    () => getChronologicalBlogTiles(catalog, resolvedTiles),
+    [catalog, resolvedTiles],
   );
   const selectedSourceKeys = useMemo(
     () => new Set(draftConfig.tiles.map((tile) => getSourceKey(tile.source))),
@@ -412,6 +417,7 @@ export default function HomepageEditor({
 
       <HomepageMasonry
         tiles={resolvedTiles}
+        recentTiles={recentTiles}
         editable={!isPreviewing}
         onEdit={isPreviewing ? undefined : openEditDrawer}
         onRemove={isPreviewing ? undefined : removeTileById}

@@ -17,17 +17,6 @@
   background: #000;
 }
 
-.home-gallery__intro::after {
-  position: absolute;
-  right: 0;
-  bottom: -46px;
-  left: 0;
-  height: 46px;
-  background: linear-gradient(#000, transparent);
-  content: '';
-  pointer-events: none;
-}
-
 .home-gallery__intro h1 {
   max-width: 34ch;
   margin: 0;
@@ -115,6 +104,8 @@
   position: relative;
   min-width: 0;
 }
+
+.home-gallery__field { container-type: inline-size; }
 
 .home-gallery__editor-tools {
   position: absolute;

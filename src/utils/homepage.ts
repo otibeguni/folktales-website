@@ -51,6 +51,22 @@ function isExternalHref(href: string) {
   return /^https?:\/\//.test(href);
 }
 
+function getBookmarkLink(url?: string): HomepageCatalogItem['bookmarkLink'] {
+  if (!url) return undefined;
+  try {
+    const href = new URL(url);
+    if (href.protocol !== 'http:' && href.protocol !== 'https:') return undefined;
+    const host = href.hostname.toLowerCase();
+    const facebook = host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch';
+    const youtube = host === 'youtube.com' || host.endsWith('.youtube.com') ||
+      host === 'youtu.be' || host === 'youtube-nocookie.com' ||
+      host.endsWith('.youtube-nocookie.com');
+    return { href: href.href, icon: facebook ? 'facebook' : youtube ? 'youtube' : 'link' };
+  } catch {
+    return undefined;
+  }
+}
+
 function makeCatalogItem(
   input: Omit<HomepageCatalogItem, "sourceKey" | "typeLabel" | "searchText"> & {
     searchParts?: Array<string | undefined>;
@@ -234,8 +250,10 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
             })
           : "From the Otibeguni blog",
       ),
-      image: post.coverImage?.src,
+      image: post.coverImage?.src || (post.coverMedia?.type === 'youtube' ? post.coverMedia.thumbnailSrc : undefined),
       href: `/blog/${post.slug}`,
+      bookmarkLink: post.postType === 'bookmark' ? getBookmarkLink(post.bookmark?.url) : undefined,
+      publishedAt: post.publishedAt,
       searchParts: [post.slug, post.postType, post.publishedAt],
     }),
   );

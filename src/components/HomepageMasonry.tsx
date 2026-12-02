@@ -6,6 +6,7 @@ import "@/styles/homepage-masonry.css";
 
 type HomepageMasonryProps = {
   tiles: HomepageResolvedTile[];
+  recentTiles?: HomepageResolvedTile[];
   editable?: boolean;
   onEdit?: (tileId: string) => void;
   onRemove?: (tileId: string) => void;
@@ -14,6 +15,7 @@ type HomepageMasonryProps = {
 
 export default function HomepageMasonry({
   tiles,
+  recentTiles = [],
   editable = false,
   onEdit,
   onRemove,
@@ -76,7 +78,7 @@ export default function HomepageMasonry({
         dragHandle: ".homepage-tile-shell",
         dragStartPredicate: (item, event) => {
           const target = event.srcEvent?.target;
-          if (target instanceof Element && target.closest(".homepage-tile-actions")) {
+          if (target instanceof Element && target.closest(".homepage-tile-actions, .homepage-tile-bookmark-link")) {
             return false;
           }
           return MuuriConstructor.ItemDrag.defaultStartPredicate(item, event, {
@@ -165,7 +167,7 @@ export default function HomepageMasonry({
     gridRef.current?.refreshItems().layout();
   };
 
-  if (tiles.length === 0) {
+  if (tiles.length === 0 && recentTiles.length === 0) {
     return (
       <div className="rounded-[1.75rem] border border-dashed border-line bg-panel/70 px-6 py-16 text-center text-muted">
         No homepage tiles have been selected yet.
@@ -173,73 +175,93 @@ export default function HomepageMasonry({
     );
   }
 
-  return (
+  const renderTile = (tile: HomepageResolvedTile, index: number, featured: boolean) => {
+    const publishedDate = tile.publishedAt && Number.isFinite(Date.parse(tile.publishedAt))
+      ? new Date(tile.publishedAt).toLocaleDateString('en-US', {
+          month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+        })
+      : '';
+
+    return (
+      <div
+        key={tile.id}
+        className="homepage-masonry-item"
+        data-tile-id={tile.id}
+        style={{ "--tile-enter-index": Math.min(index, 8) } as CSSProperties}
+      >
+        <article className="homepage-tile-shell homepage-tile-card">
+          {editable && featured && (
+            <div className="homepage-tile-actions" aria-label={`Edit ${tile.title}`}>
+              <button type="button" className="homepage-tile-action-button"
+                onClick={() => onEdit?.(tile.id)} aria-label={`Edit ${tile.title}`} title="Edit tile">
+                <i className="fa-solid fa-pen" aria-hidden="true" />
+              </button>
+              <button type="button" className="homepage-tile-action-button homepage-tile-remove-button"
+                onClick={() => onRemove?.(tile.id)} aria-label={`Remove ${tile.title}`} title="Remove tile">
+                <i className="fa-solid fa-trash" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          <div className="homepage-tile-media">
+            <a href={tile.href} target={tile.isExternal ? '_blank' : undefined}
+              rel={tile.isExternal ? 'noreferrer noopener' : undefined}
+              className="homepage-tile-image-link" aria-label={`Open ${tile.title}`}>
+              <div className={`homepage-tile-image-frame${tile.image ? '' : ' is-fallback'}`}>
+                {tile.image ? (
+                  <img src={tile.image} alt="" loading={index < 3 ? 'eager' : 'lazy'}
+                    className="homepage-tile-image" onLoad={refreshLayout} onError={refreshLayout} />
+                ) : (
+                  <span className="homepage-tile-image-fallback" aria-hidden="true">Otibeguni</span>
+                )}
+              </div>
+            </a>
+            {featured ? (
+              <span className="homepage-tile-pin-badge" aria-label="Pinned post" title="Pinned post">
+                <i className="fa-solid fa-thumbtack" aria-hidden="true" />
+              </span>
+            ) : publishedDate ? (
+              <span className="homepage-tile-date-badge">{publishedDate}</span>
+            ) : null}
+            {tile.bookmarkLink && (
+              <a href={tile.bookmarkLink.href} target="_blank" rel="noreferrer noopener"
+                className="homepage-tile-bookmark-link"
+                aria-label={`Open original ${tile.bookmarkLink.icon === 'facebook' ? 'Facebook post' :
+                  tile.bookmarkLink.icon === 'youtube' ? 'YouTube video' : 'website'} for ${tile.title}`}
+                title="Open original link">
+                <i className={tile.bookmarkLink.icon === 'facebook' ? 'fa-brands fa-facebook-f' :
+                  tile.bookmarkLink.icon === 'youtube' ? 'fa-brands fa-youtube' : 'fa-solid fa-link'} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+          <a href={tile.href} target={tile.isExternal ? '_blank' : undefined}
+            rel={tile.isExternal ? 'noreferrer noopener' : undefined}
+            className="homepage-tile-body">
+              <h2 className="homepage-tile-title">{tile.title}</h2>
+              <p className="homepage-tile-description">{tile.description}</p>
+          </a>
+        </article>
+      </div>
+    );
+  };
+
+  const grid = (
     <div
       ref={gridElementRef}
       className={`homepage-masonry-grid${isMuuriActive ? " is-muuri" : ""}${isReady ? " is-ready" : ""}`}
-      aria-label="Featured Otibeguni content"
+      aria-label={editable ? 'Featured Otibeguni content' : 'Featured content and latest blog posts'}
     >
-      {tiles.map((tile, index) => (
-        <div
-          key={tile.id}
-          className="homepage-masonry-item"
-          data-tile-id={tile.id}
-          style={{ "--tile-enter-index": Math.min(index, 8) } as CSSProperties}
-        >
-          <article
-            className={`homepage-tile-shell${editable && !tile.image ? " homepage-tile-shell-no-image" : ""}`}
-          >
-            {editable && (
-              <div className="homepage-tile-actions" aria-label={`Edit ${tile.title}`}>
-                <button
-                  type="button"
-                  className="homepage-tile-action-button"
-                  onClick={() => onEdit?.(tile.id)}
-                  aria-label={`Edit ${tile.title}`}
-                  title="Edit tile"
-                >
-                  <i className="fa-solid fa-pen" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="homepage-tile-action-button homepage-tile-remove-button"
-                  onClick={() => onRemove?.(tile.id)}
-                  aria-label={`Remove ${tile.title}`}
-                  title="Remove tile"
-                >
-                  <i className="fa-solid fa-trash" aria-hidden="true" />
-                </button>
-              </div>
-            )}
-
-            <a
-              href={tile.href}
-              target={tile.isExternal ? "_blank" : undefined}
-              rel={tile.isExternal ? "noreferrer noopener" : undefined}
-              className="homepage-tile-card group"
-            >
-              {tile.image && (
-                <div className="homepage-tile-image-frame">
-                  <img
-                    src={tile.image}
-                    alt=""
-                    loading={index < 3 ? "eager" : "lazy"}
-                    className="homepage-tile-image"
-                    onLoad={refreshLayout}
-                    onError={refreshLayout}
-                  />
-                </div>
-              )}
-
-              <div className="homepage-tile-body">
-                <span className="homepage-tile-type">{tile.typeLabel}</span>
-                <h2 className="homepage-tile-title">{tile.title}</h2>
-                <p className="homepage-tile-description">{tile.description}</p>
-              </div>
-            </a>
-          </article>
-        </div>
-      ))}
+      {tiles.map((tile, index) => renderTile(tile, index, true))}
+      {!editable && recentTiles.map((tile, index) => renderTile(tile, tiles.length + index, false))}
     </div>
   );
+
+  return editable && recentTiles.length > 0 ? (
+    <div className="homepage-feed">
+      {grid}
+      <div className="homepage-masonry-grid homepage-masonry-grid--recent" aria-label="Latest blog posts">
+        {recentTiles.map((tile, index) => renderTile(tile, tiles.length + index, false))}
+      </div>
+    </div>
+  ) : grid;
 }
