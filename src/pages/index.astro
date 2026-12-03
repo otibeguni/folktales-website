@@ -27,6 +27,18 @@ const sectionDescriptions = [
   'Otibeguni editions and projects',
   'Learn about our work',
 ];
+const sectionArt = [
+  'stories',
+  'mazar',
+  'experiences',
+  'illustrations',
+  'blog',
+  'books',
+  'source-texts',
+  'topics',
+  'publications',
+  'about',
+] as const;
 ---
 
 <Layout
@@ -50,8 +62,13 @@ const sectionDescriptions = [
               class={`home-gallery__chip home-gallery__chip--${chipColorAt(index)}`}
               style={`--chip-index:${Math.min(index, 9)}`}
             >
-              <span class="home-gallery__chip-title">{item.label}</span>
-              <span class="home-gallery__chip-description">{sectionDescriptions[index]}</span>
+              <span class="home-gallery__chip-copy">
+                <span class="home-gallery__chip-title">{item.label}</span>
+                <span class="home-gallery__chip-description">{sectionDescriptions[index]}</span>
+              </span>
+              <span class="home-gallery__chip-art" aria-hidden="true">
+                <img src={`/images/home-nav/${sectionArt[index]}-card.png`} alt="" loading="lazy" decoding="async" />
+              </span>
             </a>
           ))
         }
