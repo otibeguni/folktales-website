@@ -64,22 +64,6 @@ export interface SourceItemAlt extends SourceItem {
   availability?: "read-online" | "purchase";
 }
 
-export interface SourceTextListItem {
-  slug: string;
-  title: string;
-  workSlug: string;
-  language: string;
-  sourceBookSlug: string;
-  sourceBookName: string;
-  sourceBookAuthor?: string;
-  sourceTextHref: string;
-  sourceBookHref: string;
-  storySlug?: string;
-  storyTitle?: string;
-  storyHref?: string;
-  order?: number;
-}
-
 export interface MetadataItem {
   slug: string;
   related_wikidata: WikidataItem[];
