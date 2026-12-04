@@ -1,67 +1,61 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { t } from "@/utils/site-text";
+import "@/styles/experience-gallery.css";
 
-const breadcrumbs = [{ label: "Experiences", href: "/experiences" }];
+const experiences = [
+  {
+    href: "/experiences/folklore-atlas",
+    title: t("pages.experiences.atlasCardTitle"),
+    description: t("pages.experiences.atlasCardDescription"),
+    image: "/images/experiences/folklore-atlas.png",
+    color: "purple",
+  },
+  {
+    href: "/experiences/dialect-map",
+    title: t("pages.experiences.dialectCardTitle"),
+    description: t("pages.experiences.dialectCardDescription"),
+    image: "/images/experiences/dialect-map.png",
+    color: "yellow",
+  },
+  {
+    href: "/experiences/topic-explorer",
+    title: t("pages.experiences.explorerCardTitle"),
+    description: t("pages.experiences.explorerCardDescription"),
+    image: "/images/experiences/topic-explorer.png",
+    color: "blue",
+  },
+] as const;
 ---
 
 <Layout
   title={`${t("pages.experiences.pageTitle")} | ${t("common.siteTitle")}`}
   description={t("pages.experiences.pageDescription")}
-  breadcrumbs={breadcrumbs}
+  fullBleed
 >
-  <section class="mx-auto flex max-w-5xl flex-col gap-8">
-    <div class="flex flex-col gap-3" data-pagefind-body>
-      <h1 class="text-4xl font-bold tracking-tight text-ink md:text-5xl">
-        {t("pages.experiences.pageTitle")}
-      </h1>
-      <p class="max-w-3xl text-base leading-7 text-muted md:text-lg">
-        {t("pages.experiences.pageDescription")}
-      </p>
-    </div>
+  <section class="experience-gallery" data-pagefind-body aria-labelledby="experiences-title">
+    <header class="experience-gallery__header">
+      <h1 id="experiences-title">{t("pages.experiences.pageTitle")}</h1>
+      <p>{t("pages.experiences.pageDescription")}</p>
+    </header>
 
-    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      <a
-        href="/experiences/folklore-atlas"
-        class="group flex flex-col gap-5 rounded-[2rem] border border-line bg-panel p-6 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-line hover:shadow-md"
-      >
-        <div class="flex flex-col gap-3">
-          <h2 class="text-2xl font-semibold tracking-tight text-ink">
-            {t("pages.experiences.atlasCardTitle")}
-          </h2>
-          <p class="text-base leading-7 text-muted">
-            {t("pages.experiences.atlasCardDescription")}
-          </p>
-        </div>
-      </a>
-
-      <a
-        href="/experiences/dialect-map"
-        class="group flex flex-col gap-5 rounded-[2rem] border border-line bg-panel p-6 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-line hover:shadow-md"
-      >
-        <div class="flex flex-col gap-3">
-          <h2 class="text-2xl font-semibold tracking-tight text-ink">
-            {t("pages.experiences.dialectCardTitle")}
-          </h2>
-          <p class="text-base leading-7 text-muted">
-            {t("pages.experiences.dialectCardDescription")}
-          </p>
-        </div>
-      </a>
-
-      <a
-        href="/experiences/topic-explorer"
-        class="group flex flex-col gap-5 rounded-[2rem] border border-line bg-panel p-6 no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-line hover:shadow-md"
-      >
-        <div class="flex flex-col gap-3">
-          <h2 class="text-2xl font-semibold tracking-tight text-ink">
-            {t("pages.experiences.explorerCardTitle")}
-          </h2>
-          <p class="text-base leading-7 text-muted">
-            {t("pages.experiences.explorerCardDescription")}
-          </p>
-        </div>
-      </a>
+    <div class="experience-gallery__grid">
+      {experiences.map((experience, index) => (
+        <a
+          href={experience.href}
+          class={`experience-gallery__card experience-gallery__card--${experience.color}`}
+          style={`--experience-index:${index}`}
+        >
+          <div class="experience-gallery__copy">
+            <h2 class="experience-gallery__card-title">{experience.title}</h2>
+            <span class="experience-gallery__card-description">{experience.description}</span>
+          </div>
+          <span class="experience-gallery__arrow" aria-hidden="true">→</span>
+          <span class="experience-gallery__art" aria-hidden="true">
+            <img src={experience.image} alt="" width="960" height="720" decoding="async" />
+          </span>
+        </a>
+      ))}
     </div>
   </section>
 </Layout>
