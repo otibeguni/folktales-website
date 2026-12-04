@@ -11,6 +11,8 @@ type HomepageMasonryProps = {
   onEdit?: (tileId: string) => void;
   onRemove?: (tileId: string) => void;
   onReorder?: (tileIds: string[]) => void;
+  ariaLabel?: string;
+  emptyMessage?: string;
 };
 
 export default function HomepageMasonry({
@@ -20,6 +22,8 @@ export default function HomepageMasonry({
   onEdit,
   onRemove,
   onReorder,
+  ariaLabel,
+  emptyMessage = 'No homepage tiles have been selected yet.',
 }: HomepageMasonryProps) {
   const gridElementRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<Muuri | null>(null);
@@ -170,7 +174,7 @@ export default function HomepageMasonry({
   if (tiles.length === 0 && recentTiles.length === 0) {
     return (
       <div className="rounded-[1.75rem] border border-dashed border-line bg-panel/70 px-6 py-16 text-center text-muted">
-        No homepage tiles have been selected yet.
+        {emptyMessage}
       </div>
     );
   }
@@ -249,7 +253,7 @@ export default function HomepageMasonry({
     <div
       ref={gridElementRef}
       className={`homepage-masonry-grid${isMuuriActive ? " is-muuri" : ""}${isReady ? " is-ready" : ""}`}
-      aria-label={editable ? 'Featured Otibeguni content' : 'Featured content and latest blog posts'}
+      aria-label={ariaLabel ?? (editable ? 'Featured Otibeguni content' : 'Featured content and latest blog posts')}
     >
       {tiles.map((tile, index) => renderTile(tile, index, true))}
       {!editable && recentTiles.map((tile, index) => renderTile(tile, tiles.length + index, false))}

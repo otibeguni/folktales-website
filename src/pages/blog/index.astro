@@ -1,29 +1,33 @@
 ---
+import Layout from "@/layouts/Layout.astro";
+import HomepageMasonry from "@/components/HomepageMasonry";
+import { getHomepageCatalog } from "@/utils/homepage";
+import { getChronologicalBlogTiles } from "@/utils/homepage-feed";
 import { t } from "@/utils/site-text";
-import MarkdownBreadcrumbLayout from "@/layouts/MarkdownBreadcrumbLayout.astro";
-import BlogPaginatedList from "@/components/blog/BlogPaginatedList";
-import { getBlogPosts } from "@/utils/storyblok-blog";
+import "@/styles/homepage-gallery.css";
 
-const sortedBlogs = await getBlogPosts();
-const blogListItems = sortedBlogs.map(({ id, slug, title, postType, publishedAt, summary, bookmark, coverImage, coverMedia }) => ({
-  id,
-  slug,
-  title,
-  postType,
-  publishedAt,
-  summary,
-  bookmark,
-  coverImage,
-  coverMedia,
-}));
+const catalog = await getHomepageCatalog();
+const blogTiles = getChronologicalBlogTiles(catalog, []);
 ---
 
-<MarkdownBreadcrumbLayout
-  title={"Blog | " + t("common.siteTitle")}
-  description={t("common.siteDescription")}
-  breadcrumbs={[{ label: "Blog", href: "/blog" }]}
+<Layout
+  title={`Blog | ${t("common.siteTitle")}`}
+  description="Notes, research, and discoveries from Otibeguni."
+  fullBleed
 >
-  <div class="not-prose" data-pagefind-ignore="all">
-    <BlogPaginatedList data={blogListItems} path="blog" client:load />
+  <div class="home-gallery" data-pagefind-ignore="all">
+    <header class="home-gallery__intro">
+      <h1>Blog</h1>
+      <p>Notes, research, and discoveries</p>
+    </header>
+    <section class="home-gallery__field" aria-label="Blog posts">
+      <HomepageMasonry
+        tiles={[]}
+        recentTiles={blogTiles}
+        ariaLabel="Blog posts"
+        emptyMessage="No blog posts are available yet."
+        client:load
+      />
+    </section>
   </div>
-</MarkdownBreadcrumbLayout>
+</Layout>
