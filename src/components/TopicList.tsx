@@ -6,10 +6,24 @@ import { getTopicCategory, getTopicSubtype } from '@/utils/topic-taxonomy.mjs';
 import '@/styles/topic-gallery.css';
 
 const PAGE_SIZE = 42;
-const ACCENTS = ['purple', 'blue', 'magenta', 'yellow'];
+const CATEGORY_ACCENTS: Record<string, string> = {
+  Landscape: 'blue',
+  Settlement: 'yellow',
+  Region: 'purple',
+  Polity: 'magenta',
+  Site: 'yellow',
+  Realm: 'purple',
+  Deity: 'yellow',
+  Person: 'magenta',
+  Group: 'blue',
+  'Supernatural being': 'purple',
+  Work: 'blue',
+  Tradition: 'magenta',
+  Event: 'yellow',
+  Object: 'blue',
+};
 type Panel = 'category' | 'subtype' | null;
 type ClassifiedTopic = { topic: WikidataItemAlt; category: string; subtype: string };
-type Preview = { slug: string };
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { finished: Promise<void> };
 };
@@ -24,12 +38,6 @@ const updateGalleryWithMotion = (update: () => void): Promise<void> => {
   const transition = viewDocument.startViewTransition(() => flushSync(update));
   return transition.finished.catch(() => {}).finally(() =>
     document.documentElement.classList.remove('topic-gallery-transition'));
-};
-
-const topicAccent = (slug: string) => {
-  let hash = 0;
-  for (const character of slug) hash = (hash * 31 + character.charCodeAt(0)) | 0;
-  return ACCENTS[Math.abs(hash) % ACCENTS.length];
 };
 
 const TopicList = ({ topics, labels }: {
@@ -53,105 +61,10 @@ const TopicList = ({ topics, labels }: {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activePanel, setActivePanel] = useState<Panel>(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [activePreview, setActivePreview] = useState<Preview | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const categoryRef = useRef<HTMLButtonElement>(null);
   const subtypeRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
-  const activePreviewRef = useRef<Preview | null>(null);
-  const activeTileRef = useRef<HTMLElement | null>(null);
-  const hoverTimerRef = useRef<number | null>(null);
-  const hoverExitTimerRef = useRef<number | null>(null);
-  const openingTimerRef = useRef<number | null>(null);
-  const openingRef = useRef(false);
-  const lastScrollAtRef = useRef(0);
-  const suppressTileClickRef = useRef<HTMLElement | null>(null);
-
-  const clearHoverTimer = () => {
-    if (hoverTimerRef.current) window.clearTimeout(hoverTimerRef.current);
-    hoverTimerRef.current = null;
-  };
-
-  const clearHoverExitTimer = () => {
-    if (hoverExitTimerRef.current) window.clearTimeout(hoverExitTimerRef.current);
-    hoverExitTimerRef.current = null;
-  };
-
-  const closePreview = (restoreFocus = false) => {
-    if (!activePreviewRef.current) return;
-    clearHoverTimer();
-    clearHoverExitTimer();
-    if (openingTimerRef.current) window.clearTimeout(openingTimerRef.current);
-    openingRef.current = false;
-    if (restoreFocus) activeTileRef.current?.querySelector<HTMLButtonElement>('.topic-gallery__tile-trigger')?.focus();
-    activePreviewRef.current = null;
-    activeTileRef.current = null;
-    setActivePreview(null);
-  };
-
-  const openPreview = (topic: WikidataItemAlt, tile: HTMLElement, focusClose = false) => {
-    if (activePreviewRef.current?.slug === topic.slug) return;
-    clearHoverTimer();
-    clearHoverExitTimer();
-    const next = { slug: topic.slug };
-    activePreviewRef.current = next;
-    activeTileRef.current = tile;
-    openingRef.current = true;
-    if (openingTimerRef.current) window.clearTimeout(openingTimerRef.current);
-    openingTimerRef.current = window.setTimeout(() => { openingRef.current = false; }, 460);
-    setActivePreview(next);
-    if (focusClose) window.requestAnimationFrame(() =>
-      tile.querySelector<HTMLButtonElement>('.topic-gallery__preview-close')?.focus({ preventScroll: true }));
-  };
-
-  useEffect(() => () => {
-    if (hoverTimerRef.current) window.clearTimeout(hoverTimerRef.current);
-    if (hoverExitTimerRef.current) window.clearTimeout(hoverExitTimerRef.current);
-    if (openingTimerRef.current) window.clearTimeout(openingTimerRef.current);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
-      lastScrollAtRef.current = performance.now();
-      clearHoverTimer();
-    };
-    window.addEventListener('scroll', onScroll, true);
-    return () => window.removeEventListener('scroll', onScroll, true);
-  }, []);
-
-  useEffect(() => {
-    if (!activePreview) return;
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      if (!activeTileRef.current?.contains(event.target as Node)) {
-        if (event.pointerType !== 'mouse' && event.target instanceof Element) {
-          suppressTileClickRef.current = event.target.closest<HTMLElement>('.topic-gallery__tile-trigger');
-        }
-        closePreview();
-      }
-    };
-    const closeOnPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
-      if (activeTileRef.current?.contains(event.target as Node)) {
-        clearHoverExitTimer();
-      } else if (!openingRef.current && !hoverExitTimerRef.current) {
-        hoverExitTimerRef.current = window.setTimeout(() => closePreview(), 300);
-      }
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closePreview(true);
-    };
-    const closeOnResize = () => closePreview();
-    document.addEventListener('pointerdown', closeOnOutsideClick);
-    document.addEventListener('pointermove', closeOnPointerMove);
-    document.addEventListener('keydown', closeOnEscape);
-    window.addEventListener('resize', closeOnResize);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsideClick);
-      document.removeEventListener('pointermove', closeOnPointerMove);
-      document.removeEventListener('keydown', closeOnEscape);
-      window.removeEventListener('resize', closeOnResize);
-    };
-  }, [activePreview]);
 
   const classifiedTopics = useMemo<ClassifiedTopic[]>(() => topics.map((topic) => ({
     topic,
@@ -229,10 +142,6 @@ const TopicList = ({ topics, labels }: {
     window.requestAnimationFrame(() => subtypeRef.current?.focus());
   };
   const visibleTopics = filteredTopics.slice(0, visibleCount);
-
-  useEffect(() => {
-    if (activePreview && !visibleTopics.some(({ topic }) => topic.slug === activePreview.slug)) closePreview();
-  }, [activePreview, visibleTopics]);
 
   return (
     <section className="topic-gallery" aria-label={labels.pageTitle} onKeyDown={(event) => {
@@ -328,67 +237,25 @@ const TopicList = ({ topics, labels }: {
 
       {visibleTopics.length > 0 ? (
         <div className="topic-gallery__field">
-          <div className="topic-gallery__grid" aria-label="Topic covers"
-            onPointerLeave={(event) => {
-              if (event.pointerType === 'mouse' && activePreviewRef.current &&
-                !openingRef.current && !hoverExitTimerRef.current) {
-                hoverExitTimerRef.current = window.setTimeout(() => closePreview(), 300);
-              }
-            }}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node)) closePreview();
-            }}>
-            {visibleTopics.map(({ topic }) => {
-              const isActive = activePreview?.slug === topic.slug;
-              const isLong = (topic.description?.length ?? 0) > 170;
-              return (
-                <article key={topic.slug}
-                  className={`topic-gallery__tile topic-gallery__tile--${topicAccent(topic.slug)}${isActive ? ' is-active' : ''}${isLong ? ' is-long' : ''}`}
-                  style={{ viewTransitionName: `topic-${topic.slug.replace(/[^a-z0-9-]/gi, '-')}` } as CSSProperties}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType !== 'mouse' || activePreviewRef.current ||
-                      performance.now() - lastScrollAtRef.current < 500) return;
-                    const tile = event.currentTarget;
-                    clearHoverTimer();
-                    hoverTimerRef.current = window.setTimeout(() => {
-                      if (tile.matches(':hover') && !activePreviewRef.current) openPreview(topic, tile);
-                    }, 180);
-                  }}
-                  onPointerLeave={() => {
-                    clearHoverTimer();
-                  }}>
-                  <div className="topic-gallery__tile-surface">
-                    <button type="button" className="topic-gallery__tile-trigger"
-                      aria-label={`Preview ${topic.item}`} aria-expanded={isActive}
-                      aria-controls={`topic-preview-${topic.slug}`}
-                      tabIndex={isActive ? -1 : 0}
-                      onClick={(event) => {
-                        if (suppressTileClickRef.current === event.currentTarget) {
-                          suppressTileClickRef.current = null;
-                          return;
-                        }
-                        suppressTileClickRef.current = null;
-                        openPreview(topic, event.currentTarget.closest('article') as HTMLElement, true);
-                      }}>
-                      <span className="topic-gallery__tile-title">{topic.item}</span>
-                    </button>
-                    <div id={`topic-preview-${topic.slug}`} className="topic-gallery__preview"
-                      aria-hidden={!isActive}>
-                      <button type="button" className="topic-gallery__preview-close"
-                        aria-label={`Close preview for ${topic.item}`}
-                        tabIndex={isActive ? 0 : -1} onClick={() => closePreview(true)}>
-                        <i className="fa-solid fa-xmark" aria-hidden="true" />
-                      </button>
-                      <h2>{topic.item}</h2>
-                      <p>{topic.description}</p>
-                      <a href={`/topics/${topic.slug}`} tabIndex={isActive ? 0 : -1}>
-                        Read topic <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="topic-gallery__list" aria-label="Topics">
+            {visibleTopics.map(({ topic, category }) => (
+              <a key={topic.slug} href={'/topics/' + topic.slug}
+                className="topic-gallery__item"
+                style={{ viewTransitionName: 'topic-' + topic.slug.replace(/[^a-z0-9-]/gi, '-') } as CSSProperties}>
+                <span className={'topic-gallery__item-icon topic-gallery__item-icon--' +
+                  (CATEGORY_ACCENTS[category] ?? 'purple')} title={category} aria-hidden="true">
+                  <img src={'/images/topic-categories/' + category.toLowerCase().replace(/\s+/g, '-') + '.png'}
+                    alt="" decoding="async" />
+                </span>
+                <span className="topic-gallery__item-copy">
+                  <h2 className="topic-gallery__item-title">{topic.item}</h2>
+                  <span className="topic-gallery__item-subtitle">
+                    {topic.description?.trim() || topic.item_bn || ''}
+                  </span>
+                </span>
+                <i className="fa-solid fa-arrow-right topic-gallery__item-arrow" aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
       ) : (
