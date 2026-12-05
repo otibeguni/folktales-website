@@ -45,6 +45,7 @@ export type HomepageCatalogItem = {
   title: string;
   description: string;
   image?: string;
+  images?: { src: string; alt: string }[];
   href: string;
   bookmarkLink?: {
     href: string;

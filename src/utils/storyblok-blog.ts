@@ -63,6 +63,7 @@ export type BlogPost = {
     src: string;
     alt: string;
   };
+  images?: { src: string; alt: string }[];
   bookmark?: {
     url: string;
     domain: string;
@@ -198,6 +199,16 @@ const getBookmarkLinkText = async (href: string, explicitText: string) => {
   }
 };
 
+// Rich-text images use an image node with src and alt in its attributes.
+const getBodyImages = (body: unknown): { src: string; alt: string }[] => {
+  if (!body || typeof body !== "object") return [];
+  const node = body as { type?: string; attrs?: { src?: unknown; alt?: unknown }; content?: unknown[] };
+  const image = node.type === "image" && typeof node.attrs?.src === "string" && node.attrs.src
+    ? [{ src: node.attrs.src, alt: typeof node.attrs.alt === "string" ? node.attrs.alt : "" }]
+    : [];
+  return [...image, ...(Array.isArray(node.content) ? node.content.flatMap(getBodyImages) : [])];
+};
+
 const mapStoryblokPost = async (story: StoryblokStory): Promise<BlogPost> => {
   const { content } = story;
   const bookmarkUrl = getExternalHref(content.bookmark_url);
@@ -252,6 +263,10 @@ const mapStoryblokPost = async (story: StoryblokStory): Promise<BlogPost> => {
           alt: coverAlt,
         }
       : undefined,
+    images: coverMedia?.type === "youtube" ? [] : [
+      ...(coverSrc ? [{ src: coverSrc, alt: coverAlt }] : []),
+      ...getBodyImages(content.body),
+    ].filter((image, index, images) => images.findIndex((other) => other.src === image.src) === index),
     bookmark: isBookmark
       ? {
           url: bookmarkUrl,

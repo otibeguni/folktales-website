@@ -250,7 +250,8 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
             })
           : "From the Otibeguni blog",
       ),
-      image: post.coverImage?.src || (post.coverMedia?.type === 'youtube' ? post.coverMedia.thumbnailSrc : undefined),
+      image: post.coverImage?.src || (post.coverMedia?.type === 'youtube' ? post.coverMedia.thumbnailSrc : undefined) || post.images?.[0]?.src,
+      images: post.images,
       href: `/blog/${post.slug}`,
       bookmarkLink: post.postType === 'bookmark' ? getBookmarkLink(post.bookmark?.url) : undefined,
       publishedAt: post.publishedAt,
@@ -313,6 +314,7 @@ export function resolveHomepageTiles(
       title: tile.titleOverride ?? catalogItem.title,
       description: tile.descriptionOverride ?? catalogItem.description,
       image: tile.imageOverride ?? catalogItem.image,
+      images: tile.imageOverride ? undefined : catalogItem.images,
       titleOverride: tile.titleOverride,
       descriptionOverride: tile.descriptionOverride,
       imageOverride: tile.imageOverride,

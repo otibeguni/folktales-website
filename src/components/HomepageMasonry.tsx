@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type Muuri from "muuri";
+import TileCarousel from "@/components/blog/TileCarousel";
 
 import type { HomepageResolvedTile } from "@/types/homepage";
 import "@/styles/homepage-masonry.css";
@@ -208,7 +209,9 @@ export default function HomepageMasonry({
           )}
 
           <div className="homepage-tile-media">
-            <a href={tile.href} target={tile.isExternal ? '_blank' : undefined}
+            {(!editable || !featured) && tile.images && tile.images.length > 1 ? (
+              <TileCarousel images={tile.images} href={tile.href} title={tile.title} eager={index < 3} />
+            ) : <a href={tile.href} target={tile.isExternal ? '_blank' : undefined}
               rel={tile.isExternal ? 'noreferrer noopener' : undefined}
               className="homepage-tile-image-link" aria-label={`Open ${tile.title}`}>
               <div className={`homepage-tile-image-frame${tile.image ? '' : ' is-fallback'}`}>
@@ -219,7 +222,7 @@ export default function HomepageMasonry({
                   <span className="homepage-tile-image-fallback" aria-hidden="true">Otibeguni</span>
                 )}
               </div>
-            </a>
+            </a>}
             {featured ? (
               <span className="homepage-tile-pin-badge" aria-label="Pinned post" title="Pinned post">
                 <iconify-icon icon="lucide:pin" aria-hidden="true"></iconify-icon>
