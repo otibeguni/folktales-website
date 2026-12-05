@@ -1,0 +1,607 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import StoryHeader from "@/components/StoryHeader.astro";
+import StoryMetadata from "@/components/StoryMetadata.astro";
+import StoryReadAloudControl from "@/components/StoryReadAloudControl.astro";
+import { TOPIC_CATEGORY_ICONS, getTopicCategoryIcon } from "@/utils/topic-icons.mjs";
+import ResourceTypeIcon from "@/components/ResourceTypeIcon.astro";
+import { getResolvedStories, getStoryRouteSlug } from "@/utils/content";
+import { t } from "@/utils/site-text";
+import "@/styles/homepage-gallery.css";
+import "@/styles/experience-gallery.css";
+import "@/styles/story-gallery.css";
+
+const brandColors = [
+  { name: "Otibeguni Purple", hex: "#7811a7", role: "Primary action and strong brand field", artInk: "#ffffff", textInk: "#ffffff" },
+  { name: "Otibeguni Blue", hex: "#01abf2", role: "Links, information, and contrast", artInk: "#24102f", textInk: "#06151c" },
+  { name: "Otibeguni Magenta", hex: "#fb2398", role: "Secondary emphasis and expressive fields", artInk: "#24102f", textInk: "#170712" },
+  { name: "Otibeguni Yellow", hex: "#ffe306", role: "Focus, warnings, and bright contrast", artInk: "#24102f", textInk: "#1b1400" },
+];
+
+const siteColors = [
+  { name: "Canvas", hex: "#000000", role: "Page background" },
+  { name: "Panel", hex: "#100a15", role: "Controls and cards" },
+  { name: "Raised panel", hex: "#1b1022", role: "Selected or elevated surfaces" },
+  { name: "Base 300", hex: "#24182b", role: "DaisyUI borders and neutral fields" },
+  { name: "Line", hex: "#49354f", role: "Dividers and borders" },
+  { name: "Ink", hex: "#f7f2fa", role: "Headings and primary text" },
+  { name: "Muted", hex: "#d0bed7", role: "Supporting text" },
+  { name: "Subtle", hex: "#aa93b4", role: "Low emphasis labels" },
+];
+
+const storySlugs = new Set(["byangoma-and-the-prince", "bonobibi-jahuranama"]);
+const resolvedStories = await getResolvedStories();
+const heroExample = resolvedStories.find((story) => story.data.language === "en" && getStoryRouteSlug(story) === "abdul-ali-garuli-and-nibaron-shundori");
+const storyExamples = resolvedStories
+  .filter((story) => story.data.language === "en" && storySlugs.has(getStoryRouteSlug(story)))
+  .map((story) => ({
+    title: story.data.title,
+    cover: story.data.cover_image,
+    href: `/stories/${getStoryRouteSlug(story)}`,
+  }));
+
+const navigationExamples = [
+  { title: "Stories", description: "Folktales and legends to read", image: "/images/home-nav/stories-card.png", href: "/stories", color: "purple" },
+  { title: "Mazar Traditions", description: "Shrines, customs, and local lore", image: "/images/home-nav/mazar-card.png", href: "/mazar-traditions", color: "yellow" },
+  { title: "Experiences", description: "Explore folklore in new ways", image: "/images/home-nav/experiences-card.png", href: "/experiences", color: "blue" },
+  { title: "Vintage Illustrations", description: "Artwork from the archive", image: "/images/home-nav/illustrations-card.png", href: "/vintage-illustrations", color: "magenta" },
+  { title: "Books", description: "Stories and collections in print", image: "/images/home-nav/books-card.png", href: "/books", color: "blue" },
+];
+
+const experienceExamples = [
+  { title: t("pages.experiences.atlasCardTitle"), description: t("pages.experiences.atlasCardDescription"), image: "/images/experiences/folklore-atlas.png", href: "/experiences/folklore-atlas", color: "purple" },
+  { title: t("pages.experiences.dialectCardTitle"), description: t("pages.experiences.dialectCardDescription"), image: "/images/experiences/dialect-map.png", href: "/experiences/dialect-map", color: "yellow" },
+  { title: t("pages.experiences.explorerCardTitle"), description: t("pages.experiences.explorerCardDescription"), image: "/images/experiences/topic-explorer.png", href: "/experiences/topic-explorer", color: "blue" },
+];
+
+const componentFamilies = [
+  { name: "Site shell", items: [
+    { name: "Header and sidebar", purpose: "Brand, search, and primary section navigation", source: "SiteHeader · SiteSidebar · AppShell" },
+    { name: "Footer", purpose: "Site-wide closing links", source: "Footer" },
+    { name: "Search", purpose: "Site-wide results in the header", source: "HomepageSearch" },
+  ] },
+  { name: "Discovery", items: [
+    { name: "Story gallery", purpose: "Image-led story tiles, search, category, and language controls", source: "StoryList" },
+    { name: "Book gallery", purpose: "Cover tiles with availability, category, and language filters", source: "BookList" },
+    { name: "Topic list", purpose: "Category artwork, descriptions, and linked topic rows", source: "TopicList" },
+    { name: "Homepage feed", purpose: "Featured and recent content tiles with images and summaries", source: "HomepageMasonry" },
+    { name: "Illustration gallery", purpose: "Browse and open archival artwork", source: "VintageIllustrationsGallery" },
+  ] },
+  { name: "Content and reading", items: [
+    { name: "Story header and metadata", purpose: "Cover, title, language, and story context", source: "StoryHeader · StoryMetadata" },
+    { name: "Article body and related items", purpose: "Long-form reading and links to connected topics and sources", source: "ArticleBody · RelatedItemsList · CardStory" },
+    { name: "Book and collection lists", purpose: "Book covers, availability, and curated story groups", source: "BookListItem · StoryCollectionList" },
+    { name: "Blog and publication cards", purpose: "Editorial previews and illustrated book promotion", source: "BlogCard · PublicationCard" },
+    { name: "Readers", purpose: "Read-aloud, full text, comic, and PDF experiences", source: "StoryReadAloudControl · FullTextReader · ComicReader · BookPdfViewer" },
+  ] },
+  { name: "Interactive experiences", items: [
+    { name: "Atlas and maps", purpose: "Place-based and language-based exploration", source: "FolkloreAtlas · DialectMap" },
+    { name: "Topic graph", purpose: "Connections among stories, books, resources, and topics", source: "TopicExplorer" },
+  ] },
+];
+
+const sections = [
+  { id: "typography", label: "Typography" },
+  { id: "colors", label: "Brand colors" },
+  { id: "site-palette", label: "Site palette" },
+  { id: "tiles", label: "Tiles" },
+  { id: "art-direction", label: "Art direction" },
+  { id: "components", label: "Components" },
+  { id: "iconography", label: "Iconography" },
+  { id: "tone", label: "Content tone" },
+];
+---
+
+<Layout
+  title="Design | Otibeguni"
+  description="A working reference for Otibeguni typography, color, components, icons, and editorial voice."
+  robots="noindex"
+  pagefindSummary={false}
+>
+  <article class="design-page" data-pagefind-ignore="all">
+    <header class="design-intro">
+      <div>
+        <h1>Design</h1>
+        <p class="design-lead">A working reference for how Otibeguni looks and sounds across stories, research, and the archive.</p>
+      </div>
+      <p class="design-note">Working draft · Based on the visual patterns currently used across the site.</p>
+    </header>
+
+    <div class="design-layout">
+      <nav class="design-toc" aria-label="On this page">
+        {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+      </nav>
+
+      <div class="design-content">
+        <section id="typography" class="design-section" aria-labelledby="type-title">
+          <div class="section-heading">
+            <h2 id="type-title">Typography</h2>
+            <p>Clear, direct type lets the material carry the character. The interface uses Tailwind’s system sans stack; no custom display font is loaded for the main site.</p>
+          </div>
+          <div class="type-specimens">
+            <div class="type-row">
+              <div class="spec-label">Page title <span>Bold · 3–5xl</span></div>
+              <p class="type-title">Stories worth keeping alive</p>
+            </div>
+            <div class="type-row">
+              <div class="spec-label">Section title <span>Semibold · 2–3xl</span></div>
+              <p class="type-section">Explore the collection</p>
+            </div>
+            <div class="type-row">
+              <div class="spec-label">Body <span>Regular · base–lg</span></div>
+              <p class="type-body">Folktales pass between places, languages, and generations. Give their names and context enough room to be read.</p>
+            </div>
+            <div class="type-row">
+              <div class="spec-label">Supporting text <span>Regular · sm–base</span></div>
+              <p class="type-caption">Category, author, date, language, and other useful context.</p>
+            </div>
+          </div>
+          <p class="section-footnote">Use strong, compact headings and relaxed line height for reading. Never place eyebrow, kicker, or overline text above a heading; put necessary context in the heading or supporting text. Bengali text should keep its own script and language tag; the two book fonts in <code>public/fonts/books</code> are for specific reading experiences, not the site-wide UI.</p>
+        </section>
+
+        <section id="colors" class="design-section" aria-labelledby="colors-title">
+          <div class="section-heading">
+            <h2 id="colors-title">Brand colors</h2>
+            <p>These four saturated colors are the Otibeguni identity. They carry the bold navigation and experience tiles as well as actions, links, and focus states.</p>
+          </div>
+          <div class="color-grid color-grid--brand">
+            {brandColors.map((color) => (
+              <div class="color-item">
+                <span class="color-swatch" style={`background:${color.hex}`} aria-hidden="true"></span>
+                <div class="color-details">
+                  <strong>{color.name}</strong>
+                  <span>{color.role}</span>
+                  <code>{color.hex}</code>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="section-footnote">Purple is the primary action color; blue identifies links and information; magenta supplies secondary emphasis; yellow supports focus and warnings. Brand colors can also distinguish adjacent actions. Use the exact brand values shown here.</p>
+        </section>
+
+        <section id="site-palette" class="design-section" aria-labelledby="palette-title">
+          <div class="section-heading">
+            <h2 id="palette-title">Site palette</h2>
+            <p>These are the standard dark UI colors used to build readable pages around the brand colors. They are interface neutrals, not additional brand hues.</p>
+          </div>
+          <div class="color-grid">
+            {siteColors.map((color) => (
+              <div class="color-item">
+                <span class="color-swatch" style={`background:${color.hex}`} aria-hidden="true"></span>
+                <div class="color-details">
+                  <strong>{color.name}</strong>
+                  <span>{color.role}</span>
+                  <code>{color.hex}</code>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="section-footnote">The shared tokens live in <code>src/styles/global.css</code>. DaisyUI also maps the brand hues to semantic roles such as primary, info, warning, and error. Keep text and interactive states legible on every surface.</p>
+        </section>
+
+        <section id="tiles" class="design-section" aria-labelledby="tiles-title">
+          <div class="section-heading">
+            <h2 id="tiles-title">Tile patterns</h2>
+            <p>Three prominent tile families have different jobs and visual treatments. These examples use the site’s current artwork, content, and tile classes.</p>
+          </div>
+
+          <div class="tile-family">
+            <div class="tile-family-heading">
+              <h3>Story tiles</h3>
+              <p>Square, image-led previews in the Stories gallery. The title sits over the artwork; opening a tile first reveals a story preview.</p>
+              <code>StoryList · story-gallery.css</code>
+            </div>
+            <div class="story-gallery design-story-examples">
+              {storyExamples.map((story) => (
+                <a href={story.href} class="story-gallery__tile" aria-label={`Read ${story.title}`}>
+                  {story.cover && <img src={story.cover} alt="" loading="lazy" decoding="async" />}
+                  <span class="story-gallery__tile-caption">
+                    <span class="story-gallery__tile-title">{story.title}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="tile-family">
+            <div class="tile-family-heading">
+              <h3>Home navigation tiles</h3>
+              <p>Compact branded tiles link to major sections from the homepage. They pair a short invitation with dedicated section artwork.</p>
+              <code>index.astro · homepage-gallery.css</code>
+            </div>
+            <div class="design-nav-examples">
+              {navigationExamples.map((item) => (
+                <a href={item.href} class={`home-gallery__chip home-gallery__chip--${item.color}`}>
+                  <span class="home-gallery__chip-copy">
+                    <span class="home-gallery__chip-title">{item.title}</span>
+                    <span class="home-gallery__chip-description">{item.description}</span>
+                  </span>
+                  <span class="home-gallery__chip-art" aria-hidden="true"><img src={item.image} alt="" loading="lazy" decoding="async" /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="tile-family">
+            <div class="tile-family-heading">
+              <h3>Experience tiles</h3>
+              <p>Larger destination tiles introduce the three interactive experiences. Each uses one brand field, a short explanation, and artwork that fills the lower area.</p>
+              <code>experiences/index.astro · experience-gallery.css</code>
+            </div>
+            <div class="design-experience-examples">
+              {experienceExamples.map((item) => (
+                <a href={item.href} class={`experience-gallery__card experience-gallery__card--${item.color}`}>
+                  <span class="experience-gallery__copy">
+                    <span class="experience-gallery__card-title">{item.title}</span>
+                    <span class="experience-gallery__card-description">{item.description}</span>
+                  </span>
+                  <span class="experience-gallery__arrow" aria-hidden="true">
+                    <iconify-icon icon="lucide:arrow-right" width="20" height="20"></iconify-icon>
+                  </span>
+                  <span class="experience-gallery__art" aria-hidden="true"><img src={item.image} alt="" loading="lazy" decoding="async" /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="art-direction" class="design-section" aria-labelledby="art-title">
+          <div class="section-heading">
+            <h2 id="art-title">Art direction</h2>
+            <p>For branded navigation and experience artwork, use illustrative line art with a hand-inked, folk-print character. Keep the main subject recognizable before a reader notices the finer detail.</p>
+          </div>
+
+          <div class="art-guidelines">
+            <div>
+              <h3>Style and detail</h3>
+              <p>Use one contrasting ink on a flat brand-color field. Draw confident outlines with some variation in line weight. Add hatching, patterned borders, foliage, or architectural detail where they help describe the subject. Keep the surrounding field open so the image reads at tile size.</p>
+              <p>Home navigation artwork should have one clear focal motif and a few supporting details. Experience artwork can be a richer scene with several connected motifs, but the main idea should still read at roughly 320px wide. Simplify small topic illustrations further. Check every export at its actual on-page size.</p>
+            </div>
+            <div>
+              <h3>Format and composition</h3>
+              <p>Generate raster artwork, usually PNG or WebP, with a full brand-color background whenever possible. Avoid asking image generation tools for SVG. Source UI icons from Iconify; simple non-icon geometry can be authored in code.</p>
+              <p>Keep lettering out of the image so the page can supply accessible text. The current source sizes are about 616 × 316px for home navigation artwork, 960 × 720px for experience artwork, and 256 × 256px for small topic illustrations. Compose for each crop and leave room for the tile’s title.</p>
+            </div>
+          </div>
+
+          <div class="ink-pairs">
+            <h3>Ink on brand fields</h3>
+            <p>Use one illustration ink per brand background. Text has its own foreground pair for legibility.</p>
+            <div class="ink-pair-list">
+              {brandColors.map((color) => (
+                <div class="ink-pair-row">
+                  <span class="ink-pair-preview" style={`background:${color.hex};color:${color.artInk}`} aria-hidden="true">Aa</span>
+                  <strong>{color.name}</strong>
+                  <span>Art ink <code>{color.artInk}</code></span>
+                  <span>Text ink <code>{color.textInk}</code></span>
+                </div>
+              ))}
+            </div>
+            <p class="ink-pair-note">The art pairs follow the existing branded illustrations. Some current blue and magenta tiles use white titles; for new small text on those fields, use the darker text inks above.</p>
+          </div>
+          <p class="section-footnote">This line-art direction applies to branded tile artwork. Story covers, book covers, archival illustrations, and documentary images can keep their own source-specific visual styles.</p>
+        </section>
+
+        <section id="components" class="design-section" aria-labelledby="components-title">
+          <div class="section-heading">
+            <h2 id="components-title">Component reference</h2>
+            <p>The site uses several component families for navigation, discovery, content previews, and reading. Align page-level headings and content to the shared left edge, while keeping comfortable reading widths and mobile gutters. The examples show shared patterns; the catalog points to the fuller components in the codebase.</p>
+          </div>
+          <div class="component-list">
+            {heroExample && (
+              <div class="component-row component-row--hero">
+                <div class="component-description">
+                  <h3>Story hero</h3>
+                  <p>Keep the cover, title, source, and reading actions compact so the story begins near the top of the page. The cover sits on the page canvas beside the title; a subtle divider separates the header from the story. The example shows read aloud alongside links to the source text and translation.</p>
+                </div>
+                <div class="story-hero-example">
+                  <StoryHeader story={{ ...heroExample.data, slug: getStoryRouteSlug(heroExample) }} headingLevel="h3">
+                    <StoryMetadata slot="metadata" category={heroExample.data.category} sourceBook="আব্দুল আলী গারুলী ও নিবারন সুন্দরীর পুথি" sourceAuthor="মুন্সী মোহাম্মদ ইউনুছ" sourceUrl="/books/abdul-ali-garuli-o-nibaron-shundori" sourceTextUrl="/source-texts/abdul-ali-garuli-o-nibaron-shundori" translationLink="/bn/stories/abdul-ali-garuli-and-nibaron-shundori" translationLabel="Read in Bengali" >
+                      <StoryReadAloudControl language="en" bodySelector="#design-story-sample" idleLabel="Read out loud" pauseLabel="Pause reading" resumeLabel="Resume reading" unavailableTooltip="An English voice needs to be installed in your operating system to use read aloud." />
+                    </StoryMetadata>
+                  </StoryHeader>
+                  <p id="design-story-sample">In the year 1315, amidst the bustling town of Jhalokati, there dwelled a young lad by the name of Abdul Ali.</p>
+                </div>
+              </div>
+            )}
+            <div class="component-row">
+              <div class="component-description">
+                <h3>Buttons</h3>
+                <p>Buttons perform an operation, such as creating or cancelling an edit. When actions appear together, use brand colors to distinguish them while keeping labels, contrast, and interaction states clear. Destinations use links.</p>
+              </div>
+              <div class="component-example" aria-label="Button style examples"><span class="btn btn-primary">Create topic</span><span class="btn btn-ghost">Cancel</span></div>
+            </div>
+            <div class="component-row">
+              <div class="component-description">
+                <h3>Cards and lists</h3>
+                <p>Cards group a title with a short description, metadata, and sometimes a cover. Use a subtle border and surface change to show the boundary.</p>
+              </div>
+              <div class="component-example"><div class="example-card"><strong>The story title</strong><span>Folktale · Bengali</span><p>A short description that helps readers decide what to open.</p></div></div>
+            </div>
+            <div class="component-row component-row--badge-proposal">
+              <div class="component-description">
+                <h3>Badges</h3>
+                <p>Four variants share one shape and scale; color and behavior identify their roles.</p>
+              </div>
+              <div class="badge-proposal-variants">
+                <div class="badge-proposal-variant">
+                  <div class="badge-proposal-description">
+                    <h4>Read-only metadata</h4>
+                    <p>Quiet labels for category, language, and classification. No hover or action.</p>
+                  </div>
+                  <div class="badge-proposal-examples">
+                    <span class="design-badge design-badge--meta">Bengali Folktale</span>
+                    <span class="design-badge design-badge--meta">Bengali</span>
+                  </div>
+                </div>
+                <div class="badge-proposal-variant">
+                  <div class="badge-proposal-description">
+                    <h4>Fixed navigation</h4>
+                    <p>These links lead to known destinations. Each has a contextual icon to the left of its label.</p>
+                  </div>
+                  <div class="badge-proposal-examples">
+                    <a class="design-badge design-badge--action" href="/source-texts/abdul-ali-garuli-o-nibaron-shundori">
+                      <iconify-icon icon="lucide:book-open-text" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <span>Read Source Text</span>
+                    </a>
+                    <a class="design-badge design-badge--secondary" href="/bn/stories/byangoma-and-the-prince">
+                      <iconify-icon icon="lucide:languages" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <span>Read in Bengali</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="badge-proposal-variant">
+                  <div class="badge-proposal-description">
+                    <h4>Content-driven link</h4>
+                    <p>Related topics can appear in larger groups. Light text stays readable on the dark panel; a blue outline signals a link. Hover or focus adds a blue tint, with a yellow ring for keyboard focus.</p>
+                  </div>
+                  <div class="badge-proposal-examples">
+                    <a class="design-badge design-badge--content-link" href="/topics/sundarbans"><iconify-icon icon={getTopicCategoryIcon("Landscape")} width="16" height="16" aria-hidden="true"></iconify-icon><span>Sundarbans</span></a>
+                    <a class="design-badge design-badge--content-link" href="/topics/talking-animals"><iconify-icon icon={getTopicCategoryIcon("Tradition")} width="16" height="16" aria-hidden="true"></iconify-icon><span>Talking animals</span></a>
+                  </div>
+                </div>
+                <div class="badge-proposal-variant">
+                  <div class="badge-proposal-description">
+                    <h4>Selectable filter</h4>
+                    <p>Choose a category to see the resting and selected states.</p>
+                  </div>
+                  <div class="badge-proposal-examples" role="group" aria-label="Example story category filter" data-badge-filter>
+                    <button class="design-badge design-badge--filter" type="button" aria-pressed="true">All stories</button>
+                    <button class="design-badge design-badge--filter" type="button" aria-pressed="false">Folktales</button>
+                    <button class="design-badge design-badge--filter" type="button" aria-pressed="false">Puthi</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="component-row">
+              <div class="component-description">
+                <h3>Search and navigation</h3>
+                <p>Search appears in the shared header and in catalog views. The sidebar holds the primary sections. Pages do not display breadcrumbs.</p>
+              </div>
+              <div class="component-example"><div class="example-search"><iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon><span>Search stories, topics, books…</span></div></div>
+            </div>
+          </div>
+          <div class="component-row component-row--related">
+            <div class="component-description">
+              <h3>Related content</h3>
+              <p>Related topics use the content-driven link badge. Keep the fixed navigation treatment for a small set of known actions.</p>
+            </div>
+            <div class="component-example">
+              <a class="design-badge design-badge--content-link" href="/topics/sundarbans"><iconify-icon icon={getTopicCategoryIcon("Landscape")} width="16" height="16" aria-hidden="true"></iconify-icon><span>Sundarbans</span></a>
+              <a class="design-badge design-badge--content-link" href="/topics/talking-animals"><iconify-icon icon={getTopicCategoryIcon("Tradition")} width="16" height="16" aria-hidden="true"></iconify-icon><span>Talking animals</span></a>
+            </div>
+          </div>
+          <p class="section-footnote">Components may be Astro or React files. Find the implementations in <code>src/components</code>; layout and gallery styles live in <code>src/styles</code>.</p>
+
+          <div class="component-catalog">
+            <h3>In use across the site</h3>
+            {componentFamilies.map((family) => (
+              <div class="catalog-family">
+                <h4>{family.name}</h4>
+                <div class="catalog-rows">
+                  {family.items.map((item) => (
+                    <div class="catalog-row">
+                      <strong>{item.name}</strong>
+                      <span>{item.purpose}</span>
+                      <code>{item.source}</code>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="iconography" class="design-section" aria-labelledby="icons-title">
+          <div class="section-heading">
+            <h2 id="icons-title">Iconography</h2>
+            <p>For new work, choose proper icons from <a href="https://icon-sets.iconify.design/" target="_blank" rel="noopener noreferrer">Iconify</a>. Place contextual icons to the left of button and link labels. Never substitute characters, symbols, emoji, or CSS-drawn glyphs, and do not create custom SVG icon files or markup. Iconify-rendered SVG output is allowed.</p>
+          </div>
+          <h3 class="icon-inventory-title">Icon examples</h3>
+          <div class="icon-grid">
+            <div><iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon><span>Search</span></div>
+            <div><iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon><span>Catalog link</span></div>
+            <div><iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon><span>Close or clear</span></div>
+            <div><ResourceTypeIcon type="video" /><span>Video resource</span></div>
+            <div><ResourceTypeIcon type="link" /><span>External resource</span></div>
+          </div>
+          <h3 class="topic-icon-heading">Topic categories</h3>
+          <p class="topic-icon-intro">The Topics list and related-topic badges use the same Lucide icon for each category. The icon supports the topic name and does not replace it.</p>
+          <div class="topic-icon-grid">
+            {Object.entries(TOPIC_CATEGORY_ICONS).map(([category, icon]) => (
+              <div><iconify-icon icon={icon} width="20" height="20" aria-hidden="true"></iconify-icon><span>{category}</span></div>
+            ))}
+          </div>
+          <div class="icon-source-list">
+            <div><strong>Experience arrows</strong><p>Experience cards use the Lucide arrow from Iconify; <code>experience-gallery.css</code> supplies the circle and hover movement.</p></div>
+            <div><strong>Common UI actions</strong><p>Search, close, and navigation controls use Lucide icons through Iconify. Social links use Iconify brand icons.</p></div>
+            <div><strong>Shared controls and resources</strong><p>The header and resource symbols use Lucide icons from Iconify.</p></div>
+          </div>
+          <p class="section-footnote">The examples above document the current implementation; use the Iconify rule for new work. Illustrated PNG tile artwork is a separate asset family. Keep UI icons around 20–24px, align them with text, and give icon-only controls an accessible name.</p>
+        </section>
+
+        <section id="tone" class="design-section" aria-labelledby="tone-title">
+          <div class="section-heading">
+            <h2 id="tone-title">Content tone</h2>
+            <p>Curious, welcoming, and specific. The writing makes folklore approachable while respecting the people, places, languages, and sources behind it.</p>
+          </div>
+          <div class="tone-grid">
+            <div>
+              <h3>Lead with the subject</h3>
+              <p>Use concrete names and descriptions. Tell readers what a story, book, tradition, or tool contains and why they might explore it.</p>
+            </div>
+            <div>
+              <h3>Keep context visible</h3>
+              <p>Preserve original names and spellings when known. Include region, language, authorship, source, and uncertainty where they matter.</p>
+            </div>
+            <div>
+              <h3>Invite exploration</h3>
+              <p>Use plain verbs such as “Read,” “Explore,” and “View.” Avoid inflated claims, unexplained jargon, and invented cultural detail.</p>
+            </div>
+          </div>
+          <div class="tone-example"><span>In practice</span><p>“Folktales and legends to read” is more useful than “Enter a magical universe.”</p></div>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-badge-filter]").forEach((group) => {
+    group.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (!button || !group.contains(button)) return;
+      group.querySelectorAll<HTMLButtonElement>("button").forEach((option) => {
+        option.setAttribute("aria-pressed", String(option === button));
+      });
+    });
+  });
+</script>
+
+<style>
+  .design-page { padding-bottom: 4rem; }
+  .design-intro { display: grid; gap: 1.5rem; padding: 1.5rem 0 2.5rem; border-bottom: 1px solid var(--color-line); }
+  .design-intro h1 { margin: 0; color: var(--color-ink); font-size: clamp(2.8rem, 6vw, 4.75rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.05; }
+  .design-lead { max-width: 48rem; margin: 1rem 0 0; color: var(--color-muted); font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.5; }
+  .design-note { max-width: 18rem; margin: 0; color: var(--color-subtle); font-size: .9rem; line-height: 1.6; }
+  .design-layout { display: grid; gap: 3rem; }
+  .design-toc { display: flex; gap: .5rem 1.2rem; flex-wrap: wrap; padding: 1.2rem 0; border-bottom: 1px solid var(--color-line); }
+  .design-toc a { color: var(--color-muted); font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .design-toc a:hover { color: var(--color-brand-blue); }
+  .design-toc a:focus-visible { outline: 2px solid var(--color-brand-yellow); outline-offset: 4px; }
+  .design-content { min-width: 0; }
+  .design-section { scroll-margin-top: 6rem; padding: 3.25rem 0; border-bottom: 1px solid var(--color-line); }
+  .section-heading { max-width: 45rem; margin-bottom: 2rem; }
+  .section-heading h2 { margin: 0 0 .65rem; color: var(--color-ink); font-size: clamp(1.8rem, 3vw, 2.35rem); font-weight: 700; letter-spacing: -.025em; }
+  .section-heading p, .section-footnote { margin: 0; color: var(--color-muted); line-height: 1.7; }
+  .section-footnote { max-width: 46rem; margin-top: 1.5rem; font-size: .9rem; }
+  .section-footnote code { color: var(--color-brand-yellow); font-size: .9em; overflow-wrap: anywhere; }
+  .type-specimens { border-top: 1px solid var(--color-line); }
+  .type-row { display: grid; gap: .6rem; padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); }
+  .type-row p { margin: 0; }
+  .spec-label { color: var(--color-ink); font-size: .85rem; font-weight: 650; }
+  .spec-label span { display: block; margin-top: .2rem; color: var(--color-subtle); font-weight: 400; }
+  .type-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  .type-section { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.02em; }
+  .type-body { max-width: 48ch; color: var(--color-ink); font-size: 1.075rem; line-height: 1.7; }
+  .type-caption { color: var(--color-muted); font-size: .9rem; }
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: .8rem; }
+  .color-item { overflow: hidden; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-panel); }
+  .color-swatch { display: block; height: 5.5rem; border-bottom: 1px solid var(--color-line); }
+  .color-details { display: grid; gap: .15rem; padding: .85rem 1rem 1rem; }
+  .color-details strong { color: var(--color-ink); font-size: .9rem; }
+  .color-details span { min-height: 2.3em; color: var(--color-muted); font-size: .75rem; line-height: 1.35; }
+  .color-details code { margin-top: .4rem; color: var(--color-subtle); font-size: .8rem; }
+  .color-grid--brand { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .tile-family { padding: 1.75rem 0 2.25rem; border-top: 1px solid var(--color-line); }
+  .tile-family-heading { max-width: 46rem; margin-bottom: 1.25rem; }
+  .tile-family-heading h3 { margin: 0 0 .3rem; color: var(--color-ink); font-size: 1.2rem; font-weight: 700; }
+  .tile-family-heading p { margin: 0; color: var(--color-muted); font-size: .9rem; line-height: 1.65; }
+  .tile-family-heading code { display: block; margin-top: .65rem; color: var(--color-subtle); font-size: .78rem; }
+  .design-story-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 230px)); gap: .75rem; min-height: 0; }
+  .design-nav-examples, .design-experience-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .design-experience-examples :global(.experience-gallery__card) { min-height: 390px; }
+  .design-experience-examples :global(.experience-gallery__card-title) { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+  .art-guidelines { display: grid; gap: 2rem; }
+  .art-guidelines h3, .ink-pairs h3 { margin: 0 0 .6rem; color: var(--color-ink); font-size: 1.08rem; font-weight: 700; }
+  .art-guidelines p, .ink-pairs > p { max-width: 44rem; margin: 0 0 .85rem; color: var(--color-muted); font-size: .9rem; line-height: 1.7; }
+  .ink-pairs { margin-top: 2.25rem; }
+  .ink-pair-list { margin-top: 1rem; border-top: 1px solid var(--color-line); }
+  .ink-pair-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: .5rem 1rem; padding: .8rem 0; border-bottom: 1px solid var(--color-line); }
+  .ink-pair-preview { display: grid; place-items: center; grid-row: span 3; width: 3.5rem; height: 3.5rem; border-radius: .6rem; font-size: 1.15rem; font-weight: 750; }
+  .ink-pair-row strong { color: var(--color-ink); font-size: .88rem; }
+  .ink-pair-row span:not(.ink-pair-preview) { color: var(--color-muted); font-size: .82rem; }
+  .ink-pair-row code { margin-left: .25rem; color: var(--color-ink); font-size: .9em; }
+  .ink-pairs > .ink-pair-note { max-width: 46rem; margin-top: 1rem; font-size: .82rem; }
+  .component-list { border-top: 1px solid var(--color-line); }
+  .component-row { display: grid; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--color-line); }
+  .component-row.component-row--badge-proposal { display: block; }
+  .component-row.component-row--hero { display: block; }
+  .story-hero-example { margin-top: 1.25rem; }
+  .story-hero-example > p { margin: 1rem 0 0; max-width: 55ch; color: var(--color-muted); line-height: 1.7; }
+  .component-description h3, .tone-grid h3 { margin: 0 0 .4rem; color: var(--color-ink); font-size: 1rem; font-weight: 700; }
+  .component-description p, .tone-grid p { max-width: 42ch; margin: 0; color: var(--color-muted); font-size: .9rem; line-height: 1.65; }
+  .badge-proposal-variants { margin-top: 1.25rem; border-top: 1px solid var(--color-line); }
+  .badge-proposal-variant { display: grid; gap: .85rem; padding: 1.15rem 0; border-bottom: 1px solid var(--color-line); }
+  .badge-proposal-description h4 { margin: 0 0 .2rem; color: var(--color-ink); font-size: .9rem; font-weight: 700; }
+  .badge-proposal-description p { max-width: 32ch; margin: 0; color: var(--color-muted); font-size: .8rem; line-height: 1.55; }
+  .badge-proposal-examples { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+  .component-example { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+  .example-card { display: grid; gap: .35rem; width: min(100%, 21rem); padding: 1rem; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-panel); }
+  .example-card strong { color: var(--color-ink); }
+  .example-card span, .example-card p { margin: 0; color: var(--color-muted); font-size: .85rem; }
+  .example-search { display: flex; align-items: center; gap: .75rem; width: min(100%, 22rem); padding: .75rem 1rem; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-panel); color: var(--color-muted); font-size: .9rem; }
+  .example-search iconify-icon { color: var(--color-brand-blue); }
+  .component-row--related { margin-top: 0; }
+  .component-catalog { margin-top: 3rem; }
+  .component-catalog > h3 { margin: 0 0 1.5rem; color: var(--color-ink); font-size: 1.4rem; font-weight: 700; }
+  .catalog-family { margin-top: 1.75rem; }
+  .catalog-family h4 { margin: 0 0 .65rem; color: var(--color-brand-blue); font-size: 1rem; font-weight: 700; }
+  .catalog-rows { border-top: 1px solid var(--color-line); }
+  .catalog-row { display: grid; gap: .3rem; padding: .9rem 0; border-bottom: 1px solid var(--color-line); }
+  .catalog-row strong { color: var(--color-ink); font-size: .9rem; }
+  .catalog-row span { color: var(--color-muted); font-size: .85rem; line-height: 1.5; }
+  .catalog-row code { color: var(--color-subtle); font-size: .76rem; overflow-wrap: anywhere; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 1rem; }
+  .topic-icon-heading { margin: 2rem 0 .4rem; font-size: 1rem; font-weight: 700; color: var(--color-ink); }
+  .topic-icon-intro { max-width: 45rem; margin: 0; color: var(--color-muted); font-size: .85rem; line-height: 1.65; }
+  .topic-icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem; margin-top: 1rem; }
+  .topic-icon-grid > div { display: flex; align-items: center; gap: .65rem; color: var(--color-ink); font-size: .85rem; }
+  .topic-icon-grid iconify-icon { flex: none; color: var(--color-brand-blue); }
+  .section-heading a { color: var(--color-brand-blue); text-underline-offset: .2em; }
+  .icon-inventory-title { margin: 0 0 1rem; color: var(--color-ink); font-size: 1rem; font-weight: 700; }
+  .icon-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; color: var(--color-brand-blue); font-size: .85rem; }
+  .icon-grid span { color: var(--color-muted); }
+  .icon-grid iconify-icon { color: var(--color-brand-blue); font-size: 1.25rem; }
+  .icon-source-list { margin-top: 2rem; border-top: 1px solid var(--color-line); }
+  .icon-source-list > div { padding: 1rem 0; border-bottom: 1px solid var(--color-line); }
+  .icon-source-list strong { color: var(--color-ink); font-size: .9rem; }
+  .icon-source-list p { max-width: 45rem; margin: .35rem 0 0; color: var(--color-muted); font-size: .85rem; line-height: 1.65; }
+  .icon-source-list code { color: var(--color-brand-yellow); font-size: .92em; overflow-wrap: anywhere; }
+  .tone-grid { display: grid; gap: 1.5rem; }
+  .tone-example { margin-top: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-panel); }
+  .tone-example span { color: var(--color-brand-blue); font-size: .8rem; font-weight: 700; }
+  .tone-example p { margin: .4rem 0 0; color: var(--color-ink); line-height: 1.6; }
+  @media (min-width: 700px) {
+    .design-intro { grid-template-columns: minmax(0, 1fr) 16rem; align-items: end; }
+    .type-row { grid-template-columns: 9rem minmax(0, 1fr); align-items: start; }
+    .component-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .badge-proposal-variant { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .tone-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .art-guidelines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ink-pair-row { grid-template-columns: 3.5rem minmax(9rem, 1.4fr) minmax(8rem, 1fr) minmax(8rem, 1fr); }
+    .ink-pair-preview { grid-row: auto; }
+    .catalog-row { grid-template-columns: minmax(9rem, 1fr) minmax(12rem, 1.5fr) minmax(10rem, 1.4fr); align-items: baseline; gap: 1rem; }
+  }
+  @media (max-width: 699px) {
+    .design-nav-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .design-experience-examples { grid-template-columns: minmax(0, 1fr); }
+    .design-experience-examples :global(.experience-gallery__card) { min-height: 400px; }
+  }
+  @media (min-width: 1050px) {
+    .design-layout { grid-template-columns: 10rem minmax(0, 1fr); }
+    .design-toc { position: sticky; top: 5.5rem; align-self: start; display: grid; gap: 1rem; padding: 2.7rem 0; border-bottom: 0; }
+    .design-nav-examples { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>

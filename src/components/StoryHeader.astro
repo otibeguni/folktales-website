@@ -3,84 +3,59 @@ import type { IStory } from "@/types";
 
 interface Props {
   story: IStory;
+  headingLevel?: "h1" | "h3";
 }
 
-const { story } = Astro.props;
+const { story, headingLevel = "h1" } = Astro.props;
 const { title, slug, cover_image } = story;
+const Heading = headingLevel;
 const coverImageSrc =
   cover_image ??
   `https://placehold.co/640x800/f5f5f5/333333?text=${slug.toUpperCase().charAt(0)}`;
-const titleLength = title.trim().length;
-const clampedTitleLength = Math.min(Math.max(titleLength, 24), 96);
-const coverSizeRem = titleLength > 72 ? 17 : 18;
-const desktopTitleSizeRem = (3.35 - (clampedTitleLength - 24) * 0.022).toFixed(2);
-const tabletTitleSizeRem = (2.7 - (clampedTitleLength - 24) * 0.014).toFixed(2);
-const mobileTitleSizeRem = (2.2 - (clampedTitleLength - 24) * 0.007).toFixed(2);
-const titleLineHeight = titleLength > 64 ? "1.05" : "1";
-const titleMaxWidthCh =
-  titleLength > 84 ? 14 : titleLength > 64 ? 13 : titleLength > 44 ? 11 : 10;
-const contentGapClass = titleLength > 64 ? "gap-3" : "gap-4";
-const headerStyle = [
-  `--story-cover-size:${coverSizeRem}rem`,
-  `--story-title-mobile:${mobileTitleSizeRem}rem`,
-  `--story-title-tablet:${tabletTitleSizeRem}rem`,
-  `--story-title-desktop:${desktopTitleSizeRem}rem`,
-  `--story-title-max-width:${titleMaxWidthCh}ch`,
-  `--story-title-leading:${titleLineHeight}`,
-].join(";");
 ---
 
-<section class="hero overflow-hidden rounded-[28px] border border-brand-magenta bg-panel text-ink" style={headerStyle}>
-  <div class="hero-content w-full max-w-none flex-col gap-8 px-5 py-6 sm:px-6 md:px-8 md:py-8 lg:flex-row lg:items-start lg:gap-8">
-    <figure class="w-full max-w-[18rem] shrink-0 lg:w-[var(--story-cover-size)]">
-      <div class="border-base-300 bg-base-100 relative overflow-hidden rounded-[24px] border p-3 shadow-sm">
-        <div class="relative aspect-square overflow-hidden rounded-[18px] bg-panel">
-          <img
-            src={coverImageSrc}
-            alt={`Cover illustration for ${title}`}
-            class="h-full w-full object-cover"
-          />
-          <slot />
-        </div>
-      </div>
-    </figure>
-
-    <div class:list={[
-      "w-full text-center lg:flex lg:h-[var(--story-cover-size)] lg:flex-col lg:justify-end lg:text-left",
-      contentGapClass,
-    ]}>
-      <div class="min-h-0">
-        <h1
-          data-pagefind-body
-          class="story-header-title font-bold text-balance"
-          style={[
-            "font-size:var(--story-title-mobile)",
-            "line-height:var(--story-title-leading)",
-            "max-width:100%",
-            "padding-top:0",
-          ].join(";")}
-        >
-          {title}
-        </h1>
-      </div>
-      <div class="shrink-0">
-        <slot name="metadata" />
-      </div>
-    </div>
+<section class="story-header" aria-label={headingLevel === "h1" ? undefined : "Story hero example"}>
+  <div class="story-header__cover">
+    <img src={coverImageSrc} alt={`Cover illustration for ${title}`} />
   </div>
+  <Heading class="story-header__title" data-pagefind-body={headingLevel === "h1" ? "" : undefined}>{title}</Heading>
+  <div class="story-header__metadata"><slot name="metadata" /></div>
 </section>
 
 <style>
-  @media (min-width: 768px) {
-    .story-header-title {
-      font-size: var(--story-title-tablet);
-    }
+  .story-header {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: .85rem 1rem;
+    padding: 0 0 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
   }
-
-  @media (min-width: 1024px) {
-    .story-header-title {
-      font-size: var(--story-title-desktop);
-      max-width: var(--story-title-max-width);
-    }
+  .story-header__cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--color-panel-raised);
+  }
+  .story-header__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .story-header__title {
+    margin: 0;
+    min-width: 0;
+    font-size: clamp(1.35rem, 4.5vw, 2.1rem);
+    line-height: 1.14;
+    letter-spacing: -.025em;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .story-header__metadata { grid-column: 1 / -1; min-width: 0; }
+  @media (min-width: 700px) {
+    .story-header { grid-template-columns: 8rem minmax(0, 1fr); gap: .6rem 1.25rem; padding-bottom: 1.5rem; }
+    .story-header__cover { grid-row: span 2; align-self: start; }
+    .story-header__metadata { grid-column: 2; align-self: start; }
+    .story-header__title { align-self: end; }
   }
 </style>

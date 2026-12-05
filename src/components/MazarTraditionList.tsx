@@ -10,12 +10,6 @@ const ACCENTS = ['purple', 'blue', 'magenta', 'yellow'];
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const detailTransform = (tile: DOMRect, pane: DOMRect) => {
-  const x = tile.left + tile.width / 2 - (pane.left + pane.width / 2);
-  const y = tile.top + tile.height / 2 - (pane.top + pane.height / 2);
-  return `translate(${x}px, ${y}px) scale(${tile.width / pane.width}, ${tile.height / pane.height})`;
-};
-
 const MazarTraditionList = ({
   traditions,
   title,
@@ -36,7 +30,6 @@ const MazarTraditionList = ({
     if (!dialog || dialog.open || detailMovingRef.current ||
       !(template instanceof HTMLTemplateElement)) return;
 
-    const tileRect = tile.getBoundingClientRect();
     activeTileRef.current = tile;
     // The template contains Markdown rendered by Astro from this repository.
     flushSync(() => {
@@ -44,23 +37,21 @@ const MazarTraditionList = ({
       setActiveIndex(index);
       setBodyHtml(template.innerHTML);
     });
-    tile.style.visibility = 'hidden';
     dialog.showModal();
     if (prefersReducedMotion()) return;
 
     detailMovingRef.current = true;
-    const paneRect = dialog.getBoundingClientRect();
     const paneMotion = dialog.animate(
       [
-        { transform: detailTransform(tileRect, paneRect), borderRadius: '4px' },
-        { transform: 'translate(0, 0) scale(1)', borderRadius: '17px' },
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'translateY(0)' },
       ],
-      { duration: 500, easing: 'cubic-bezier(.18,.8,.18,1)', fill: 'both' },
+      { duration: 240, easing: 'ease-out', fill: 'both' },
     );
     const copyMotion = dialog.querySelector<HTMLElement>('.mazar-gallery__dialog-scroll')
       ?.animate(
         [{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }],
-        { duration: 500, easing: 'ease-out', fill: 'both' },
+        { duration: 240, easing: 'ease-out', fill: 'both' },
       );
     void paneMotion.finished.catch(() => {}).finally(() => {
       paneMotion.cancel();
@@ -77,8 +68,6 @@ const MazarTraditionList = ({
     if (tile && !prefersReducedMotion()) {
       detailMovingRef.current = true;
       dialog.classList.add('is-closing');
-      const paneRect = dialog.getBoundingClientRect();
-      const tileRect = tile.getBoundingClientRect();
       const copyMotion = dialog.querySelector<HTMLElement>('.mazar-gallery__dialog-scroll')
         ?.animate(
           [{ opacity: 1 }, { opacity: 0 }],
@@ -86,10 +75,10 @@ const MazarTraditionList = ({
         );
       const paneMotion = dialog.animate(
         [
-          { transform: 'translate(0, 0) scale(1)', borderRadius: '17px' },
-          { transform: detailTransform(tileRect, paneRect), borderRadius: '4px' },
+          { opacity: 1, transform: 'translateY(0)' },
+          { opacity: 0, transform: 'translateY(8px)' },
         ],
-        { duration: 400, easing: 'cubic-bezier(.65,0,.8,.2)', fill: 'both' },
+        { duration: 180, easing: 'ease-in', fill: 'both' },
       );
       await paneMotion.finished.catch(() => {});
       paneMotion.cancel();
@@ -99,7 +88,6 @@ const MazarTraditionList = ({
 
     dialog.close();
     if (tile) {
-      tile.style.visibility = '';
       tile.focus();
     }
     activeTileRef.current = null;
@@ -112,23 +100,23 @@ const MazarTraditionList = ({
     <section className="mazar-gallery" aria-label={title}>
       <div className="mazar-gallery__header">
         <h1>{title}</h1>
-        <span className="mazar-gallery__count">
-          {traditions.length} {traditions.length === 1 ? 'tradition' : 'traditions'}
-        </span>
       </div>
 
       {traditions.length > 0 ? (
         <div className="mazar-gallery__field">
-          <div className="mazar-gallery__grid" aria-label="Mazar tradition covers">
+          <div className="mazar-gallery__grid" aria-label="Mazar traditions">
             {traditions.map((tradition, index) => (
               <button
                 key={tradition.slug}
                 type="button"
-                className={`mazar-gallery__tile mazar-gallery__tile--${ACCENTS[index % ACCENTS.length]}`}
+                className="mazar-gallery__tile"
                 aria-label={`Read ${tradition.title}`}
                 onClick={(event) => openTradition(tradition, index, event.currentTarget)}
               >
-                <span className="mazar-gallery__tile-title">{tradition.title}</span>
+                <span className="mazar-gallery__item-copy">
+                  <span className="mazar-gallery__tile-title">{tradition.title}</span>
+                  <span className="mazar-gallery__item-summary">{tradition.summary}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -157,10 +145,9 @@ const MazarTraditionList = ({
               aria-label="Close tradition"
               onClick={() => void closeTradition()}
             >
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
             </button>
             <div className="mazar-gallery__dialog-scroll">
-              <p className="mazar-gallery__dialog-label">Mazar tradition</p>
               <h2 id="mazar-gallery-dialog-title">{activeTradition.title}</h2>
               <p className="mazar-gallery__dialog-summary">{activeTradition.summary}</p>
               <div

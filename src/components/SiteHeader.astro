@@ -17,19 +17,7 @@ import SiteSearch from "@/components/HomepageSearch.astro";
       aria-label="Open navigation menu"
       data-sidebar-open
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        class="h-5 w-5 stroke-current"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="1.8"
-          d="M4 7h16M4 12h16M4 17h16"
-        ></path>
-      </svg>
+      <iconify-icon icon="lucide:menu" class="h-5 w-5" aria-hidden="true"></iconify-icon>
     </button>
 
     <a
@@ -47,13 +35,8 @@ import SiteSearch from "@/components/HomepageSearch.astro";
       aria-expanded="false"
       data-header-search-trigger
     >
-      <svg class="site-header-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="10.8" cy="10.8" r="6.7" stroke="currentColor" stroke-width="2" />
-        <path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-      <svg class="site-header-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
+      <iconify-icon icon="lucide:search" class="site-header-search-icon" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:x" class="site-header-close-icon" aria-hidden="true"></iconify-icon>
     </button>
 
     <div
@@ -164,7 +147,7 @@ import SiteSearch from "@/components/HomepageSearch.astro";
     outline-offset: 3px;
   }
 
-  .site-header-search-trigger svg { width: 20px; height: 20px; }
+  .site-header-search-trigger iconify-icon { width: 20px; height: 20px; }
   .site-header-close-icon,
   .site-header.is-search-open .site-header-search-icon { display: none; }
   .site-header.is-search-open .site-header-close-icon { display: block; }

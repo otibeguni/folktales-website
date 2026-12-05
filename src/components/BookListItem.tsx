@@ -68,15 +68,15 @@ const BookListItem = ({ book }: { book: SourceItemAlt }) => {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {book.category && (
-            <span className="badge badge-soft badge-primary">{book.category}</span>
+            <span className="design-badge design-badge--meta">{book.category}</span>
           )}
           {book.language && (
-            <span className="badge badge-soft">
+            <span className="design-badge design-badge--meta">
               {book.language === 'bn' ? 'Bengali' : 'English'}
             </span>
           )}
           {actionLabel ? (
-            <span className="badge badge-outline px-3 py-3 text-muted">
+            <span className="text-sm font-semibold text-brand-blue">
               {actionLabel}
             </span>
           ) : (

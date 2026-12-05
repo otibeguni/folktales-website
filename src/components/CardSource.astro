@@ -26,13 +26,13 @@ const { sources } = Astro.props;
                   href={
                     source.library_url || localizePath(`/books/${source.slug}`)
                   }
-                  class="btn btn-neutral btn-xs"
+                  class="design-badge design-badge--action"
                 >
                   Read Online
                 </a>
               )}
               {!source.library_url && source.url && (
-                <a href={source.url} class="btn btn-neutral btn-xs">
+                <a href={source.url} class="design-badge design-badge--action">
                   Purchase
                 </a>
               )}

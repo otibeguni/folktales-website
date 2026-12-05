@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 
 import type { WikidataItemAlt } from '@/types';
 import { getTopicCategory, getTopicSubtype } from '@/utils/topic-taxonomy.mjs';
+import { getTopicCategoryIcon } from '@/utils/topic-icons.mjs';
 import '@/styles/topic-gallery.css';
 
 const PAGE_SIZE = 42;
@@ -153,9 +154,6 @@ const TopicList = ({ topics, labels }: {
       <div ref={headerRef} className="topic-gallery__header">
         <div className="topic-gallery__heading-row">
           <h1>{labels.pageTitle}</h1>
-          <span className="topic-gallery__count" aria-live="polite">
-            {filteredTopics.length} {filteredTopics.length === 1 ? 'topic' : 'topics'}
-          </span>
         </div>
         <div className="topic-gallery__controls">
           <div className={`topic-gallery__search${searchOpen ? ' is-open' : ''}${searchQuery ? ' has-query' : ''}`}>
@@ -167,7 +165,7 @@ const TopicList = ({ topics, labels }: {
                 if (searchOpen) searchRef.current?.focus();
                 else setSearchOpen(true);
               }}>
-              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>
             </button>
             <input ref={searchRef} id="topic-gallery-search-input" type="search"
               aria-label={labels.searchLabel} placeholder={labels.searchPlaceholder}
@@ -183,7 +181,7 @@ const TopicList = ({ topics, labels }: {
                 });
                 setSearchOpen(false);
               }}>
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
             </button>
           </div>
           <div className="topic-gallery__filter-stack">
@@ -215,7 +213,7 @@ const TopicList = ({ topics, labels }: {
           className={`topic-gallery__options topic-gallery__options--category${activePanel === 'category' ? ' is-open' : ''}`}
           role="group" aria-label={labels.categoryLabel} aria-hidden={activePanel !== 'category'}>
           {['', ...categories].map((category) => (
-            <button key={category || 'all'} type="button" className="topic-gallery__option"
+            <button key={category || 'all'} type="button" className="design-badge design-badge--filter"
               aria-pressed={selectedCategory === category} disabled={activePanel !== 'category'}
               onClick={() => selectCategory(category)}>
               {category || labels.allCategoriesLabel}
@@ -226,7 +224,7 @@ const TopicList = ({ topics, labels }: {
           className={`topic-gallery__options topic-gallery__options--subtype${activePanel === 'subtype' ? ' is-open' : ''}`}
           role="group" aria-label={labels.subtypeLabel} aria-hidden={activePanel !== 'subtype'}>
           {['', ...subtypes].map((subtype) => (
-            <button key={subtype || 'all'} type="button" className="topic-gallery__option"
+            <button key={subtype || 'all'} type="button" className="design-badge design-badge--filter"
               aria-pressed={selectedSubtype === subtype} disabled={activePanel !== 'subtype'}
               onClick={() => selectSubtype(subtype)}>
               {subtype || labels.allSubtypesLabel}
@@ -244,8 +242,9 @@ const TopicList = ({ topics, labels }: {
                 style={{ viewTransitionName: 'topic-' + topic.slug.replace(/[^a-z0-9-]/gi, '-') } as CSSProperties}>
                 <span className={'topic-gallery__item-icon topic-gallery__item-icon--' +
                   (CATEGORY_ACCENTS[category] ?? 'purple')} title={category} aria-hidden="true">
-                  <img src={'/images/topic-categories/' + category.toLowerCase().replace(/\s+/g, '-') + '.png'}
-                    alt="" decoding="async" />
+                  {getTopicCategoryIcon(category) && (
+                    <iconify-icon icon={getTopicCategoryIcon(category)} width="30" height="30" aria-hidden="true"></iconify-icon>
+                  )}
                 </span>
                 <span className="topic-gallery__item-copy">
                   <h2 className="topic-gallery__item-title">{topic.item}</h2>
@@ -253,7 +252,6 @@ const TopicList = ({ topics, labels }: {
                     {topic.description?.trim() || topic.item_bn || ''}
                   </span>
                 </span>
-                <i className="fa-solid fa-arrow-right topic-gallery__item-arrow" aria-hidden="true" />
               </a>
             ))}
           </div>

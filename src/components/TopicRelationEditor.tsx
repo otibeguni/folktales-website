@@ -214,7 +214,7 @@ const TopicRelationEditor = ({
                               {topic.classificationLabels.map((type) => (
                                 <span
                                   key={`${topic.slug}-${type}`}
-                                  className="badge badge-soft badge-primary"
+                                  className="design-badge design-badge--meta"
                                 >
                                   {type}
                                 </span>
@@ -260,10 +260,10 @@ const TopicRelationEditor = ({
                             className="flex flex-col gap-3 px-4 py-4"
                           >
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="badge badge-soft badge-primary">
+                              <span className="design-badge design-badge--meta">
                                 {label}
                               </span>
-                              <span className="badge badge-outline">
+                              <span className="design-badge design-badge--meta">
                                 {symmetric ? 'symmetric' : relation.direction}
                               </span>
                             </div>

@@ -163,6 +163,7 @@ const relatedTopics = (resolvedStory.data.topic_slugs ?? [])
   .filter(Boolean)
   .map((topic) => ({
     name: topic.data.item,
+    topicCategory: topic.data.category,
     badges: getTopicDisplayLabels(topic.data),
     url: `/topics/${topic.slug}`,
     isExternal: false,
@@ -232,25 +233,25 @@ const availableResourceOptions = [...allResources]
     <div class="w-full">
       <article>
         <StoryHeader story={{ ...resolvedStory.data, slug: storyRouteSlug }}>
-          <StoryReadAloudControl
-            language="en"
-            bodySelector="[data-story-body]"
-            idleLabel="Read out loud"
-            pauseLabel="Pause reading"
-            resumeLabel="Resume reading"
-            unavailableTooltip="An English voice needs to be installed in your operating system to use read aloud."
-          />
           <StoryMetadata
             slot="metadata"
             category={resolvedStory.data.category}
             sourceBook={sourceBookText}
             sourceAuthor={sourceBook?.data.author}
             sourceUrl={sourceBookUrl}
-            sourceText={sourceTextEntry?.data.title}
             sourceTextUrl={sourceTextUrl}
             translationLink={bnStory ? `/bn/stories/${getStoryRouteSlug(bnStory)}` : undefined}
             translationLabel="Read in Bengali"
-          />
+          >
+            <StoryReadAloudControl
+              language="en"
+              bodySelector="[data-story-body]"
+              idleLabel="Read out loud"
+              pauseLabel="Pause reading"
+              resumeLabel="Resume reading"
+              unavailableTooltip="An English voice needs to be installed in your operating system to use read aloud."
+            />
+          </StoryMetadata>
         </StoryHeader>
 
         <ArticleBody indexForSearch>

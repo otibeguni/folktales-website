@@ -322,7 +322,7 @@ const StoryRelationEditor = ({
                               {topic.classificationLabels.map((type) => (
                                 <span
                                   key={`${topic.slug}-${type}`}
-                                  className="badge badge-soft badge-primary"
+                                  className="design-badge design-badge--meta"
                                 >
                                   {type}
                                 </span>
@@ -356,7 +356,7 @@ const StoryRelationEditor = ({
                             {resource.slug}
                           </div>
                           <div className="mt-2 flex flex-wrap gap-2">
-                            <span className="badge badge-soft badge-primary">
+                            <span className="design-badge design-badge--meta">
                               {resource.type}
                             </span>
                           </div>
@@ -666,11 +666,8 @@ const StoryRelationEditor = ({
                               <button
                                 key={topic.slug}
                                 type="button"
-                                className={`badge cursor-pointer border px-3 py-3 transition ${
-                                  isSelected
-                                    ? 'badge-primary text-primary-content'
-                                    : 'badge-soft badge-primary'
-                                }`}
+                                className="design-badge design-badge--filter"
+                      aria-pressed={isSelected}
                                 onClick={() => handleResourceTopicToggle(topic.slug)}
                               >
                                 {topic.item}

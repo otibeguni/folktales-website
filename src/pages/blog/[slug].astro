@@ -3,8 +3,7 @@ import dayjs from "dayjs";
 import { renderRichText } from "@storyblok/astro";
 import MarkdownBreadcrumbLayout from "@/layouts/MarkdownBreadcrumbLayout.astro";
 import ArticleBody from "@/components/ArticleBody.astro";
-import CardStory from "@/components/CardStory";
-import BlogCard from "@/components/blog/BlogCard";
+import RelatedItemsList from "@/components/RelatedItemsList.astro";
 import { getBlogPosts } from "@/utils/storyblok-blog";
 import { getResolvedStories, getStoryRouteSlug } from "@/utils/content";
 import { getYouTubeEmbedUrl, getYouTubeHref } from "@/utils/youtube";
@@ -165,64 +164,19 @@ const relatedPosts = blog.relatedPostIds
     { label: blog.title },
   ]}
 >
-  <div>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-6">
     <ArticleBody indexForSearch>
-      {blog.coverMedia?.type === "youtube" && (
-        <figure class="mx-auto mb-6 overflow-hidden rounded-2xl border border-base-300 bg-base-200 shadow-sm" data-pagefind-ignore="all">
-          <div class="relative w-full" style="padding-top: 56.25%;">
-            <iframe
-              src={blog.coverMedia.embedUrl}
-              title={`${blog.title} cover video`}
-              class="absolute inset-0 h-full w-full"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            />
-          </div>
-        </figure>
-      )}
-      {blog.coverMedia?.type === "image" && (
-        <div class="mx-auto mb-6 max-w-xs overflow-hidden rounded-xl sm:max-w-sm" data-pagefind-ignore="all">
-          <img
-            src={blog.coverMedia.src}
-            alt={blog.coverMedia.alt || blog.title}
-            class="aspect-square w-full object-cover block"
-            loading="lazy"
-          />
-        </div>
-      )}
-      <h1 class="mb-4 text-5xl leading-16">{blog.title}</h1>
-      <div class="mb-6 flex flex-wrap items-center gap-3" data-pagefind-ignore="all">
-        <span class="badge badge-soft badge-primary"
-          >{dayjs(blog.publishedAt).format("MMM DD YYYY")}</span
-        >
+      <header class="not-prose mb-6">
+        <h1 class="m-0 text-2xl font-bold leading-tight text-ink sm:text-3xl md:text-4xl">{blog.title}</h1>
         {isBookmark && (
-          <span class="badge badge-outline">Bookmark</span>
+          <a href={blog.bookmark.url} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-start gap-2 text-sm font-semibold leading-6 text-ink underline decoration-brand-blue underline-offset-4 hover:decoration-2 lg:hidden">
+            <iconify-icon icon="lucide:external-link" width="18" height="18" class="mt-0.5 shrink-0 text-brand-blue" aria-hidden="true"></iconify-icon>
+            <span>{blog.bookmark.linkText}</span><span class="sr-only">(opens in a new tab)</span>
+          </a>
         )}
-      </div>
-      {isBookmark && (
-        <section class="my-8 overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm">
-          <div class="border-b border-base-300 px-5 py-4">
-            <p class="text-xl font-semibold">
-              <a href={blog.bookmark.url} target="_blank" rel="noreferrer">
-                {blog.bookmark.linkText}
-              </a>
-            </p>
-          </div>
-          <div class="space-y-4 px-5 py-5">
-            {blog.bookmark.commentary && (
-              <p class="m-0 text-lg leading-8 text-base-content/80">
-                {blog.bookmark.commentary}
-              </p>
-            )}
-            <div>
-              <a class="btn btn-primary" href={blog.bookmark.url} target="_blank" rel="noreferrer">
-                Read the full article
-              </a>
-            </div>
-          </div>
-        </section>
+      </header>
+      {isBookmark && bodySegments.length === 0 && blog.bookmark.commentary && (
+        <p>{blog.bookmark.commentary}</p>
       )}
       {
         bodySegments.map((segment) => {
@@ -274,9 +228,6 @@ const relatedPosts = blog.relatedPostIds
 
           return (
             <section class="my-8 rounded-2xl border border-base-300 bg-base-100 p-5 shadow-sm">
-              <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-base-content/60">
-                Link
-              </p>
               <p class="mb-3 text-lg font-semibold">
                 <a href={segment.href} target="_blank" rel="noreferrer">
                   {segment.title}
@@ -287,34 +238,27 @@ const relatedPosts = blog.relatedPostIds
           );
         })
       }
-      {relatedStories.length > 0 && (
-        <section class="mt-12" data-pagefind-ignore="all">
-          <h2 class="mb-6 border-l-4 border-primary pl-4 text-2xl font-bold md:text-3xl">
-            Related Stories
-          </h2>
-          <div class="flex flex-col gap-4">
-            {relatedStories.map((story) => (
-              <CardStory
-                frontmatter={story.frontmatter}
-                coverImage={story.frontmatter.cover_image}
-                path="stories"
-              />
-            ))}
-          </div>
-        </section>
-      )}
-      {relatedPosts.length > 0 && (
-        <section class="mt-12 not-prose" data-pagefind-ignore="all">
-          <h2 class="mb-6 border-l-4 border-primary pl-4 text-2xl font-bold md:text-3xl">
-            Related Posts
-          </h2>
-          <div class="divide-y divide-base-300 border-y border-base-300">
-            {relatedPosts.map((post) => (
-              <BlogCard post={post} path="blog" />
-            ))}
-          </div>
-        </section>
-      )}
+      <div class="not-prose mt-8" data-pagefind-ignore="all">
+        <time class="design-badge design-badge--meta" datetime={dayjs(blog.publishedAt).format("YYYY-MM-DD")}>{dayjs(blog.publishedAt).format("MMM DD YYYY")}</time>
+      </div>
     </ArticleBody>
+    <aside class="min-w-0 lg:mt-8" aria-label="Post resources" data-pagefind-ignore="all">
+      {blog.coverMedia?.type === "image" && (
+        <img src={blog.coverMedia.src} alt={blog.coverMedia.alt || blog.title} class="block aspect-square w-full rounded-xl object-cover" loading="lazy" />
+      )}
+      {blog.coverMedia?.type === "youtube" && (
+        <div class="relative aspect-video overflow-hidden rounded-xl bg-panel">
+          <iframe src={blog.coverMedia.embedUrl} title={`${blog.title} cover video`} class="absolute inset-0 h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen />
+        </div>
+      )}
+      {isBookmark && (
+        <a href={blog.bookmark.url} target="_blank" rel="noopener noreferrer" class="mt-4 hidden items-start gap-2 text-sm font-semibold leading-6 text-ink underline decoration-brand-blue underline-offset-4 hover:decoration-2 lg:inline-flex">
+          <iconify-icon icon="lucide:external-link" width="18" height="18" class="mt-0.5 shrink-0 text-brand-blue" aria-hidden="true"></iconify-icon>
+          <span>{blog.bookmark.linkText}</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      )}
+      {relatedStories.length > 0 && <RelatedItemsList title="Related Stories" layout="compact-rows" items={relatedStories.map(({ frontmatter }) => ({ name: frontmatter.title, url: `/stories/${frontmatter.slug}` }))} />}
+      {relatedPosts.length > 0 && <RelatedItemsList title="Related Posts" layout="compact-rows" items={relatedPosts.map((post) => ({ name: post.title, url: `/blog/${post.slug}` }))} />}
+    </aside>
   </div>
 </MarkdownBreadcrumbLayout>

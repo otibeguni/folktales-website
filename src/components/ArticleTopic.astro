@@ -2,10 +2,9 @@
 import type { IStory } from '@/types';
 import BookListItem from '@/components/BookListItem';
 import RelatedItemsList from '@/components/RelatedItemsList.astro';
-import TopicRelationshipTour from '@/components/TopicRelationshipTour';
-import TopicRelationEditor from '@/components/TopicRelationEditor';
 import { getTopicDisplayLabels } from '@/utils/topic-labels';
-import { SUPERNATURAL_BEING_KIND_LABELS } from '@/utils/topic-taxonomy.mjs';
+import { getTopicCategoryIcon } from '@/utils/topic-icons.mjs';
+import { getTopicCategory, SUPERNATURAL_BEING_KIND_LABELS } from '@/utils/topic-taxonomy.mjs';
 
 const {
   topic,
@@ -13,13 +12,13 @@ const {
   books,
   resources,
   mazarTraditions = [],
-  topicGraph,
-  isDev = false,
-  availableTopics = [],
-  currentTopicRelations = [],
 } = Astro.props;
 const beingKind = topic.being_kind as keyof typeof SUPERNATURAL_BEING_KIND_LABELS | undefined;
-const badges = getTopicDisplayLabels(topic);
+const category = getTopicCategory(topic);
+const categoryIcon = getTopicCategoryIcon(category);
+const labels = getTopicDisplayLabels(topic);
+const classification = labels.find((label) => label !== category) ?? category;
+const badges: string[] = [];
 if (beingKind) badges.push(SUPERNATURAL_BEING_KIND_LABELS[beingKind]);
 
 const relatedStories = stories.map(({ frontmatter }: { frontmatter: IStory }) => ({
@@ -37,7 +36,7 @@ const relatedResources = resources
 
     return {
       name: resource.title,
-      badges: [resource.type],
+      type: resource.type,
       url: resource.url,
       isExternal: true,
     };
@@ -46,82 +45,51 @@ const relatedResources = resources
 ---
 
 <div class="min-h-screen">
-  <article class="prose mx-auto max-w-4xl px-4 pb-12">
-    <h1 data-pagefind-body class="mb-1 text-5xl leading-16">{topic.item}</h1>
-    {topic.item_bn && (
-      <p lang="bn" data-pagefind-body data-pagefind-meta="title_bn" class="mt-0 mb-4 text-2xl font-medium leading-snug text-muted">
-        {topic.item_bn}
-      </p>
-    )}
-    <div class="flex flex-wrap gap-2">
+  <article class="max-w-4xl pb-12">
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+      <h1 data-pagefind-body class="min-w-0 break-words text-4xl font-bold leading-tight md:text-5xl">{topic.item}</h1>
+      {topic.item_bn && (
+        <p lang="bn" data-pagefind-body data-pagefind-meta="title_bn" class="text-xl font-medium leading-snug text-muted">
+          {topic.item_bn}
+        </p>
+      )}
+      {classification && (
+        <span class="design-badge design-badge--meta" title={category ?? undefined}>
+          {categoryIcon && <iconify-icon icon={categoryIcon} width="16" height="16" aria-hidden="true"></iconify-icon>}
+          {category && classification !== category && <span class="sr-only">{category}: </span>}
+          {classification}
+        </span>
+      )}
       {badges.map((badge) => (
-        <span class="badge badge-soft badge-primary">{badge}</span>
+        <span class="design-badge design-badge--meta">{badge}</span>
       ))}
     </div>
 
-    <div class="divider"></div>
-
-    {topic.description && <p data-pagefind-body class="mb-8">{topic.description}</p>}
+    {topic.description && <p data-pagefind-body class="mt-3 max-w-3xl leading-7 text-muted">{topic.description}</p>}
 
     {
-      (topicGraph.edges.length > 0 || isDev) && (
-        <section class="not-prose mb-8">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-3xl font-bold">Topic Relationships</h2>
-            {
-              isDev && (
-                <TopicRelationEditor
-                  client:load
-                  topicSlug={topic.slug}
-                  topicItem={topic.item}
-                  availableTopics={availableTopics}
-                  currentRelations={currentTopicRelations}
-                />
-              )
-            }
-          </div>
-
-          <div>
-            {
-              topicGraph.edges.length > 0 ? (
-                <TopicRelationshipTour
-                  client:load
-                  graph={topicGraph}
-                  accessibleLabel={`Direct topic relationships around ${topic.item}`}
-                />
-              ) : (
-                <div class="rounded-2xl border border-dashed border-base-300 px-5 py-6 text-sm text-subtle">
-                  No topic relationships yet.
-                </div>
-              )
-            }
-          </div>
+      relatedStories.length > 0 && (
+        <section class="mt-6">
+          <h2 class="text-2xl font-bold">Stories</h2>
+          <RelatedItemsList
+            title=""
+            items={relatedStories}
+            layout="compact-rows"
+          />
         </section>
       )
     }
 
     {
-      relatedStories.length > 0 && (
-        <>
-          <h1 class="text-3xl">Stories</h1>
-          <RelatedItemsList
-            title=""
-            items={relatedStories}
-          />
-        </>
-      )
-    }
-
-    {
       books.length > 0 && (
-        <>
-          <h1 class="mt-8 text-3xl">Related Books</h1>
-          <div class="not-prose mt-4 flex flex-col gap-4">
+        <section class="mt-8">
+          <h2 class="text-2xl font-bold">Related Books</h2>
+          <div class="mt-4 flex flex-col gap-4">
             {books.map((book) => (
               <BookListItem book={book} />
             ))}
           </div>
-        </>
+        </section>
       )
     }
 
@@ -136,10 +104,13 @@ const relatedResources = resources
 
     {
       relatedResources.length > 0 && (
-        <RelatedItemsList
-          title="Related Resources"
-          items={relatedResources}
-        />
+        <div class="not-prose">
+          <RelatedItemsList
+            title="Related Resources"
+            items={relatedResources}
+            layout="resource-rows"
+          />
+        </div>
       )
     }
   </article>

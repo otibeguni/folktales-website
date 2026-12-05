@@ -278,7 +278,7 @@ const RelatedTopicGraphCanvas = ({
             aria-label="Zoom in"
             title="Zoom in"
           >
-            <span aria-hidden="true">+</span>
+            <iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon>
           </button>
           <button
             type="button"
@@ -287,7 +287,7 @@ const RelatedTopicGraphCanvas = ({
             aria-label="Zoom out"
             title="Zoom out"
           >
-            <span aria-hidden="true">−</span>
+            <iconify-icon icon="lucide:minus" aria-hidden="true"></iconify-icon>
           </button>
         </div>
       </div>

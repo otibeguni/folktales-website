@@ -199,3 +199,6 @@
   .experience-gallery__card:hover,
   .experience-gallery__card:hover .experience-gallery__art img { transform: none; }
 }
+
+/* Align page content with the shared page content edge. */
+.experience-gallery { padding-inline: var(--page-content-inset); }

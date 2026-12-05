@@ -619,7 +619,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                 {labels.entityTypesLabel}
               </span>
               <div className="flex flex-wrap gap-2">
-                <span className="badge border px-3 py-3 text-muted">
+                <span className="design-badge design-badge--meta">
                   {entityLabels.topic}
                 </span>
                 {TOGGLEABLE_ENTITY_TYPES.map((entity) => {
@@ -629,11 +629,8 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                     <button
                       key={entity}
                       type="button"
-                      className={`badge cursor-pointer border px-3 py-3 transition ${
-                        isSelected
-                          ? 'badge-primary text-primary-content'
-                          : 'badge-soft badge-primary'
-                      }`}
+                      className="design-badge design-badge--filter"
+                      aria-pressed={isSelected}
                       onClick={() => toggleEntity(entity)}
                     >
                       {entityLabels[entity]}
@@ -657,9 +654,6 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
         {!focusedNodeId && false && (
         <div className="flex flex-col gap-4 border-b border-line px-5 py-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
-              {labels.graphTitle}
-            </p>
             <h2 className="text-lg font-semibold text-ink">
               {visibleGraph.visibleNodeCount} {labels.visibleNodesLabel}
               {' '}•{' '}
@@ -673,7 +667,7 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                 {labels.clearFocusLabel}
               </button>
             )}
-            <span className="rounded-full border border-line px-3 py-2 text-sm text-subtle">
+            <span className="design-badge design-badge--meta">
               {labels.graphSummaryLabel}
             </span>
           </div>
@@ -687,7 +681,10 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
               <div className="pointer-events-auto w-full max-w-sm rounded-[1.5rem] border border-line bg-panel/96 p-4 shadow-xl shadow-black/10 backdrop-blur">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-subtle">
+                    <h3 className="mt-1 text-lg font-semibold leading-snug text-ink">
+                      {selectedNode.label}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
                       {[
                         selectedNode.topicBeingKind
                           ? SUPERNATURAL_BEING_KIND_LABELS[selectedNode.topicBeingKind]
@@ -696,9 +693,6 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                       ]
                         .filter(Boolean).join(' · ')}
                     </p>
-                    <h3 className="mt-1 text-lg font-semibold leading-snug text-ink">
-                      {selectedNode.label}
-                    </h3>
                     {selectedNode.itemBn && (
                       <p lang="bn" className="mt-1 text-base leading-snug text-muted">
                         {selectedNode.itemBn}
@@ -711,25 +705,13 @@ const TopicExplorer = ({ graphDataId, labels }: Props) => {
                     className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-subtle transition hover:border-line hover:text-ink"
                     onClick={() => setFocusedNodeId(null)}
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      className="h-4 w-4 stroke-current"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.8"
-                        d="M6 6l12 12M6 18L18 6"
-                      />
-                    </svg>
+                    <iconify-icon icon="lucide:x" className="h-4 w-4" aria-hidden="true"></iconify-icon>
                   </button>
                 </div>
                 <div className="mt-4">
                   <a
                     href={selectedNode.href}
-                    className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-medium text-ink no-underline transition hover:bg-panel-raised hover:text-white"
+                    className="design-badge design-badge--action"
                   >
                     {labels.openItemLabel}
                   </a>

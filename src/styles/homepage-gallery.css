@@ -183,3 +183,6 @@
   .home-gallery__chip,
   .home-gallery__chip-art { transition-duration: 0.01ms; }
 }
+
+/* Align page content with the shared page content edge. */
+.home-gallery__intro { padding-inline: var(--page-content-inset); }

@@ -1,22 +1,18 @@
 ---
-import { getTopicDisplayLabels } from "@/utils/topic-labels";
 import ArticleTopic from "@/components/ArticleTopic.astro";
 import Layout from "@/layouts/Layout.astro";
 import {
   bookHasDetailPage,
   getAllBooks,
   getAllResources,
-  getAllTopicRelations,
   getAllTopics,
   getBookDetailPath,
   getBookCategoryLabel,
   getMazarTraditionPath,
   getResolvedMazarTraditions,
-  getTopicNeighborhoodGraph,
   getResolvedStories,
   getStoryRouteSlug,
 } from "@/utils/content";
-import { TOPIC_RELATION_LABELS } from "@/utils/topic-relations.mjs";
 
 export async function getStaticPaths() {
   const topics = await getAllTopics();
@@ -27,7 +23,6 @@ export async function getStaticPaths() {
 }
 
 const { topic } = Astro.props;
-const isDev = import.meta.env.DEV;
 const stories = (await getResolvedStories())
   .filter(
     (story) =>
@@ -56,58 +51,6 @@ const mazarTraditions = (await getResolvedMazarTraditions())
     url: getMazarTraditionPath(entry.slug),
     isExternal: false,
   }));
-const topicGraph = await getTopicNeighborhoodGraph(topic.slug, 1);
-const availableTopicOptions = (await getAllTopics())
-  .map((entry) => ({
-    slug: entry.slug,
-    item: entry.data.item,
-    classificationLabels: getTopicDisplayLabels(entry.data),
-  }))
-  .sort((left, right) => left.item.localeCompare(right.item));
-const currentTopicRelations = (await getAllTopicRelations())
-  .flatMap((relation) => {
-    if (relation.data.source_topic_slug === topic.slug) {
-      const targetTopic = availableTopicOptions.find(
-        (entry) => entry.slug === relation.data.target_topic_slug,
-      );
-      if (!targetTopic) return [];
-      return [{
-        slug: relation.slug,
-        relationType: relation.data.type,
-        direction: "outbound",
-        topicSlug: targetTopic.slug,
-        topicItem: targetTopic.item,
-        relationLabel: TOPIC_RELATION_LABELS[relation.data.type].forward,
-      }];
-    }
-
-    if (relation.data.target_topic_slug === topic.slug) {
-      const sourceTopic = availableTopicOptions.find(
-        (entry) => entry.slug === relation.data.source_topic_slug,
-      );
-      if (!sourceTopic) return [];
-      return [{
-        slug: relation.slug,
-        relationType: relation.data.type,
-        direction: "inbound",
-        topicSlug: sourceTopic.slug,
-        topicItem: sourceTopic.item,
-        relationLabel: TOPIC_RELATION_LABELS[relation.data.type].reverse,
-      }];
-    }
-
-    return [];
-  })
-  .sort((left, right) => {
-    if (left.direction !== right.direction) {
-      return left.direction.localeCompare(right.direction);
-    }
-    if (left.relationLabel !== right.relationLabel) {
-      return left.relationLabel.localeCompare(right.relationLabel);
-    }
-    return left.topicItem.localeCompare(right.topicItem);
-  });
-
 const currentUrl = Astro.url.href;
 const breadcrumbs = [
   { label: "Topics", href: "/topics" },
@@ -133,10 +76,6 @@ const breadcrumbs = [
       books={books}
       resources={resources}
       mazarTraditions={mazarTraditions}
-      topicGraph={topicGraph}
-      isDev={isDev}
-      availableTopics={availableTopicOptions}
-      currentTopicRelations={currentTopicRelations}
     />
   </div>
 </Layout>

@@ -194,9 +194,9 @@ export default function TopicRelationshipTour({ graph, accessibleLabel }: Props)
             ))}
           </nav>
           <div className="trt-playback">
-            <button type="button" className="trt-control" aria-label="Previous relationship" disabled={index === 0} onClick={() => go(index - 1)}>←</button>
+            <button type="button" className="trt-control" aria-label="Previous relationship" disabled={index === 0} onClick={() => go(index - 1)}><iconify-icon icon="lucide:arrow-left" aria-hidden="true"></iconify-icon></button>
             <button type="button" className="trt-control trt-play" aria-pressed={playing} onClick={togglePlayback}>{playing ? 'Pause' : finished ? 'Replay tour' : index || elapsed.current ? 'Play tour' : 'Start tour'}</button>
-            <button type="button" className="trt-control" aria-label="Next relationship" disabled={index === tour.steps.length - 1} onClick={() => go(index + 1)}>→</button>
+            <button type="button" className="trt-control" aria-label="Next relationship" disabled={index === tour.steps.length - 1} onClick={() => go(index + 1)}><iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></button>
             <span className="trt-count">{index + 1} / {tour.steps.length}</span>
           </div>
         </div>

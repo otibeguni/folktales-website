@@ -116,9 +116,6 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
         <div className="overflow-hidden rounded-[2rem] border border-line bg-panel shadow-sm">
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
-                Folklore Atlas
-              </p>
               <h2 className="text-lg font-semibold text-ink">
                 {entries.length} {labels.markerCountLabel}
               </h2>
@@ -147,7 +144,7 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex flex-wrap gap-2">
                         {sortedTags.map((tag) => (
-                          <span key={tag} className="badge badge-soft badge-primary">
+                          <span key={tag} className="design-badge design-badge--meta">
                             {tag}
                           </span>
                         ))}
@@ -159,19 +156,7 @@ const FolkloreAtlas = ({ entries, labels }: Props) => {
                         className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-subtle transition hover:border-line hover:text-ink"
                         onClick={() => setSelectedSlug(null)}
                       >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          className="h-5 w-5 stroke-current"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="1.8"
-                            d="M6 6l12 12M6 18L18 6"
-                          />
-                        </svg>
+                        <iconify-icon icon="lucide:x" className="h-5 w-5" aria-hidden="true"></iconify-icon>
                       </button>
                     </div>
 

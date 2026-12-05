@@ -1,15 +1,8 @@
 ---
-import { library, icon } from "@fortawesome/fontawesome-svg-core";
-import { faImage, faVideo, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import type { ResourceItem } from "@/types";
 
 const { related_resources } = Astro.props;
 
-library.add(faImage, faVideo, faGlobe);
-
-const imageIcon = icon({ prefix: "fas", iconName: faImage.iconName });
-const videoIcon = icon({ prefix: "fas", iconName: faVideo.iconName });
-const websiteIcon = icon({ prefix: "fas", iconName: faGlobe.iconName });
 ---
 
 <div class="py-8">
@@ -24,13 +17,13 @@ const websiteIcon = icon({ prefix: "fas", iconName: faGlobe.iconName });
           <div class="card-body">
             <div class="text-ink flex items-center gap-3 leading-tight">
               {resource.type.toLowerCase() === "image" && (
-                <Fragment set:html={imageIcon.html} />
+                <iconify-icon icon="lucide:image" aria-hidden="true"></iconify-icon>
               )}
               {resource.type.toLowerCase() === "video" && (
-                <Fragment set:html={videoIcon.html} />
+                <iconify-icon icon="lucide:video" aria-hidden="true"></iconify-icon>
               )}
               {resource.type.toLowerCase() === "website" && (
-                <Fragment set:html={websiteIcon.html} />
+                <iconify-icon icon="lucide:globe" aria-hidden="true"></iconify-icon>
               )}
               {resource.title}
             </div>
@@ -40,14 +33,3 @@ const websiteIcon = icon({ prefix: "fas", iconName: faGlobe.iconName });
     }
   </div>
 </div>
-
-<style is:global>
-  /* Declare a custom CSS class to make the icon look right */
-  .svg-inline--fa {
-    overflow: visible;
-    box-sizing: content-box;
-    display: inline-block;
-    height: 1em;
-    vertical-align: -0.125em;
-  }
-</style>

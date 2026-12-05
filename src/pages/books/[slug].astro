@@ -1,6 +1,7 @@
 ---
 import { getTopicDisplayLabels } from "@/utils/topic-labels";
 import BookPdfViewer from "@/components/BookPdfViewer";
+import BookPdfDownload from "@/components/BookPdfDownload";
 import BookListItem from "@/components/BookListItem";
 import RelatedItemsList from "@/components/RelatedItemsList.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -77,7 +78,6 @@ const relatedSourceTexts = sourceTexts
   })
   .map((entry) => ({
     name: entry.data.title,
-    subtitle: "Source text",
     badges: [entry.data.language === "bn" ? "Bengali" : entry.data.language],
     url: getSourceTextPath(entry.slug),
     isExternal: false,
@@ -87,6 +87,7 @@ const relatedTopics = (book.data.topic_slugs ?? [])
   .filter(Boolean)
   .map((topic) => ({
     name: topic.data.item,
+    topicCategory: topic.data.category,
     badges: getTopicDisplayLabels(topic.data),
     url: `/topics/${topic.slug}`,
     isExternal: false,
@@ -161,27 +162,10 @@ const schemaData = {
   openGraphType="book"
   breadcrumbs={breadcrumbs}
 >
-  <article class="mx-auto max-w-5xl px-4 py-8 md:py-12">
+  <article class="max-w-5xl pb-8 pt-2 md:pb-12 md:pt-3">
     <div class="flex flex-col gap-8">
-      <section>
-        <div class="flex flex-col gap-6 md:flex-row md:items-start">
-          {
-            book.data.cover_image ? (
-              <img
-                src={book.data.cover_image}
-                alt={`${book.data.name} cover`}
-                class="h-72 w-48 shrink-0 rounded-2xl border border-base-300 object-cover shadow-sm"
-                loading="eager"
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                class="h-72 w-48 shrink-0 rounded-2xl border border-dashed border-base-300 bg-panel-raised"
-              />
-            )
-          }
-
-          <div class="space-y-5">
+      <header class="border-b border-line pb-6">
+          <div class="max-w-3xl space-y-5">
             <div class="space-y-3">
               <h1 data-pagefind-body class="text-3xl font-bold tracking-tight md:text-4xl">
                 {book.data.name}
@@ -193,16 +177,19 @@ const schemaData = {
 
             <div class="flex flex-wrap items-center gap-2">
               {categoryLabel && (
-                <span class="badge badge-soft badge-primary">{categoryLabel}</span>
+                <span class="design-badge design-badge--meta">{categoryLabel}</span>
               )}
-              <span class="badge badge-soft">{languageLabel}</span>
+              <span class="design-badge design-badge--meta">{languageLabel}</span>
+              {isReadOnline && previewUrl && (
+                <BookPdfDownload client:load src={previewUrl} title={book.data.name} />
+              )}
               {
                 !isReadOnline && book.data.url && (
                   <a
                     href={book.data.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn btn-sm btn-outline h-8 min-h-0"
+                    class="design-badge design-badge--action"
                   >
                     Visit Page
                   </a>
@@ -211,8 +198,7 @@ const schemaData = {
             </div>
             {!availability && <p class="text-sm text-muted">No reading link is listed for this book.</p>}
           </div>
-        </div>
-      </section>
+      </header>
 
       <section class="space-y-8">
         {
@@ -237,6 +223,7 @@ const schemaData = {
             <RelatedItemsList
               title="Source Texts"
               items={relatedSourceTexts}
+              layout="compact-rows"
             />
           )
         }
@@ -246,6 +233,7 @@ const schemaData = {
             <RelatedItemsList
               title="Related Stories"
               items={relatedStories}
+              layout="compact-rows"
             />
           )
         }
@@ -255,6 +243,7 @@ const schemaData = {
             <RelatedItemsList
               title="Related Topics"
               items={relatedTopics}
+              layout="topic-chips"
             />
           )
         }

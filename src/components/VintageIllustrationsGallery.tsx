@@ -217,7 +217,6 @@ const VintageIllustrationsGallery = () => {
     <section className="vintage-gallery" aria-label="Vintage Illustrations">
       <div className="vintage-gallery__header">
         <h1>Vintage Illustrations</h1>
-        {status === 'ready' && <span>{items.length} illustrations</span>}
       </div>
 
       {status === 'loading' && <div className="vintage-gallery__status" role="status">Loading illustrations…</div>}
@@ -271,17 +270,17 @@ const VintageIllustrationsGallery = () => {
             <img key={selectedItem.key} src={selectedItem.fullUrl} alt={`Vintage illustration ${selectedIndex! + 1}`} />
             <button ref={closeButtonRef} type="button" className="vintage-gallery__dialog-close"
               aria-label="Close illustration" onClick={() => void closeIllustration()}>
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
             </button>
             {items.length > 1 && (
               <>
                 <button type="button" className="vintage-gallery__dialog-arrow vintage-gallery__dialog-arrow--previous"
                   aria-label="Previous illustration" onClick={() => void stepIllustration(-1)}>
-                  <i className="fa-solid fa-chevron-left" aria-hidden="true" />
+                  <iconify-icon icon="lucide:chevron-left" aria-hidden="true"></iconify-icon>
                 </button>
                 <button type="button" className="vintage-gallery__dialog-arrow vintage-gallery__dialog-arrow--next"
                   aria-label="Next illustration" onClick={() => void stepIllustration(1)}>
-                  <i className="fa-solid fa-chevron-right" aria-hidden="true" />
+                  <iconify-icon icon="lucide:chevron-right" aria-hidden="true"></iconify-icon>
                 </button>
               </>
             )}

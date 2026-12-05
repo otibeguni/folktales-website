@@ -119,9 +119,6 @@ const DialectMap = ({ entries, labels }: Props) => {
         <div className="overflow-hidden rounded-[2rem] border border-line bg-panel shadow-sm">
           <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
-                Dialect Map
-              </p>
               <h2 className="text-lg font-semibold text-ink">
                 {entries.length} {labels.markerCountLabel}
               </h2>

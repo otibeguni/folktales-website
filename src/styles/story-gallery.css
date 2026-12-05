@@ -51,12 +51,6 @@
   line-height: 1;
 }
 
-.story-gallery__count {
-  color: #c7b8ce;
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
-}
 
 .story-gallery__controls {
   display: flex;
@@ -208,24 +202,6 @@
     visibility 0s;
 }
 
-.story-gallery__filter-chip {
-  flex: none;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.story-gallery__filter-chip.is-active {
-  border-color: #ffe306;
-  background: #ffe306;
-  color: #100a15;
-}
-
 .story-gallery__language {
   display: flex;
   flex: none;
@@ -334,15 +310,6 @@
   padding: 10px 13px 12px;
   background: rgba(18, 10, 22, 0.48);
   backdrop-filter: blur(7px);
-}
-
-.story-gallery__tile-category {
-  color: #f5e4ff;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .story-gallery__tile-title {
@@ -537,7 +504,7 @@ html.story-gallery-transition::view-transition-new(*) {
   }
 
   .story-gallery__filter.is-open {
-    height: 84px;
+    height: auto;
   }
 
   .story-gallery__filter.is-open .story-gallery__filter-options {
@@ -545,7 +512,8 @@ html.story-gallery-transition::view-transition-new(*) {
     align-items: start;
     flex-wrap: wrap;
     width: 100%;
-    height: 84px;
+    position: static;
+    height: auto;
     gap: 6px;
   }
 }
@@ -573,14 +541,9 @@ html.story-gallery-transition::view-transition-new(*) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .story-gallery__filter-chip {
-    padding: 0 9px;
-    font-size: 11px;
-  }
-
   .story-gallery__filter.is-open,
   .story-gallery__filter.is-open .story-gallery__filter-options {
-    height: 126px;
+    height: auto;
   }
 
   .story-gallery__language button {
@@ -649,3 +612,6 @@ html.story-gallery-transition::view-transition-new(*) {
     animation: none;
   }
 }
+
+/* Align the gallery heading with the shared page content edge. */
+.story-gallery__header { padding-inline: var(--page-content-inset); }

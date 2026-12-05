@@ -1,12 +1,10 @@
 ---
 import { getTopicDisplayLabels } from "@/utils/topic-labels";
 import RelatedItemsList from "@/components/RelatedItemsList.astro";
-import TopicRelationshipTour from "@/components/TopicRelationshipTour";
 import Layout from "@/layouts/Layout.astro";
 import {
   getMazarTraditionPath,
   getResolvedMazarTraditions,
-  getTopicNeighborhoodGraph,
   renderEntry,
 } from "@/utils/content";
 import { buildCanonicalUrl } from "@/utils/seo";
@@ -26,16 +24,11 @@ const pagePath = getMazarTraditionPath(entry.slug);
 const canonicalUrl = buildCanonicalUrl(pagePath, Astro.site);
 const relatedTopics = topics.map((topic) => ({
   name: topic.data.item,
+  topicCategory: topic.data.category,
   badges: getTopicDisplayLabels(topic.data),
   url: `/topics/${topic.slug}`,
   isExternal: false,
 }));
-const saintTopic = topics.find(
-  (topic) => topic.slug === entry.slug && topic.data.category === "Person",
-);
-const topicGraph = saintTopic
-  ? await getTopicNeighborhoodGraph(saintTopic.slug, 1)
-  : null;
 const relatedResources = resources.map((resource) => ({
   name: resource.data.title,
   type: resource.data.type,
@@ -79,7 +72,7 @@ const schemaData = {
   openGraphType="article"
   breadcrumbs={breadcrumbs}
 >
-  <article class="mx-auto max-w-4xl px-4 pb-12 pt-2 md:pb-16">
+  <article class="max-w-4xl pb-12 pt-2 md:pb-16">
     <header class="space-y-4" data-pagefind-body>
       <h1 class="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
         {entry.data.title}
@@ -102,20 +95,7 @@ const schemaData = {
         layout="resource-rows"
       />
 
-      <div class="mt-8 flex flex-col gap-3">
-        <h3 class="mb-4 text-2xl font-bold">Related Topics</h3>
-        {
-          topicGraph && topicGraph.nodes.length > 0 ? (
-            <TopicRelationshipTour
-              client:load
-              graph={topicGraph}
-              accessibleLabel={`Direct topic relationships around ${entry.data.title}`}
-            />
-          ) : (
-            <RelatedItemsList items={relatedTopics} layout="topic-chips" />
-          )
-        }
-      </div>
+      <RelatedItemsList title="Related Topics" items={relatedTopics} layout="topic-chips" />
     </div>
   </article>
 </Layout>

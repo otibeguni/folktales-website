@@ -45,12 +45,6 @@
   line-height: 1;
 }
 
-.book-gallery__count {
-  color: #d0bed7;
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
-}
 
 .book-gallery__controls {
   display: flex;
@@ -151,7 +145,7 @@
   margin-top: 10px;
 }
 
-.book-gallery__categories button {
+.book-gallery__category-current {
   min-height: 34px;
   padding: 6px 12px;
   border: 1px solid rgb(255 255 255 / .32);
@@ -164,7 +158,7 @@
   transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-.book-gallery__categories button:hover { border-color: var(--color-brand-yellow); }
+.book-gallery__category-current:hover { border-color: var(--color-brand-yellow); }
 .book-gallery__categories .book-gallery__category-current {
   border-color: var(--color-brand-purple);
   background: var(--color-brand-purple);
@@ -385,7 +379,7 @@
   .book-gallery__availability button,
   .book-gallery__language button { padding: 0 7px; font-size: 11px; }
   .book-gallery__categories { margin-top: 10px; }
-  .book-gallery__categories button { min-height: 32px; padding: 5px 10px; font-size: 11px; }
+  .book-gallery__category-current { min-height: 32px; padding: 5px 10px; font-size: 11px; }
   .book-gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .book-gallery__caption { min-height: 0; padding: 25px 8px 8px; }
   .book-gallery__caption strong { font-size: 11px; }
@@ -410,3 +404,6 @@
   .book-gallery__tile--fallback::before,
   .book-gallery__caption { transition: none; }
 }
+
+/* Align the gallery heading with the shared page content edge. */
+.book-gallery__header { padding-inline: var(--page-content-inset); }

@@ -19,7 +19,7 @@ const {
 ---
 
 <div
-  class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
+  class="read-aloud-control"
   data-read-aloud-root
   data-language={language}
   data-body-selector={bodySelector}
@@ -30,36 +30,45 @@ const {
 >
   <button
     type="button"
-    class="btn btn-circle btn-primary pointer-events-auto h-12 min-h-12 w-12 border-0 bg-canvas/78 text-white shadow-lg backdrop-blur-sm transition hover:bg-canvas/88 disabled:border-0 disabled:bg-canvas/45 disabled:text-white/70 md:h-16 md:min-h-16 md:w-16"
+    class="design-badge design-badge--operation"
     data-read-aloud-button
     disabled
     aria-disabled="true"
-    aria-pressed="false"
     aria-label={idleLabel}
     title={unavailableTooltip}
   >
     <span data-icon-play aria-hidden="true">
-      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current md:h-6 md:w-6">
-        <path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A1 1 0 0 0 8 6.82Z"></path>
-      </svg>
+      <iconify-icon icon="lucide:play" width="16" height="16" aria-hidden="true"></iconify-icon>
     </span>
     <span data-icon-pause aria-hidden="true" class="hidden">
-      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current md:h-6 md:w-6">
-        <path d="M7 5h3v14H7zM14 5h3v14h-3z"></path>
-      </svg>
+      <iconify-icon icon="lucide:pause" width="16" height="16" aria-hidden="true"></iconify-icon>
     </span>
+    <span data-read-aloud-label>{idleLabel}</span>
   </button>
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1 overflow-hidden rounded-b-lg bg-canvas/15">
+  <div class="read-aloud-control__track">
     <div
-      class="h-full w-0 bg-primary transition-[width] duration-200 ease-linear"
+      class="h-full w-0 bg-white transition-[width] duration-200 ease-linear"
       data-read-aloud-progress
       role="progressbar"
+      aria-label="Reading progress"
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow="0"
     ></div>
   </div>
 </div>
+
+<style>
+  .read-aloud-control { position: relative; display: inline-flex; max-width: 100%; }
+  .read-aloud-control__track { position: absolute; inset: auto .5rem 0; height: 2px; overflow: hidden; border-radius: 2px; pointer-events: none; }
+  .read-aloud-control button:disabled { opacity: 1; border-color: var(--color-line); background: var(--color-panel-raised); color: var(--color-muted); cursor: not-allowed; }
+  [data-icon-play]:not(.hidden), [data-icon-pause]:not(.hidden) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+</style>
 
 <script>
   const roots = document.querySelectorAll("[data-read-aloud-root]");
@@ -125,12 +134,14 @@ const {
     const progressBar = root.querySelector("[data-read-aloud-progress]");
     const playIcon = root.querySelector("[data-icon-play]");
     const pauseIcon = root.querySelector("[data-icon-pause]");
+    const buttonLabel = root.querySelector("[data-read-aloud-label]");
 
     if (
       !(button instanceof HTMLButtonElement) ||
       !(progressBar instanceof HTMLElement) ||
       !(playIcon instanceof HTMLElement) ||
-      !(pauseIcon instanceof HTMLElement)
+      !(pauseIcon instanceof HTMLElement) ||
+      !(buttonLabel instanceof HTMLElement)
     ) {
       return;
     }
@@ -153,10 +164,6 @@ const {
     let detectionTimer = null;
     let interactionRetryArmed = true;
 
-    const setOverlayVisible = (visible) => {
-      root.classList.toggle("invisible", !visible);
-    };
-
     const setProgress = (value) => {
       const clampedValue = Math.max(0, Math.min(100, value));
       progressBar.style.width = `${clampedValue}%`;
@@ -167,18 +174,16 @@ const {
       state = nextState;
       button.disabled = disabledState;
       button.setAttribute("aria-disabled", String(disabledState));
-      button.setAttribute("aria-pressed", String(nextState !== "idle" && nextState !== "disabled"));
       button.title = tooltip ?? "";
-      button.setAttribute(
-        "aria-label",
-        nextState === "speaking" ? pauseLabel : nextState === "paused" ? resumeLabel : idleLabel,
-      );
+      const label = nextState === "speaking" ? pauseLabel : nextState === "paused" ? resumeLabel : idleLabel;
+      buttonLabel.textContent = label;
+      button.setAttribute("aria-label", label);
       playIcon.classList.toggle("hidden", nextState === "speaking");
       pauseIcon.classList.toggle("hidden", nextState !== "speaking");
     };
 
     if (!speech) {
-      setOverlayVisible(false);
+      setButtonState("disabled", true, unavailableTooltip);
       return;
     }
 
@@ -307,13 +312,11 @@ const {
       }
 
       if (available) {
-        setOverlayVisible(true);
         if (state === "disabled" || state === "idle") {
           setButtonState("idle", false, "");
         }
       } else {
         stopReading();
-        setOverlayVisible(false);
       }
     };
 
@@ -329,7 +332,6 @@ const {
         if (forceSettle || detectionAttempts >= 12) {
           finishDetection(false);
         } else if (!detectionSettled) {
-          setOverlayVisible(true);
           setButtonState("disabled", true, "Checking voice availability...");
         }
       }

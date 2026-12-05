@@ -53,7 +53,7 @@ const relationshipLinks = graph.edges.flatMap((edge) => {
               <a class="font-medium text-brand-blue underline-offset-2 hover:underline" href={source.href}>
                 {source.label}
               </a>
-              <span class="text-subtle"> — {edge.label} → </span>
+              <span class="text-subtle"> — {edge.label} <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon> </span>
               <a class="font-medium text-brand-blue underline-offset-2 hover:underline" href={target.href}>
                 {target.label}
               </a>

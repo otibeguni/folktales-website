@@ -373,7 +373,7 @@ export default function HomepageEditor({
               aria-label="Preview homepage"
               title="Preview homepage"
             >
-              <i className="fa-solid fa-eye" aria-hidden="true" />
+              <iconify-icon icon="lucide:eye" aria-hidden="true"></iconify-icon>
             </button>
             <button
               type="button"
@@ -382,7 +382,7 @@ export default function HomepageEditor({
               aria-label="Add tile"
               title="Add tile"
             >
-              <i className="fa-solid fa-plus" aria-hidden="true" />
+              <iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon>
             </button>
             <button
               type="button"
@@ -392,7 +392,7 @@ export default function HomepageEditor({
               aria-label="Discard changes"
               title="Discard changes"
             >
-              <i className="fa-solid fa-rotate-left" aria-hidden="true" />
+              <iconify-icon icon="lucide:rotate-ccw" aria-hidden="true"></iconify-icon>
             </button>
             <button
               type="button"
@@ -402,10 +402,7 @@ export default function HomepageEditor({
               aria-label={saveStatus === "saving" ? "Saving homepage" : "Save homepage"}
               title={saveStatus === "saving" ? "Saving homepage" : "Save homepage"}
             >
-              <i
-                className={`fa-solid ${saveStatus === "saving" ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}
-                aria-hidden="true"
-              />
+              <iconify-icon icon={saveStatus === "saving" ? "lucide:loader-circle" : "lucide:save"} aria-hidden="true"></iconify-icon>
             </button>
             <span className="sr-only" aria-live="polite">
               {isDirty && saveStatus !== "saving" ? "Unsaved changes. " : ""}
@@ -450,10 +447,7 @@ export default function HomepageEditor({
           >
             <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-7">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
-                  Homepage editor
-                </p>
-                <h2 id="homepage-editor-title" className="mt-1 text-2xl font-bold text-ink">
+                <h2 id="homepage-editor-title" className="text-2xl font-bold text-ink">
                   {drawerMode === "add" ? "Add a tile" : "Edit tile"}
                 </h2>
               </div>
@@ -529,15 +523,15 @@ export default function HomepageEditor({
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[0.68rem] font-bold uppercase tracking-[0.13em] text-brand-blue">
+                          <div className="font-semibold leading-snug text-ink">{item.title}</div>
+                          <div className="mt-1 text-xs text-muted">
                             {item.typeLabel}{item.language ? ` · ${item.language.toUpperCase()}` : ""}
                           </div>
-                          <div className="mt-1 font-semibold leading-snug text-ink">{item.title}</div>
                           <div className="mt-1 line-clamp-2 text-sm leading-5 text-subtle">
                             {item.description}
                           </div>
                         </div>
-                        <span className="text-xl text-subtle" aria-hidden="true">+</span>
+                        <iconify-icon icon="lucide:plus" className="text-xl text-subtle" aria-hidden="true"></iconify-icon>
                       </button>
                     ))}
                     {availableCatalog.length === 0 && (
@@ -557,11 +551,11 @@ export default function HomepageEditor({
               <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7">
                 <div className="space-y-6">
                   <div className="rounded-2xl bg-panel-raised p-4">
-                    <div className="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
-                      {editingResolvedTile.typeLabel}
-                    </div>
-                    <div className="mt-1 font-semibold text-ink">
+                    <div className="font-semibold text-ink">
                       {editingResolvedTile.defaultTitle}
+                    </div>
+                    <div className="mt-1 text-xs text-muted">
+                      {editingResolvedTile.typeLabel}
                     </div>
                     <div className="mt-1 break-all text-xs text-subtle">
                       {editingResolvedTile.sourceKey}

@@ -1,10 +1,7 @@
 ---
 import PublicationCard from '@/components/publications/PublicationCard.astro';
-import PublicationsLayout from '@/layouts/PublicationsLayout.astro';
+import Layout from '@/layouts/Layout.astro';
 import { PUBLICATION_CATALOG } from '@/data/publications';
-
-const publications = PUBLICATION_CATALOG.filter((item) => item.section === 'publication');
-const comics = PUBLICATION_CATALOG.filter((item) => item.section === 'comic');
 
 const upcomingProjects = [
   {
@@ -21,43 +18,21 @@ const upcomingProjects = [
 const showUpcomingProjects = false;
 ---
 
-<PublicationsLayout
+<Layout
   title="Publications | Otibeguni"
   description="Beautifully illustrated books and upcoming projects celebrating Bengali and indigenous folklore."
   breadcrumbs={[{ label: "Publications", href: "/publications" }]}
 >
-  <div slot="hero" class="max-w-4xl space-y-4" data-pagefind-body>
-    <h1 class="text-4xl font-bold leading-[1.1] text-ink sm:text-5xl">
-      Publications that keep folklore alive
-    </h1>
-    <p class="text-lg text-muted sm:text-xl">
-      Explore published works and get an early look at the projects we are crafting next, each one rooted
-      in storytelling, illustration, and cultural memory.
-    </p>
-  </div>
+  <div class="max-w-5xl pb-12 pt-2">
+  <header class="max-w-3xl" data-pagefind-body>
+    <h1 class="text-4xl font-bold leading-tight text-ink md:text-5xl">Publications</h1>
+    <p class="mt-3 text-base leading-7 text-muted md:text-lg">Books and comics celebrating Bengali and Indigenous folklore.</p>
+  </header>
 
-  <section class="rounded-3xl bg-panel p-6 shadow-lg ring-1 ring-line sm:p-8">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 class="text-2xl font-semibold text-ink sm:text-3xl">Published works</h2>
-      </div>
-    </div>
-    <div class="mt-6 space-y-6">
-      {publications.map((publication) => (
+  <section class="mt-8" aria-label="Publications">
+    <div class="grid gap-3">
+      {PUBLICATION_CATALOG.map((publication) => (
         <PublicationCard {...publication} layout="horizontal" />
-      ))}
-    </div>
-  </section>
-
-  <section class="rounded-3xl bg-panel p-6 shadow-lg ring-1 ring-line sm:p-8">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 class="text-2xl font-semibold text-ink sm:text-3xl">Comics</h2>
-      </div>
-    </div>
-    <div class="mt-6 space-y-6">
-      {comics.map((comic) => (
-        <PublicationCard {...comic} layout="horizontal" />
       ))}
     </div>
   </section>
@@ -76,4 +51,5 @@ const showUpcomingProjects = false;
       </div>
     </section>
   )}
-</PublicationsLayout>
+  </div>
+</Layout>

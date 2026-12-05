@@ -92,7 +92,6 @@ const BookList = ({ books, labels }: {
   books: SourceItemAlt[];
   labels: {
     pageTitle: string;
-    resultsLabel: string;
     searchLabel: string;
     searchPlaceholder: string;
     languageLabel: string;
@@ -206,9 +205,6 @@ const BookList = ({ books, labels }: {
       <div className="book-gallery__header">
         <div className="book-gallery__heading-row">
           <h1>{labels.pageTitle}</h1>
-          <span className="book-gallery__count" aria-live="polite">
-            {filteredBooks.length} {labels.resultsLabel}
-          </span>
         </div>
         <div className="book-gallery__controls">
           <div className={`book-gallery__search${searchOpen ? ' is-open' : ''}${filters.query ? ' has-query' : ''}`}>
@@ -216,7 +212,7 @@ const BookList = ({ books, labels }: {
               aria-label={labels.searchLabel} aria-expanded={searchOpen}
               aria-controls="book-gallery-search-input"
               onClick={() => searchOpen ? searchRef.current?.focus() : setSearchOpen(true)}>
-              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>
             </button>
             <input ref={searchRef} id="book-gallery-search-input" type="search"
               aria-label={labels.searchLabel} placeholder={labels.searchPlaceholder}
@@ -231,7 +227,7 @@ const BookList = ({ books, labels }: {
                 });
                 setSearchOpen(false);
               }}>
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
             </button>
           </div>
 
@@ -276,7 +272,7 @@ const BookList = ({ books, labels }: {
             aria-hidden={!categoriesOpen}>
             <div className="book-gallery__category-options" role="group" aria-label={labels.categoryLabel}>
               {['', ...categories].filter((category) => category !== filters.category).map((category) => (
-                <button key={category || 'all'} type="button" disabled={!categoriesOpen}
+                <button key={category || 'all'} type="button" className="design-badge design-badge--filter" disabled={!categoriesOpen}
                   onClick={() => {
                     changeFilter({ category });
                     setCategoriesOpen(false);

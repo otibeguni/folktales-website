@@ -1,8 +1,10 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import {
+  bookHasDetailPage,
   getAllBooks,
   getAllSourceTexts,
+  getBookDetailPath,
   getSourceTextPath,
   indexEntriesBySlug,
 } from "@/utils/content";
@@ -11,7 +13,6 @@ import "@/styles/source-text-gallery.css";
 
 const [books, sourceTexts] = await Promise.all([getAllBooks(), getAllSourceTexts()]);
 const booksBySlug = indexEntriesBySlug(books);
-const accents = ["purple", "blue", "magenta", "yellow"] as const;
 const listingItems = sourceTexts
   .flatMap((sourceText) => {
     const sourceBook = booksBySlug.get(sourceText.data.source_book_slug);
@@ -24,6 +25,8 @@ const listingItems = sourceTexts
       href: getSourceTextPath(sourceText.slug),
       sourceBookName: sourceBook.data.name,
       sourceBookAuthor: sourceBook.data.author,
+      sourceBookSlug: sourceBook.slug,
+      sourceBookHref: bookHasDetailPage(sourceBook) ? getBookDetailPath(sourceBook.slug) : undefined,
       order: sourceText.data.order,
     }];
   })
@@ -37,6 +40,20 @@ const listingItems = sourceTexts
 
     return left.title.localeCompare(right.title);
   });
+const groups = Array.from(
+  listingItems.reduce((result, item) => {
+    const group = result.get(item.sourceBookSlug) ?? {
+      slug: item.sourceBookSlug,
+      name: item.sourceBookName,
+      author: item.sourceBookAuthor,
+      href: item.sourceBookHref,
+      items: [] as typeof listingItems,
+    };
+    group.items.push(item);
+    result.set(item.sourceBookSlug, group);
+    return result;
+  }, new Map<string, { slug: string; name: string; author: string | undefined; href: string | undefined; items: typeof listingItems }>() ).values(),
+);
 const pageTitle = t("pages.sourceTexts.pageTitle");
 ---
 
@@ -48,33 +65,26 @@ const pageTitle = t("pages.sourceTexts.pageTitle");
   <section class="source-text-gallery" aria-label={pageTitle} data-pagefind-ignore>
     <div class="source-text-gallery__header">
       <h1>{pageTitle}</h1>
-      <span class="source-text-gallery__count">
-        {listingItems.length} {listingItems.length === 1 ? "source text" : "source texts"}
-      </span>
     </div>
 
     {
       listingItems.length > 0 ? (
         <div class="source-text-gallery__field">
-          <div class="source-text-gallery__grid" aria-label="Source text covers">
-            {listingItems.map((sourceText, index) => (
-              <a
-                href={sourceText.href}
-                lang={sourceText.language}
-                class={`source-text-gallery__tile source-text-gallery__tile--${accents[index % accents.length]}`}
-              >
-                <span class="source-text-gallery__tile-copy">
-                  <span class="source-text-gallery__tile-title">{sourceText.title}</span>
-                  <span class="source-text-gallery__tile-subtitles">
-                    <span class="source-text-gallery__tile-book">{sourceText.sourceBookName}</span>
-                    {sourceText.sourceBookAuthor && (
-                      <span class="source-text-gallery__tile-author">{sourceText.sourceBookAuthor}</span>
-                    )}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
+          {groups.map((group) => (
+            <section class="source-text-gallery__group" aria-labelledby={`source-book-${group.slug}`}>
+              <h2 id={`source-book-${group.slug}`} class="source-text-gallery__book">
+                {group.href ? <a href={group.href}>{group.name}</a> : group.name}
+                {group.author && <span class="source-text-gallery__author"> — {group.author}</span>}
+              </h2>
+              <div class="source-text-gallery__grid">
+                {group.items.map((sourceText) => (
+                  <a href={sourceText.href} lang={sourceText.language} class="source-text-gallery__tile">
+                    <span class="source-text-gallery__tile-title">{sourceText.title}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       ) : (
         <p class="source-text-gallery__empty">No source texts are available yet.</p>

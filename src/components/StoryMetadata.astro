@@ -5,7 +5,6 @@ interface Props {
   sourceBook?: string;
   sourceAuthor?: string;
   sourceUrl?: string;
-  sourceText?: string;
   sourceTextUrl?: string;
   translationLink?: string;
   translationLabel?: string;
@@ -16,42 +15,18 @@ const {
   sourceBook,
   sourceAuthor,
   sourceUrl,
-  sourceText,
   sourceTextUrl,
   translationLink,
   translationLabel,
 } = Astro.props;
 const sourceIsExternal = sourceUrl ? /^https?:\/\//.test(sourceUrl) : false;
 const sourceTextIsExternal = sourceTextUrl ? /^https?:\/\//.test(sourceTextUrl) : false;
-const labelSourceBook = Boolean(sourceText);
 ---
 
-<div class="flex flex-col gap-4 text-center lg:text-left">
-  {
-    sourceText && (
-      <p class="max-w-2xl text-sm leading-6 text-white/80">
-        <span class="text-white/60">Source text: </span>
-        {
-          sourceTextUrl ? (
-            <a
-              href={sourceTextUrl}
-              class="font-semibold text-white no-underline transition hover:text-[#ffe306]"
-              target={sourceTextIsExternal ? "_blank" : undefined}
-              rel={sourceTextIsExternal ? "noopener noreferrer" : undefined}
-            >
-              {sourceText}
-            </a>
-          ) : (
-            <span class="font-semibold text-white">{sourceText}</span>
-          )
-        }
-      </p>
-    )
-  }
+<div class="flex flex-col gap-3 text-left">
   {
     sourceBook && (
       <p class="max-w-2xl text-sm leading-6 text-white/80">
-        {labelSourceBook && <span class="text-white/60">Source book: </span>}
         {
           sourceUrl ? (
             <a
@@ -77,19 +52,34 @@ const labelSourceBook = Boolean(sourceText);
       </p>
     )
   }
-  <div class="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+  <div class="story-metadata__actions flex flex-wrap items-center gap-2">
     <div>
-      <span class="inline-flex rounded-full bg-[#ffe306] px-3 py-1.5 text-sm font-semibold text-[#271133]">
+      <span class="design-badge design-badge--meta">
         {category}
       </span>
     </div>
+    <slot />
+    {
+      sourceTextUrl && (
+        <a
+          href={sourceTextUrl}
+          class="design-badge design-badge--action"
+          target={sourceTextIsExternal ? "_blank" : undefined}
+          rel={sourceTextIsExternal ? "noopener noreferrer" : undefined}
+        >
+          <iconify-icon icon="lucide:book-open-text" width="16" height="16" aria-hidden="true"></iconify-icon>
+          Read Source Text
+        </a>
+      )
+    }
     {
       translationLink && (
         <div>
           <a
             href={translationLink}
-            class="inline-flex rounded-full bg-brand-blue px-3 py-1.5 text-sm font-semibold text-[#06151c] no-underline transition hover:bg-panel hover:text-brand-blue"
+            class="design-badge design-badge--secondary"
           >
+            <iconify-icon icon="lucide:languages" width="16" height="16" aria-hidden="true"></iconify-icon>
             {translationLabel}
           </a>
         </div>
@@ -97,3 +87,15 @@ const labelSourceBook = Boolean(sourceText);
     }
   </div>
 </div>
+
+<style>
+  @media (max-width: 600px) {
+    .story-metadata__actions { gap: .375rem; }
+    .story-metadata__actions :global(.design-badge) {
+      min-height: 2.25rem;
+      padding: .4rem .65rem;
+      font-size: .75rem;
+      gap: .3rem;
+    }
+  }
+</style>

@@ -29,7 +29,7 @@ const CardBodyContent = ({
           </div>
         )}
         <h1 className="mb-4 text-5xl leading-16">{frontmatter?.title}</h1>
-        <span className="badge badge-soft badge-primary">
+        <span className="design-badge design-badge--meta">
           {dayjs(frontmatter?.date).format("MMM DD YYYY")}
         </span>
       </a>

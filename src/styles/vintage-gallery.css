@@ -32,12 +32,6 @@
   line-height: 1;
 }
 
-.vintage-gallery__header span {
-  color: #d0bed7;
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
-}
 
 .vintage-gallery__field { position: relative; }
 .vintage-gallery__field::before {
@@ -251,3 +245,6 @@
   .vintage-gallery__dialog.is-closing::backdrop,
   .vintage-gallery__dialog > img { animation: none; }
 }
+
+/* Align the gallery heading with the shared page content edge. */
+.vintage-gallery__header { padding-inline: var(--page-content-inset); }

@@ -299,9 +299,6 @@ const StoryList = ({
       <div className={`story-gallery__header${searchOpen ? ' is-search-open' : ''}${filterOpen ? ' is-filter-open' : ''}`}>
         <div className="story-gallery__heading-row">
           <h1>Stories</h1>
-          <span className="story-gallery__count" aria-live="polite">
-            {filteredStories.length} {filteredStories.length === 1 ? 'story' : 'stories'}
-          </span>
         </div>
 
         <div className="story-gallery__controls">
@@ -318,7 +315,7 @@ const StoryList = ({
                 else setSearchOpen(true);
               }}
             >
-              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>
             </button>
             <input
               ref={searchRef}
@@ -343,7 +340,7 @@ const StoryList = ({
               disabled={!searchOpen}
               onClick={closeSearch}
             >
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
             </button>
           </div>
 
@@ -367,7 +364,7 @@ const StoryList = ({
                 <button
                   key={category || 'all'}
                   type="button"
-                  className={`story-gallery__filter-chip${selectedCategory === category ? ' is-active' : ''}`}
+                  className="design-badge design-badge--filter"
                   aria-pressed={selectedCategory === category}
                   disabled={!filterOpen}
                   onClick={() => selectCategory(category)}
@@ -418,7 +415,6 @@ const StoryList = ({
                   <span className="story-gallery__image-fallback" aria-hidden="true">{story.title}</span>
                 )}
                 <span className="story-gallery__tile-caption">
-                  <span className="story-gallery__tile-category">{CATEGORY_LABELS[story.category] ?? story.category}</span>
                   <span className="story-gallery__tile-title">{story.title}</span>
                 </span>
               </button>
@@ -466,14 +462,14 @@ const StoryList = ({
               aria-label="Close story preview"
               onClick={() => void closeStory()}
             >
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon>
             </button>
             <div className="story-gallery__dialog-copy">
-              <p className="story-gallery__dialog-category">{activeStory.category}</p>
               <h2 id="story-gallery-dialog-title">{activeStory.title}</h2>
+              <p className="story-gallery__dialog-category">{activeStory.category}</p>
               <p className="story-gallery__dialog-teaser">{activeStory.teaser}</p>
               <a href={storyHref(activeStory, path)} className="story-gallery__read-link">
-                Read story <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                <iconify-icon icon="lucide:book-open-text" aria-hidden="true"></iconify-icon> Read story
               </a>
             </div>
           </>

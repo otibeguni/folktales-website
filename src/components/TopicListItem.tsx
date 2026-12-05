@@ -26,7 +26,7 @@ const TopicListItem = ({ topic }: { topic: WikidataItemAlt }) => {
         )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {classificationLabels.map((label) => (
-            <span key={label} className="badge badge-soft badge-primary">
+            <span key={label} className="design-badge design-badge--meta">
               {label}
             </span>
           ))}

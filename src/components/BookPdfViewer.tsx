@@ -6,7 +6,6 @@ import {
   DocumentManagerPluginPackage,
   useActiveDocument,
 } from '@embedpdf/plugin-document-manager/react';
-import { useExport, ExportPluginPackage } from '@embedpdf/plugin-export/react';
 import {
   GlobalPointerProvider,
   InteractionManagerPluginPackage,
@@ -26,23 +25,6 @@ type BookPdfViewerProps = {
 const buildDownloadName = (title: string) => {
   const trimmed = title.trim();
   return trimmed.toLowerCase().endsWith('.pdf') ? trimmed : `${trimmed}.pdf`;
-};
-
-const ViewerToolbar = ({ documentId }: { documentId: string }) => {
-  const { provides: exportApi } = useExport(documentId);
-
-  return (
-    <div className="flex items-center justify-end border-b border-base-300 bg-base-100 px-4 py-3">
-      <button
-        type="button"
-        className="btn btn-sm btn-outline"
-        onClick={() => exportApi?.download()}
-        disabled={!exportApi}
-      >
-        Download
-      </button>
-    </div>
-  );
 };
 
 const PdfCanvas = ({ documentId }: { documentId: string }) => (
@@ -69,12 +51,8 @@ const PdfCanvas = ({ documentId }: { documentId: string }) => (
 );
 
 const LoadedViewer = ({ documentId }: { documentId: string }) => (
-  <div className="overflow-hidden rounded-2xl border border-base-300 bg-panel shadow-sm">
-    <ViewerToolbar documentId={documentId} />
-
-    <div className="h-[min(75vh,900px)] min-h-[420px] bg-panel-raised">
-      <PdfCanvas documentId={documentId} />
-    </div>
+  <div className="h-[min(75vh,900px)] min-h-[420px]">
+    <PdfCanvas documentId={documentId} />
   </div>
 );
 
@@ -83,7 +61,7 @@ const DocumentViewerContent = ({ src, title }: BookPdfViewerProps) => {
 
   if (!activeDocumentId) {
     return (
-      <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-muted shadow-sm">
+      <div className="px-4 py-12 text-center text-sm text-muted" role="status">
         Preparing {title}...
       </div>
     );
@@ -94,7 +72,7 @@ const DocumentViewerContent = ({ src, title }: BookPdfViewerProps) => {
       {({ documentState, isLoading, isError, isLoaded }) => {
         if (isLoading) {
           return (
-            <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-muted shadow-sm">
+            <div className="px-4 py-12 text-center text-sm text-muted" role="status">
               Loading {title}...
             </div>
           );
@@ -151,9 +129,6 @@ const SingleDocumentViewer = ({ src, title }: BookPdfViewerProps) => {
       createPluginRegistration(ZoomPluginPackage, {
         defaultZoomLevel: ZoomMode.Automatic,
       }),
-      createPluginRegistration(ExportPluginPackage, {
-        defaultFileName: buildDownloadName(title),
-      }),
     ],
     [src, title],
   );
@@ -176,7 +151,7 @@ const SingleDocumentViewer = ({ src, title }: BookPdfViewerProps) => {
 
   if (isEngineLoading || !engine) {
     return (
-      <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-12 text-center text-sm text-muted shadow-sm">
+      <div className="px-4 py-12 text-center text-sm text-muted" role="status">
         Loading PDF engine...
       </div>
     );

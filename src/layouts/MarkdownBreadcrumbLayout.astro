@@ -51,9 +51,15 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
   </head>
   <body>
     <AppShell breadcrumbs={breadcrumbs} site={Astro.site} currentPath={Astro.url.pathname}>
-      <article class="prose mx-auto max-w-3xl pb-12">
+      <article class="mx-auto max-w-6xl pb-12">
         <slot />
       </article>
     </AppShell>
   </body>
 </html>
+
+<script>
+  import { addCollection } from "iconify-icon";
+  import collections from "@/data/icon-collections.json";
+  collections.forEach((collection) => addCollection(collection));
+</script>

@@ -1,6 +1,9 @@
 export type PublicationCatalogItem = {
   slug: string;
   title: string;
+  author?: string;
+  editor?: string;
+  artist?: string;
   description: string;
   cover: string;
   href: string;
@@ -12,6 +15,8 @@ export const PUBLICATION_CATALOG: PublicationCatalogItem[] = [
   {
     slug: "otiprakrito-volume-1",
     title: "Otiprakrito - Volume 1",
+    author: "Anindeta Chowdhury and Afra Nawmi",
+    editor: "Shahriar Haque",
     description:
       "A beautifully illustrated bestiary with over one hundred mythical creatures from Bengali and indigenous folklore.",
     cover:
@@ -23,6 +28,8 @@ export const PUBLICATION_CATALOG: PublicationCatalogItem[] = [
   {
     slug: "chonde-chonde-golpo-boli",
     title: "Chonde Chonde Golpo Boli",
+    author: "Anindeta Chowdhury",
+    editor: "Shahriar Haque",
     description:
       "This book brings together fourteen traditional puthi narratives alongside twelve palas drawn from the song-based traditions of ancient Mymensingh and North Bengal.",
     cover:
@@ -34,6 +41,9 @@ export const PUBLICATION_CATALOG: PublicationCatalogItem[] = [
   {
     slug: "mro-comic",
     title: "Mro Comic",
+    author: "Khandaker Mahfuz Salekin and Tasnuva Himi",
+    editor: "Khandaker Mahfuz Salekin and Tasnuva Himi",
+    artist: "Mong Shonie",
     description:
       "A traditional Mro folktale about the mythical origins of agricultural practices, a lost sacred book, and the community's reclaimed written language.",
     cover: "/images/comics/mro-comic-cover.png",

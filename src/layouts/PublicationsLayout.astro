@@ -51,11 +51,11 @@ const { structuredData: breadcrumbStructuredData } = normalizeBreadcrumbs(
   <body class="bg-panel text-ink">
     <AppShell breadcrumbs={breadcrumbs} site={Astro.site} currentPath={Astro.url.pathname}>
       <section>
-        <div class="mx-auto max-w-4xl pb-12 pt-2 sm:pb-16 sm:pt-4 lg:pb-20 lg:pt-6">
+        <div class="max-w-4xl pb-12 pt-2 sm:pb-16 sm:pt-4 lg:pb-20 lg:pt-6">
           <slot name="hero" />
         </div>
       </section>
-      <section class="mx-auto max-w-4xl space-y-12 pb-12 sm:pb-16 lg:pb-20">
+      <section class="max-w-4xl space-y-12 pb-12 sm:pb-16 lg:pb-20">
         <slot />
       </section>
     </AppShell>

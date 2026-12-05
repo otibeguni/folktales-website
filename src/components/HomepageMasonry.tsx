@@ -198,11 +198,11 @@ export default function HomepageMasonry({
             <div className="homepage-tile-actions" aria-label={`Edit ${tile.title}`}>
               <button type="button" className="homepage-tile-action-button"
                 onClick={() => onEdit?.(tile.id)} aria-label={`Edit ${tile.title}`} title="Edit tile">
-                <i className="fa-solid fa-pen" aria-hidden="true" />
+                <iconify-icon icon="lucide:pencil" aria-hidden="true"></iconify-icon>
               </button>
               <button type="button" className="homepage-tile-action-button homepage-tile-remove-button"
                 onClick={() => onRemove?.(tile.id)} aria-label={`Remove ${tile.title}`} title="Remove tile">
-                <i className="fa-solid fa-trash" aria-hidden="true" />
+                <iconify-icon icon="lucide:trash-2" aria-hidden="true"></iconify-icon>
               </button>
             </div>
           )}
@@ -222,10 +222,10 @@ export default function HomepageMasonry({
             </a>
             {featured ? (
               <span className="homepage-tile-pin-badge" aria-label="Pinned post" title="Pinned post">
-                <i className="fa-solid fa-thumbtack" aria-hidden="true" />
+                <iconify-icon icon="lucide:pin" aria-hidden="true"></iconify-icon>
               </span>
             ) : publishedDate ? (
-              <span className="homepage-tile-date-badge">{publishedDate}</span>
+              <span className="design-badge design-badge--meta homepage-tile-date-badge">{publishedDate}</span>
             ) : null}
             {tile.bookmarkLink && (
               <a href={tile.bookmarkLink.href} target="_blank" rel="noreferrer noopener"
@@ -233,8 +233,7 @@ export default function HomepageMasonry({
                 aria-label={`Open original ${tile.bookmarkLink.icon === 'facebook' ? 'Facebook post' :
                   tile.bookmarkLink.icon === 'youtube' ? 'YouTube video' : 'website'} for ${tile.title}`}
                 title="Open original link">
-                <i className={tile.bookmarkLink.icon === 'facebook' ? 'fa-brands fa-facebook-f' :
-                  tile.bookmarkLink.icon === 'youtube' ? 'fa-brands fa-youtube' : 'fa-solid fa-link'} aria-hidden="true" />
+                <iconify-icon icon={tile.bookmarkLink.icon === 'facebook' ? 'fa6-brands:facebook-f' : tile.bookmarkLink.icon === 'youtube' ? 'fa6-brands:youtube' : 'lucide:link'} aria-hidden="true"></iconify-icon>
               </a>
             )}
           </div>

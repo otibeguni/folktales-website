@@ -2,7 +2,6 @@
 interface Props {
   title: string;
   subtitle?: string;
-  kicker?: string;
   storageKey?: string;
   maxWidth?: string;
 }
@@ -10,14 +9,13 @@ interface Props {
 const {
   title,
   subtitle,
-  kicker,
   storageKey = "otibeguni-reader-prefs",
   maxWidth = "44rem",
 } = Astro.props as Props;
 ---
 
 <section
-  class="reader-shell mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-10"
+  class="reader-shell max-w-7xl py-6 md:py-10"
   data-reader-root
   data-reader-theme="dark"
   data-reader-storage-key={storageKey}
@@ -29,9 +27,9 @@ const {
         <div class="reader-controls-row">
           <p class="reader-controls-label">Theme</p>
           <div class="reader-chip-row">
-            <button type="button" class="reader-chip" data-theme-option="light">Light</button>
-            <button type="button" class="reader-chip" data-theme-option="dark">Dark</button>
-            <button type="button" class="reader-chip" data-theme-option="sepia">Sepia</button>
+            <button type="button" class="design-badge design-badge--filter reader-chip" data-theme-option="light">Light</button>
+            <button type="button" class="design-badge design-badge--filter reader-chip" data-theme-option="dark">Dark</button>
+            <button type="button" class="design-badge design-badge--filter reader-chip" data-theme-option="sepia">Sepia</button>
           </div>
         </div>
 
@@ -44,12 +42,12 @@ const {
             data-max="1.75"
             data-step="0.05"
           >
-            <button type="button" class="reader-stepper-button" data-reader-action="decrease">
-              -
+            <button type="button" class="reader-stepper-button" data-reader-action="decrease" aria-label="Decrease text size">
+              <iconify-icon icon="lucide:minus" aria-hidden="true"></iconify-icon>
             </button>
             <output class="reader-stepper-value" data-reader-value="font-size">1.28</output>
-            <button type="button" class="reader-stepper-button" data-reader-action="increase">
-              +
+            <button type="button" class="reader-stepper-button" data-reader-action="increase" aria-label="Increase text size">
+              <iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon>
             </button>
           </div>
         </div>
@@ -63,12 +61,12 @@ const {
             data-max="2.5"
             data-step="0.05"
           >
-            <button type="button" class="reader-stepper-button" data-reader-action="decrease">
-              -
+            <button type="button" class="reader-stepper-button" data-reader-action="decrease" aria-label="Decrease line spacing">
+              <iconify-icon icon="lucide:minus" aria-hidden="true"></iconify-icon>
             </button>
             <output class="reader-stepper-value" data-reader-value="line-height">2.05</output>
-            <button type="button" class="reader-stepper-button" data-reader-action="increase">
-              +
+            <button type="button" class="reader-stepper-button" data-reader-action="increase" aria-label="Increase line spacing">
+              <iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon>
             </button>
           </div>
         </div>
@@ -78,7 +76,6 @@ const {
     <article class="reader-stage min-w-0">
       <div class="reader-paper mx-auto">
         <header class="reader-header">
-          {kicker && <p class="reader-kicker">{kicker}</p>}
           <h1 class="reader-title" data-pagefind-body>{title}</h1>
           {subtitle && <p class="reader-subtitle">{subtitle}</p>}
         </header>
@@ -288,15 +285,6 @@ const {
     text-align: center;
   }
 
-  .reader-kicker {
-    margin: 0 0 0.75rem;
-    color: var(--reader-muted);
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
   .reader-title {
     margin: 0;
     color: var(--reader-ink);
@@ -405,9 +393,6 @@ const {
     background: transparent;
     color: var(--reader-controls-ink);
     cursor: pointer;
-    font-size: 0.85rem;
-    line-height: 1;
-    padding: 0.48rem 0.72rem;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,

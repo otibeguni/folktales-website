@@ -20,6 +20,8 @@
 
 :root {
   color-scheme: dark;
+  --page-gutter: 1rem;
+  --page-content-inset: max(var(--page-gutter), calc((100% - 72rem) / 2));
   --color-base-100: #000000;
   --color-base-200: #100a15;
   --color-base-300: #24182b;
@@ -38,6 +40,14 @@
   --color-warning-content: #1b1400;
   --color-error: #fb2398;
   --color-error-content: #170712;
+}
+
+@media (min-width: 640px) {
+  :root { --page-gutter: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  :root { --page-gutter: 2.5rem; }
 }
 
 html,
@@ -74,11 +84,6 @@ body {
   --tw-prose-td-borders: #49354f;
 }
 
-.badge-soft.badge-primary {
-  border-color: #49354f;
-  background: #1b1022;
-  color: #01abf2;
-}
 @utility prose {
   blockquote {
     /* Disable adding quote marks to block-quotes: https://github.com/tailwindlabs/tailwindcss-typography/issues/66 */
@@ -89,4 +94,26 @@ body {
       }
     }
   }
+}
+
+/* Shared badges for metadata, navigation and selection. */
+.design-badge { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; box-sizing: border-box; width: fit-content; max-width: 100%; min-height: 2.5rem; padding: .5rem .9rem; border: 1px solid; border-radius: 999px; white-space: normal; text-align: center; font-family: inherit; font-size: .85rem; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.design-badge--meta { border-color: var(--color-line); background: var(--color-panel-raised); color: var(--color-muted); cursor: default; }
+.design-badge--action, .design-badge--secondary, .design-badge--operation, .design-badge--content-link, .design-badge--filter { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.design-badge--operation { border-color: var(--color-brand-purple); background: var(--color-brand-purple); color: #fff; cursor: pointer; }
+.design-badge--operation:hover:not(:disabled) { background: color-mix(in srgb, var(--color-brand-purple) 85%, white); color: #fff; }
+.design-badge--action { background: var(--color-brand-blue); border-color: var(--color-brand-blue); color: #06151c; }
+.design-badge--action:hover { background: color-mix(in srgb, var(--color-brand-blue) 85%, white); color: #06151c; }
+.design-badge iconify-icon { display: block; flex: none; line-height: 0; }
+.design-badge--secondary { border-color: var(--color-brand-yellow); background: var(--color-brand-yellow); color: #1b1400; }
+.design-badge--secondary:hover { background: color-mix(in srgb, var(--color-brand-yellow) 85%, white); color: #1b1400; }
+.design-badge--content-link { border-color: var(--color-brand-blue); background: var(--color-panel); color: var(--color-ink); }
+.design-badge--content-link:hover, .design-badge--content-link:focus-visible { background: color-mix(in srgb, var(--color-brand-blue) 24%, var(--color-panel)); color: var(--color-ink); }
+.design-badge--filter { background: var(--color-panel); border-color: var(--color-brand-purple); color: var(--color-ink); cursor: pointer; }
+.design-badge--filter:hover { background: var(--color-panel-raised); }
+.design-badge--filter[aria-pressed="true"] { background: var(--color-brand-purple); border-color: var(--color-brand-purple); color: white; }
+.design-badge--action:focus-visible, .design-badge--secondary:focus-visible, .design-badge--operation:focus-visible, .design-badge--content-link:focus-visible, .design-badge--filter:focus-visible { outline: 3px solid var(--color-brand-yellow); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .design-badge--action, .design-badge--secondary, .design-badge--operation, .design-badge--content-link, .design-badge--filter { transition: none; }
 }

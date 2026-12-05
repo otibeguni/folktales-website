@@ -15,7 +15,7 @@ const CardTopic = (props: WikidataItemAlt) => {
             </span>
             <div className="flex flex-wrap gap-2">
               {sortedTags.map((tag) => (
-                <span key={tag} className="badge badge-soft badge-primary">
+                <span key={tag} className="design-badge design-badge--meta">
                   {tag}
                 </span>
               ))}

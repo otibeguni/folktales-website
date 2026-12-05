@@ -43,13 +43,7 @@ const BlogCard = ({
             {isVideoCover && (
               <div className="absolute inset-0 flex items-center justify-center bg-canvas/20">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-panel/90 text-ink shadow-sm sm:h-10 sm:w-10">
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+                  <iconify-icon icon="lucide:play" className="h-4 w-4" aria-hidden="true"></iconify-icon>
                 </div>
               </div>
             )}

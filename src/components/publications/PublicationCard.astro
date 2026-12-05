@@ -3,6 +3,9 @@ import { localizePath } from "@/utils/site-text";
 
 interface PublicationCardProps {
   title: string;
+  author?: string;
+  editor?: string;
+  artist?: string;
   description: string;
   cover: string;
   href?: string;
@@ -12,6 +15,9 @@ interface PublicationCardProps {
 
 const {
   title,
+  author,
+  editor,
+  artist,
   description,
   cover,
   href = '#',
@@ -23,6 +29,7 @@ const target = isExternal ? '_blank' : undefined;
 const rel = isExternal ? 'noreferrer noopener' : undefined;
 const normalizedHref = isExternal ? href : localizePath(href);
 const isHorizontal = layout === 'horizontal';
+const metadata = meta.split('|').map((item) => item.trim()).filter(Boolean);
 ---
 
 <a
@@ -30,24 +37,34 @@ const isHorizontal = layout === 'horizontal';
   target={target}
   rel={rel}
   class:list={[
-    "group relative overflow-hidden rounded-2xl border border-line bg-panel p-5 shadow-[0_16px_50px_-44px_rgba(0,0,0,0.6)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_20px_60px_-40px_rgba(0,0,0,0.65)]",
-    isHorizontal ? "flex items-start gap-5" : "flex h-full min-h-[520px] flex-col",
+    "group overflow-hidden rounded-2xl border border-base-300 bg-base-100 p-4 no-underline transition hover:bg-base-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow",
+    isHorizontal ? "grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-x-5" : "flex h-full flex-col",
   ]}
 >
-  <div class:list={["relative overflow-hidden", isHorizontal ? "w-28 shrink-0 sm:w-36" : ""]}>
+  <div class:list={["relative overflow-hidden rounded-lg", isHorizontal ? "sm:row-span-2" : ""]}>
     <img
       src={cover}
       alt={`${title} cover`}
       loading="lazy"
       class:list={[
-        "w-full object-cover transition duration-200 group-hover:scale-[1.03]",
-        isHorizontal ? "aspect-[2/3]" : "aspect-[2/3]",
+        "aspect-[2/3] w-full object-cover",
       ]}
     />
   </div>
-  <div class:list={["flex flex-col gap-3", isHorizontal ? "min-w-0 flex-1 pt-0" : "flex-1 pt-4"]}>
-    <h3 class="text-lg font-semibold leading-tight text-ink">{title}</h3>
-    {meta && <p class="text-xs text-subtle">{meta}</p>}
-    <p class="text-sm text-muted">{description}</p>
+  <div class:list={["min-w-0", !isHorizontal && "pt-4"]}>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <h3 class="text-lg font-semibold leading-tight text-ink">{title}</h3>
+      {metadata.length > 0 && <div class="flex flex-wrap gap-1.5">{metadata.map((item) => <span class="design-badge design-badge--meta publication-meta">{item}</span>)}</div>}
+    </div>
+    {(author || editor || artist) && <p class="mt-1 text-sm text-muted">{author && author === editor ? `Written and edited by ${author}` : <>{author && `By ${author}`}{author && editor && ' · '}{editor && `Edited by ${editor}`}</>}{artist && <>{(author || editor) && ' · '}{`Art by ${artist}`}</>}</p>}
   </div>
+  <p class:list={["text-sm leading-6 text-muted", isHorizontal ? "col-span-2 sm:col-span-1 sm:col-start-2" : "mt-2"]}>{description}</p>
 </a>
+
+<style>
+  .design-badge.publication-meta {
+    min-height: 1.75rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+  }
+</style>

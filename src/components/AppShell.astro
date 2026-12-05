@@ -1,6 +1,5 @@
 ---
 import Footer from "@/components/Footer.astro";
-import HeaderBreadcrumbBar from "@/components/HeaderBreadcrumbBar.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SiteSidebar from "@/components/SiteSidebar.astro";
 import type { IBreadcrumbs } from "@/types";
@@ -13,8 +12,6 @@ interface Props {
 }
 
 const {
-  breadcrumbs = [],
-  site,
   currentPath = "/",
   fullBleed = false,
 } = Astro.props as Props;
@@ -42,13 +39,6 @@ const {
 
     <main class:list={["flex-1 bg-canvas", fullBleed ? "min-w-0" : "px-4 pb-12 pt-4 sm:px-6 sm:pt-6 lg:px-10 lg:py-8"]}>
       <div class:list={["w-full", fullBleed ? "" : "mx-auto max-w-6xl"]}>
-        {
-          breadcrumbs.length > 0 && (
-            <div class="mb-6 lg:mb-8">
-              <HeaderBreadcrumbBar breadcrumbs={breadcrumbs} site={site} />
-            </div>
-          )
-        }
         <slot />
       </div>
     </main>
