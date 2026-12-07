@@ -103,3 +103,7 @@ fix: resolve layout shift issue on homepage
 - [Astro](https://astro.build/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+
+### Local book helper
+
+Run `npm run book:helper` and open http://localhost:4322. The helper uses `codex login` (sign in with ChatGPT), `pdftotext` and `pdftoppm` to analyze the PDF; review its suggestions before saving. Set the existing R2 credentials in `.env` as described in `.env.example`. Select a PDF; its first page is rendered as the cover when you upload and create the book Markdown. Commit and push the resulting file yourself. Analysis sends the filename, first-page image, and up to 30,000 characters of text from the first three pages to Codex, so books may need manual corrections. R2 uploads happen before the Markdown write; if a later operation fails, remove any partial objects in R2 before retrying. The helper binds to localhost and does not publish the application.

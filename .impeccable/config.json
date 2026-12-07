@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "tools/book-helper/index.html"
+        ],
+        "createdAt": "2026-12-07T11:34:30.104Z",
+        "reason": "Helper preview is hidden until a PDF is selected; JavaScript supplies the rendered first-page image."
+      }
+    ]
+  }
+}
