@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { HeadObjectCommand } from "@aws-sdk/client-s3";
+import sharp from "sharp";
 import { createR2Client, getR2Config, uploadFileToR2 } from "../../scripts/lib/r2-upload.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
@@ -42,6 +43,24 @@ const server = http.createServer(async (req, res) => {
       const id = randomBytes(24).toString("hex"); uploads.set(id, {pdf: payload, time: Date.now()});
       console.log(`[book-helper] /upload: received ${payload.length} PDF bytes`);
       return reply(200, {uploadId: id});
+    }
+    if (req.url === "/illustration") {
+      const dir = await mkdtemp(join(tmpdir(), "illustration-upload-"));
+      try {
+        const imagePath = join(dir, "image.jpg");
+        try {
+          const image = sharp(payload, {limitInputPixels: 100_000_000, pages: 1});
+          const metadata = await image.metadata();
+          if (!["jpeg", "png", "webp", "gif", "tiff", "heif"].includes(metadata.format)) throw Error("Unsupported format");
+          await image.rotate().flatten({background: "#ffffff"}).jpeg({quality: 90}).toFile(imagePath);
+        } catch {
+          throw Error("Could not convert this image. Try a JPEG, PNG, WebP, GIF or TIFF image; some HEIC files may not be supported.");
+        }
+        const key = `illustrations/${randomBytes(16).toString("hex")}.jpg`;
+        await uploadFileToR2(imagePath, key, {contentType:"image/jpeg"});
+        console.log(`[book-helper] /illustration: uploaded ${key}`);
+        return reply(200, {key, message:"Illustration uploaded to the gallery. You can select another image."});
+      } finally { await rm(dir, {recursive:true,force:true}); }
     }
     const body = JSON.parse(payload.toString());
     const stored = uploads.get(body.uploadId); if (!stored) throw Error("The PDF upload expired or the helper restarted. Select the PDF again.");
