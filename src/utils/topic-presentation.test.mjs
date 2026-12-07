@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveTopicPresentation } from './topic-presentation.mjs';
+import { resolveTopicPresentation, TOPIC_PRESENTATION_PROFILES } from './topic-presentation.mjs';
 
 const topic = (slug, category, item = slug) => ({ slug, data: { category, item } });
 const edge = (source, type, target) => ({ data: { source_topic_slug: source, type, target_topic_slug: target } });
@@ -37,4 +37,28 @@ test('Khasi folklore profile groups explicit community and story figure relation
   const sections = resolveTopicPresentation('khasi-indigenous-traditions', topics, relations);
   assert.deepEqual(sections.map((section) => section.title), ['Community', 'Deities in stories', 'Supernatural beings in stories']);
   assert.deepEqual(sections.map((section) => section.items[0].slug), ['khasi', 'sun', 'toad']);
+});
+
+test('place profile follows explicit containment paths and excludes unrelated neighbours', () => {
+  const topics = [topic('division', 'Region', 'Division'), topic('district', 'Region', 'District'), topic('city', 'Settlement', 'City'), topic('shrine', 'Site', 'Shrine'), topic('other', 'Site', 'Other')];
+  const relations = [edge('district', 'located_in', 'division'), edge('city', 'located_in', 'district'), edge('shrine', 'located_in', 'city'), edge('shrine', 'located_in', 'district'), edge('other', 'related_to', 'city')];
+  const division = resolveTopicPresentation('division', topics, relations, TOPIC_PRESENTATION_PROFILES.place);
+  assert.deepEqual(division.map((section) => section.title), ['Districts and regions', 'Cities and settlements', 'Sites and landscapes']);
+  assert.deepEqual(division.map((section) => section.items.map((item) => item.slug)), [['district'], ['city'], ['shrine']]);
+  const district = resolveTopicPresentation('district', topics, relations, TOPIC_PRESENTATION_PROFILES.place);
+  assert.deepEqual(district.map((section) => section.title), ['Located in', 'Cities and settlements', 'Sites and landscapes']);
+  assert.deepEqual(district[2].items.map((item) => item.slug), ['shrine']);
+});
+
+test('districts and divisions select the place profile without selecting other regions', () => {
+  const topics = [
+    { ...topic('district', 'Region'), data: { category: 'Region', subtype: 'District', item: 'District' } },
+    { ...topic('sample-division', 'Region'), data: { category: 'Region', subtype: 'Administrative area', item: 'Division' } },
+    { ...topic('state', 'Region'), data: { category: 'Region', subtype: 'Administrative area', item: 'State' } },
+    topic('city', 'Settlement'),
+  ];
+  const relations = [edge('city', 'located_in', 'district'), edge('district', 'located_in', 'sample-division'), edge('city', 'located_in', 'state')];
+  assert.ok(resolveTopicPresentation('district', topics, relations).some(section => section.title === 'Cities and settlements'));
+  assert.ok(resolveTopicPresentation('sample-division', topics, relations).some(section => section.title === 'Districts and regions'));
+  assert.deepEqual(resolveTopicPresentation('state', topics, relations), []);
 });

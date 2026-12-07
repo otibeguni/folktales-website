@@ -8,7 +8,6 @@ topic_slugs:
   - sylhet-city
   - sylhet-district
   - sylhet-division
-  - goaittula
   - chashni-pir-mazar
 resource_slugs:
   - resource-87-chashni-pir-video

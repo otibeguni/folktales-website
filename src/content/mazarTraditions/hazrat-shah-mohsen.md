@@ -9,9 +9,6 @@ topic_slugs:
   - chittagong-city
   - chittagong-district
   - chittagong-division
-  - anwara-upazila
-  - bartali-union
-  - rustamhat
   - deang-hills
   - shah-mohsen-aulia-mazar
   - gauda-kingdom

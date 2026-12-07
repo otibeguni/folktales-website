@@ -10,6 +10,5 @@ topic_slugs:
   - sylhet-city
   - sylhet-district
   - sylhet-division
-  - goaittula
   - chashni-pir-mazar
 ---

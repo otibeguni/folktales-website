@@ -13,7 +13,7 @@ topic_slugs:
   - hinduism-religion
   - goddess-lakshmi
   - tangail-district
-  - savar-upazila
+  - dhaka-district
   - bhut
   - yajna
   - jiyon-kathi

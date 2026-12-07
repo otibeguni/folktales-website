@@ -8,9 +8,7 @@ topic_slugs:
   - conquest-of-sylhet
   - sylhet-division
   - habiganj-district
-  - madhabpur-upazila
   - taraf-kingdom
-  - shahji-bazar
   - shah-suleiman-baghdadi-mazar
 resource_slugs:
   - resource-86-shah-suleiman-baghdadi-video

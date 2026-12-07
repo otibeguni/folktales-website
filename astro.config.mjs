@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import pagefind from "astro-pagefind";
 import { storyblok } from "@storyblok/astro";
 import { createStoryRelationDevPlugin } from "./src/dev/story-relation-dev-plugin.mjs";
+import { TOPIC_REDIRECTS } from "./src/utils/topic-redirects.mjs";
 
 const storyblokAccessToken =
   process.env.STORYBLOK_DELIVERY_TOKEN || process.env.PUBLIC_STORYBLOK_TOKEN;
@@ -27,7 +28,12 @@ if (useDevHttps && !hasTrustedDevCertificate) {
 const integrations = [
   react(),
   mdx(),
-  sitemap(),
+  sitemap({
+    filter: (page) => {
+      const match = new URL(page).pathname.match(/^\/topics\/([^/]+)\/?$/);
+      return !match || !Object.hasOwn(TOPIC_REDIRECTS, match[1]);
+    },
+  }),
   // Keep both English and Bengali pages in the homepage's single search index.
   pagefind({ indexConfig: { forceLanguage: "en" } }),
 ];

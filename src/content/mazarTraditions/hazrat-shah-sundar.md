@@ -8,7 +8,6 @@ topic_slugs:
   - chittagong-city
   - chittagong-district
   - chittagong-division
-  - kotwali-more-chittagong
   - shah-sundar-mazar
 resource_slugs:
   - resource-88-shah-sundar-video-1

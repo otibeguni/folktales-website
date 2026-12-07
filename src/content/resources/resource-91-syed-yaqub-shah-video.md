@@ -9,6 +9,5 @@ topic_slugs:
   - shah-jalal
   - sylhet-division
   - moulvibazar-district
-  - barlekha-upazila
   - syed-yaqub-shah-mazar
 ---

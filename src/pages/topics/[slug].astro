@@ -1,5 +1,6 @@
 ---
 import ArticleTopic from "@/components/ArticleTopic.astro";
+import { TOPIC_REDIRECTS } from "@/utils/topic-redirects.mjs";
 import Layout from "@/layouts/Layout.astro";
 import { resolveTopicPresentation } from "@/utils/topic-presentation.mjs";
 import {
@@ -18,13 +19,20 @@ import {
 
 export async function getStaticPaths() {
   const topics = await getAllTopics();
-  return topics.map((topic) => ({
-    params: { slug: topic.slug },
-    props: { topic },
-  }));
+  return [
+    ...topics.map((topic) => ({
+      params: { slug: topic.slug },
+      props: { topic },
+    })),
+    ...Object.entries(TOPIC_REDIRECTS).map(([slug, destination]) => ({
+      params: { slug },
+      props: { destination },
+    })),
+  ];
 }
 
-const { topic } = Astro.props;
+const { topic, destination } = Astro.props;
+if (destination) return Astro.redirect(`/topics/${destination}/`, 301);
 const presentation = resolveTopicPresentation(topic.slug, await getAllTopics(), await getAllTopicRelations());
 const stories = (await getResolvedStories())
   .filter(

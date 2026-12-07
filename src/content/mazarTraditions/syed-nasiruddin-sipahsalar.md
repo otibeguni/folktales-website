@@ -8,7 +8,6 @@ topic_slugs:
   - conquest-of-sylhet
   - sylhet-division
   - habiganj-district
-  - chunarughat-upazila
   - taraf-kingdom
   - murarband-dargah-sharif
 resource_slugs:

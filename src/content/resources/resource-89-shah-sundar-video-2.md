@@ -10,6 +10,5 @@ topic_slugs:
   - chittagong-city
   - chittagong-district
   - chittagong-division
-  - kotwali-more-chittagong
   - shah-sundar-mazar
 ---

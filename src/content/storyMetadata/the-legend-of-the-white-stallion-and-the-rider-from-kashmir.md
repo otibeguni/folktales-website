@@ -2,7 +2,7 @@
 category: "Bengal Legend"
 topic_slugs:
   - "hazrat-badar-shah-kashmiri"
-  - "ashulia"
+  - "dhaka-district"
   - "kashmir"
 resource_slugs:
   - "resource-84-ghora-pir-mazar-video"

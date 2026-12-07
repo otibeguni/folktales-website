@@ -5,6 +5,6 @@ url: https://otibeguni.com/blog/ghora-pir-mazar-history-healing-and-living-folkl
 type: website
 topic_slugs:
   - hazrat-badar-shah-kashmiri
-  - ashulia
+  - dhaka-district
   - kashmir
 ---

@@ -9,7 +9,6 @@ topic_slugs:
   - chittagong-city
   - chittagong-district
   - chittagong-division
-  - nasirabad-chittagong
   - bayazid-bastami-shrine
   - jinn
 ---

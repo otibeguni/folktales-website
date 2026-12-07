@@ -7,7 +7,6 @@ topic_slugs:
   - shah-jalal
   - sylhet-division
   - moulvibazar-district
-  - barlekha-upazila
   - syed-yaqub-shah-mazar
 resource_slugs:
   - resource-91-syed-yaqub-shah-video
