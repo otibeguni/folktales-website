@@ -1,10 +1,12 @@
 ---
 import ArticleTopic from "@/components/ArticleTopic.astro";
 import Layout from "@/layouts/Layout.astro";
+import { resolveTopicPresentation } from "@/utils/topic-presentation.mjs";
 import {
   bookHasDetailPage,
   getAllBooks,
   getAllResources,
+  getAllTopicRelations,
   getAllTopics,
   getBookDetailPath,
   getBookCategoryLabel,
@@ -23,6 +25,7 @@ export async function getStaticPaths() {
 }
 
 const { topic } = Astro.props;
+const presentation = resolveTopicPresentation(topic.slug, await getAllTopics(), await getAllTopicRelations());
 const stories = (await getResolvedStories())
   .filter(
     (story) =>
@@ -72,6 +75,7 @@ const breadcrumbs = [
   <div>
     <ArticleTopic
       topic={{ ...topic.data, slug: topic.slug }}
+      presentation={presentation}
       stories={stories}
       books={books}
       resources={resources}

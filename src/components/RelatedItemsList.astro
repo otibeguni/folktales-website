@@ -18,7 +18,7 @@ interface Props {
   title?: string;
   items?: Item[];
   emptyMessage?: string;
-  layout?: "cards" | "topic-chips" | "resource-rows" | "compact-rows";
+  layout?: "cards" | "topic-chips" | "resource-rows" | "compact-rows" | "topic-descriptions";
 }
 
 const { title, items, emptyMessage, layout = "cards" } = Astro.props;
@@ -26,6 +26,7 @@ const hasActions = Astro.slots.has("actions");
 const useTopicChips = layout === "topic-chips";
 const useResourceRows = layout === "resource-rows";
 const useCompactRows = layout === "compact-rows";
+const useTopicDescriptions = layout === "topic-descriptions";
 
 if ((!items || items.length === 0) && !title && !hasActions) {
   return null;
@@ -45,7 +46,9 @@ if ((!items || items.length === 0) && !title && !hasActions) {
     items && items.length > 0 ? (
       <div
         class:list={
-          useTopicChips
+          useTopicDescriptions
+            ? "grid gap-x-8 gap-y-4 sm:grid-cols-2"
+            : useTopicChips
             ? "flex flex-wrap gap-3"
             : useResourceRows
               ? "flex flex-wrap gap-3"
@@ -66,7 +69,9 @@ if ((!items || items.length === 0) && !title && !hasActions) {
                 target={item.isExternal ? "_blank" : "_self"}
                 rel={item.isExternal ? "noopener noreferrer" : null}
                 class:list={
-                  useTopicChips
+                  useTopicDescriptions
+                    ? "block rounded-xl border border-base-300 px-4 py-3 no-underline transition hover:bg-base-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+                    : useTopicChips
                     ? "design-badge design-badge--content-link"
                     : useResourceRows
                       ? "design-badge design-badge--content-link"
@@ -76,7 +81,12 @@ if ((!items || items.length === 0) && !title && !hasActions) {
                 }
               >
                 {
-                  useTopicChips ? (
+                  useTopicDescriptions ? (
+                    <>
+                      <span class="block font-semibold leading-snug text-ink">{item.name}</span>
+                      {subtitle && <span class="mt-1 block text-sm leading-6 text-muted">{subtitle}</span>}
+                    </>
+                  ) : useTopicChips ? (
                     <>
                       {getTopicCategoryIcon(item.topicCategory) && (
                         <iconify-icon icon={getTopicCategoryIcon(item.topicCategory)} width="16" height="16" aria-hidden="true"></iconify-icon>

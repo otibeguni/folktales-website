@@ -6,6 +6,7 @@ url: https://www.gutenberg.org/files/37884/37884-h/37884-h.htm
 language: en
 categories: []
 topic_slugs:
+  - khasi-indigenous-traditions
   - god-u-lyoh
   - god-u-slap
   - goddess-ka-eriong

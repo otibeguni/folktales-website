@@ -12,6 +12,7 @@ const {
   books,
   resources,
   mazarTraditions = [],
+  presentation = [],
 } = Astro.props;
 const beingKind = topic.being_kind as keyof typeof SUPERNATURAL_BEING_KIND_LABELS | undefined;
 const category = getTopicCategory(topic);
@@ -66,6 +67,20 @@ const relatedResources = resources
     </div>
 
     {topic.description && <p data-pagefind-body class="mt-3 max-w-3xl leading-7 text-muted">{topic.description}</p>}
+
+    {presentation.map((section) => (
+      <section class="mt-8">
+        <h2 class="text-2xl font-bold">{section.title}</h2>
+        <RelatedItemsList
+          items={section.items.map((entry) => ({
+            name: entry.data.item,
+            subtitle: entry.data.description ?? undefined,
+            url: `/topics/${entry.slug}`,
+          }))}
+          layout="topic-descriptions"
+        />
+      </section>
+    ))}
 
     {
       relatedStories.length > 0 && (
