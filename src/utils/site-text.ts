@@ -5,7 +5,9 @@ const translations = {
       "Pioneering Bangladeshi Folklore R&D company dedicated to revitalizing interest in Bengali and indigenous folklore.",
   },
   header: {
+    navHome: "Home",
     navStories: "Stories",
+    navResources: "Resources",
     navMazarTraditions: "Mazar Traditions",
     navExperiences: "Experiences",
     navVintageIllustrations: "Vintage Illustrations",

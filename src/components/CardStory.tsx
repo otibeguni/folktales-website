@@ -5,11 +5,13 @@ const CardStory = ({
   coverImage = null,
   path,
   headingLevel: Heading = "h3",
+  compactTitle = false,
 }: {
   frontmatter: IStory;
   coverImage?: any;
   path: string;
   headingLevel?: "h3" | "h4";
+  compactTitle?: boolean;
 }) => {
   const cover =
     coverImage ||
@@ -34,7 +36,7 @@ const CardStory = ({
         loading="lazy"
       />
       <div className="min-w-0 flex-1 self-center">
-        <Heading className="text-base-content line-clamp-2 text-base font-semibold leading-snug sm:text-lg md:text-xl">
+        <Heading className={`text-base-content line-clamp-2 text-base font-semibold leading-snug ${compactTitle ? "" : "sm:text-lg md:text-xl"}`}>
           {frontmatter.title}
         </Heading>
         <div className="mt-2 text-sm text-muted sm:text-base">

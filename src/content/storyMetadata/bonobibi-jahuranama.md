@@ -15,4 +15,8 @@ topic_slugs:
 resource_slugs:
   - "resource-78"
   - "resource-79"
+  - "bonbibi-pala-sahapedia-performance"
+  - "bonbibi-telling-the-tale"
+  - "bonbibi-palagaan-sahapedia"
+  - "bonbibi-religion-forest-sundarbans"
 ---

@@ -1,0 +1,25 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import ResourceArchive from '@/components/ResourceArchive';
+import { getAllResources, getResolvedStories, getStoryRouteSlug } from '@/utils/content';
+import { presentResource } from '@/utils/resource-presentation.mjs';
+
+const [entries, stories] = await Promise.all([getAllResources(), getResolvedStories()]);
+const storiesByResource = new Map<string, { title: string; url: string }[]>();
+for (const story of stories) {
+  if (story.data.language !== 'en') continue;
+  for (const slug of story.data.resource_slugs ?? []) {
+    const linkedStories = storiesByResource.get(slug) ?? [];
+    linkedStories.push({ title: story.data.title, url: `/stories/${getStoryRouteSlug(story)}` });
+    storiesByResource.set(slug, linkedStories);
+  }
+}
+const resources = entries.map((entry) => ({
+  ...presentResource(entry.data),
+  slug: entry.slug,
+  stories: storiesByResource.get(entry.slug) ?? [],
+})).sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+---
+<Layout title="Resources | Otibeguni" description="Discover folklore through performances, films, recordings, research and living traditions.">
+  <ResourceArchive resources={resources} client:load />
+</Layout>

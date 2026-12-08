@@ -6,5 +6,12 @@ type: website
 topic_slugs:
   - gokul-medh
   - bogura-district
+resource_type: "academic_research"
+description: "A PDF publication discussing Gokul Medh and its archaeological significance."
+medium: "pdf"
+language: "English"
+creator: "Mst. Naheed Sultana"
+publisher: "ACCU Nara"
+published_date: "2022"
 ---
 

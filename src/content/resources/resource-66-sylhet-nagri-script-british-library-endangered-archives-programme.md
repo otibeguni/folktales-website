@@ -5,5 +5,8 @@ url: https://eap.bl.uk/project/EAP071
 type: website
 topic_slugs:
   - sylhet-division
+description: "An Endangered Archives Programme project preserving manuscripts and printed texts in the Sylhet Nagri script."
+medium: "website"
+publisher: "Endangered Archives Programme"
 ---
 

@@ -5,6 +5,7 @@ import StoryHeader from "../../components/StoryHeader.astro";
 import StoryMetadata from "../../components/StoryMetadata.astro";
 import StoryReadAloudControl from "../../components/StoryReadAloudControl.astro";
 import ArticleBody from "../../components/ArticleBody.astro";
+import StoryResources from "@/components/StoryResources.astro";
 import RelatedItemsList from "../../components/RelatedItemsList.astro";
 import StoryCollectionList from "../../components/StoryCollectionList.astro";
 import StoryRelationEditor from "../../components/StoryRelationEditor";
@@ -173,12 +174,7 @@ const relatedTopics = (resolvedStory.data.topic_slugs ?? [])
 const relatedResources = (resolvedStory.data.resource_slugs ?? [])
   .map((slug) => resourceBySlug.get(slug))
   .filter(Boolean)
-  .map((resource) => ({
-    name: resource.data.title,
-    type: resource.data.type,
-    url: resource.data.url || "",
-    isExternal: true,
-  }));
+  .map((resource) => resource.data);
 const relatedBlogPosts = allBlogs.filter((post) =>
   post.relatedStorySlugs.includes(storyRouteSlug),
 );
@@ -295,13 +291,7 @@ const availableResourceOptions = [...allResources]
         {
           (relatedResources.length > 0 || isDev) && (
             <>
-              <RelatedItemsList
-                title="Related Resources"
-                headingLevel="h2"
-                items={relatedResources}
-                layout="resource-rows"
-                emptyMessage={isDev ? "No related resources yet." : undefined}
-              >
+              <StoryResources resources={relatedResources} isDev={isDev}>
                 {
                   isDev && (
                     <StoryRelationEditor
@@ -317,7 +307,7 @@ const availableResourceOptions = [...allResources]
                     />
                   )
                 }
-              </RelatedItemsList>
+              </StoryResources>
             </>
           )
         }

@@ -5,6 +5,7 @@ import {
   updateEntry,
 } from "../../tools/content-cli/lib/local-content.mjs";
 import { validateTopicClassification } from "../utils/topic-taxonomy.mjs";
+import { RESOURCE_CONTENT_TYPES } from "../utils/resource-presentation.mjs";
 import {
   RESOURCE_TYPE_OPTIONS,
 } from "./story-relation-options.mjs";
@@ -133,12 +134,26 @@ function validateResource(resource, context) {
   if (!RESOURCE_TYPE_OPTIONS.includes(type)) {
     throw new StoryRelationEditorError(`Invalid resource type "${type}"`);
   }
+  const medium = cleanOptionalString(resource?.medium);
+  if (medium && !["video", "article", "audio", "pdf", "website"].includes(medium)) {
+    throw new StoryRelationEditorError(`Invalid resource medium "${medium}"`);
+  }
+  const contentType = cleanOptionalString(resource?.resource_type);
+  if (contentType && !RESOURCE_CONTENT_TYPES.some((option) => option.value === contentType)) {
+    throw new StoryRelationEditorError(`Invalid resource content type "${contentType}"`);
+  }
 
   return {
     slug: requireString(resource?.slug, "slug"),
     title: requireString(resource?.title, "title"),
     url: validateUrl(resource?.url, "url"),
     type,
+    ...Object.fromEntries(
+      ["medium", "resource_type", "description", "language", "creator", "publisher", "published_date", "duration"]
+        .map((field) => [field, cleanOptionalString(resource?.[field])])
+        .filter(([, value]) => value !== undefined),
+    ),
+    ...(cleanOptionalString(resource?.thumbnail) ? { thumbnail: validateUrl(resource.thumbnail, "thumbnail") } : {}),
     topic_slugs: topicSlugs,
   };
 }

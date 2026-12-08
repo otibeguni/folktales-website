@@ -274,6 +274,11 @@ test("create resource writes file, persists topic slugs, and patches story metad
         title: "Forest Map",
         url: "https://example.com/forest-map",
         type: "website",
+        medium: "article",
+        resource_type: "cultural_commentary",
+        description: "An account of the forest.",
+        language: "English",
+        publisher: "Example Press",
         topic_slugs: ["forest-topic", "river-topic"],
       },
     },
@@ -285,6 +290,11 @@ test("create resource writes file, persists topic slugs, and patches story metad
     "src/content/resources/forest-map.md",
   );
   assert.equal(resource.title, "Forest Map");
+  assert.equal(resource.medium, "article");
+  assert.equal(resource.resource_type, "cultural_commentary");
+  assert.equal(resource.description, "An account of the forest.");
+  assert.equal(resource.language, "English");
+  assert.equal(resource.publisher, "Example Press");
   assert.deepEqual(resource.topic_slugs, ["forest-topic", "river-topic"]);
 
   const metadata = await readFrontmatter(

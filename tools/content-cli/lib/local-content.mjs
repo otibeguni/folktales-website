@@ -98,6 +98,7 @@ export const ENTITY_DEFINITIONS = {
       { name: "title", required: true, type: "string" },
       { name: "url", required: true, type: "string" },
       { name: "type", required: true, type: "string" },
+      ...["medium", "resource_type", "description", "language", "creator", "publisher", "published_date", "thumbnail", "duration"].map((name) => ({ name, required: false, type: "string" })),
       { name: "topic_slugs", required: false, type: "array", defaultValue: [] },
     ],
   },

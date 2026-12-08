@@ -12,8 +12,16 @@ export interface SiteNavItem {
 
 export const siteNav: SiteNavItem[] = [
   {
+    label: t("header.navHome"),
+    href: localizePath("/"),
+  },
+  {
     label: t("header.navStories"),
     href: localizePath("/stories"),
+  },
+  {
+    label: t("header.navResources"),
+    href: "/resources",
   },
   {
     label: t("header.navMazarTraditions"),
@@ -26,10 +34,6 @@ export const siteNav: SiteNavItem[] = [
   {
     label: t("header.navVintageIllustrations"),
     href: localizePath("/vintage-illustrations"),
-  },
-  {
-    label: t("header.navBlog"),
-    href: localizePath("/blog"),
   },
   {
     label: t("header.navBooks"),

@@ -5,5 +5,9 @@ url: https://www.banglatribune.com/country/666169/টিলার-ওপর-র�
 type: website
 topic_slugs:
   - habiganj-district
+resource_type: "news_coverage"
+description: "A Bangla Tribune report about the black stone on Kuri Hill."
+medium: "article"
+language: "Bengali"
 ---
 

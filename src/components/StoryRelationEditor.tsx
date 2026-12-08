@@ -3,6 +3,7 @@ import { useDeferredValue, useState, type FormEvent } from 'react';
 import {
   RESOURCE_TYPE_OPTIONS,
 } from '@/dev/story-relation-options.mjs';
+import { RESOURCE_CONTENT_TYPES } from '@/utils/resource-presentation.mjs';
 import { getTopicCategory, isPlaceCategory, TOPIC_CATEGORIES, SUPERNATURAL_BEING_KINDS, SUPERNATURAL_BEING_KIND_LABELS, TOPIC_SUBTYPES_BY_CATEGORY } from '@/utils/topic-taxonomy.mjs';
 
 type TopicOption = {
@@ -65,6 +66,7 @@ const StoryRelationEditor = ({
     title: '',
     url: '',
     type: RESOURCE_TYPE_OPTIONS[0] ?? 'website',
+    medium: '', resource_type: '', description: '', language: '', creator: '', publisher: '', published_date: '', thumbnail: '', duration: '',
     topic_slugs: [] as string[],
     topicQuery: '',
   });
@@ -222,6 +224,10 @@ const StoryRelationEditor = ({
               title: resourceForm.title,
               url: resourceForm.url,
               type: resourceForm.type,
+              medium: resourceForm.medium, resource_type: resourceForm.resource_type,
+              description: resourceForm.description, language: resourceForm.language,
+              creator: resourceForm.creator, publisher: resourceForm.publisher,
+              published_date: resourceForm.published_date, thumbnail: resourceForm.thumbnail, duration: resourceForm.duration,
               topic_slugs: resourceForm.topic_slugs,
             },
           };
@@ -619,7 +625,7 @@ const StoryRelationEditor = ({
 
                     <label className="form-control md:col-span-2">
                       <span className="mb-2 text-sm font-medium text-muted">
-                        Type
+                        Legacy format
                       </span>
                       <select
                         value={resourceForm.type}
@@ -638,6 +644,34 @@ const StoryRelationEditor = ({
                         ))}
                       </select>
                     </label>
+
+                    <label className="form-control">
+                      <span className="mb-2 text-sm font-medium text-muted">Medium</span>
+                      <select className="select select-bordered" value={resourceForm.medium} onChange={(event) => setResourceForm((current) => ({ ...current, medium: event.target.value }))}>
+                        <option value="">Not specified</option>
+                        {['video', 'article', 'audio', 'pdf', 'website'].map((medium) => <option key={medium} value={medium}>{medium}</option>)}
+                      </select>
+                    </label>
+                    <label className="form-control">
+                      <span className="mb-2 text-sm font-medium text-muted">Content type</span>
+                      <select className="select select-bordered" value={resourceForm.resource_type} onChange={(event) => setResourceForm((current) => ({ ...current, resource_type: event.target.value }))}>
+                        <option value="">Not specified</option>
+                        {RESOURCE_CONTENT_TYPES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                      </select>
+                    </label>
+                    <label className="form-control md:col-span-2">
+                      <span className="mb-2 text-sm font-medium text-muted">Description (English)</span>
+                      <textarea className="textarea textarea-bordered" value={resourceForm.description} onChange={(event) => setResourceForm((current) => ({ ...current, description: event.target.value }))} />
+                    </label>
+                    {([
+                      ['language', 'Resource language'], ['creator', 'Creator'], ['publisher', 'Publisher'],
+                      ['published_date', 'Published date'], ['duration', 'Duration'], ['thumbnail', 'Thumbnail URL'],
+                    ] as const).map(([field, label]) => (
+                      <label className="form-control" key={field}>
+                        <span className="mb-2 text-sm font-medium text-muted">{label}</span>
+                        <input className="input input-bordered" type={field === 'thumbnail' ? 'url' : 'text'} value={resourceForm[field]} onChange={(event) => setResourceForm((current) => ({ ...current, [field]: event.target.value }))} />
+                      </label>
+                    ))}
 
                     <div className="md:col-span-2">
                       <div className="mb-2 text-sm font-medium text-muted">

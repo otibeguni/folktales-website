@@ -12,33 +12,19 @@ const catalog = await getHomepageCatalog();
 const { config, tiles } = resolveHomepageTiles(homepageConfig, catalog);
 const recentTiles = getChronologicalBlogTiles(catalog, tiles);
 const isDev = import.meta.env.DEV;
-const chipColors = ['purple', 'yellow', 'blue', 'magenta'];
-const chipColorAt = (index: number) =>
-  chipColors[(index + Math.floor(index / chipColors.length)) % chipColors.length];
-const sectionDescriptions = [
-  'Folktales and legends to read',
-  'Shrines, customs, and local lore',
-  'Explore folklore in new ways',
-  'Artwork from the archive',
-  'Notes, research, and discoveries',
-  'Stories and collections in print',
-  'Original works and translations',
-  'People, places, and motifs',
-  'Otibeguni editions and projects',
-  'Learn about our work',
-];
-const sectionArt = [
-  'stories',
-  'mazar',
-  'experiences',
-  'illustrations',
-  'blog',
-  'books',
-  'source-texts',
-  'topics',
-  'publications',
-  'about',
-] as const;
+const sectionDetails: Record<string, { description: string; art: string; color: string }> = {
+  '/stories': { description: 'Folktales and legends to read', art: 'stories', color: 'purple' },
+  '/resources': { description: 'Performances, research, and more', art: 'blog', color: 'yellow' },
+  '/mazar-traditions': { description: 'Shrines, customs, and local lore', art: 'mazar', color: 'yellow' },
+  '/experiences': { description: 'Explore folklore in new ways', art: 'experiences', color: 'blue' },
+  '/vintage-illustrations': { description: 'Artwork from the archive', art: 'illustrations', color: 'magenta' },
+  '/books': { description: 'Stories and collections in print', art: 'books', color: 'blue' },
+  '/source-texts': { description: 'Original works and translations', art: 'source-texts', color: 'magenta' },
+  '/topics': { description: 'People, places, and motifs', art: 'topics', color: 'purple' },
+  '/publications': { description: 'Otibeguni editions and projects', art: 'publications', color: 'blue' },
+  '/about': { description: 'Learn about our work', art: 'about', color: 'magenta' },
+};
+const homeSections = siteNav.filter((item) => item.href !== '/');
 ---
 
 <Layout
@@ -56,18 +42,18 @@ const sectionArt = [
 
       <nav class="home-gallery__sections" aria-label="Explore site sections">
         {
-          siteNav.map((item, index) => (
+          homeSections.map((item, index) => (
             <a
               href={item.href}
-              class={`home-gallery__chip home-gallery__chip--${chipColorAt(index)}`}
+              class={`home-gallery__chip home-gallery__chip--${sectionDetails[item.href]?.color ?? 'purple'}`}
               style={`--chip-index:${Math.min(index, 9)}`}
             >
               <span class="home-gallery__chip-copy">
                 <span class="home-gallery__chip-title">{item.label}</span>
-                <span class="home-gallery__chip-description">{sectionDescriptions[index]}</span>
+                <span class="home-gallery__chip-description">{sectionDetails[item.href]?.description}</span>
               </span>
               <span class="home-gallery__chip-art" aria-hidden="true">
-                <img src={`/images/home-nav/${sectionArt[index]}-card.png`} alt="" loading="lazy" decoding="async" />
+                {sectionDetails[item.href] && <img src={`/images/home-nav/${sectionDetails[item.href].art}-card.png`} alt="" loading="lazy" decoding="async" />}
               </span>
             </a>
           ))

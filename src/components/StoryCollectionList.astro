@@ -35,7 +35,7 @@ const CollectionHeading = headingLevel === "h2" ? "h3" : "h4";
       <div class="space-y-10">
         {collections.map((collection) => (
           <div class="space-y-4">
-            <CollectionHeading class="text-lg font-semibold leading-snug md:text-xl">
+            <CollectionHeading class:list={["text-lg font-semibold leading-snug", headingLevel !== "h2" && "md:text-xl"]}>
               {collection.frontmatter.title}
             </CollectionHeading>
 
@@ -54,6 +54,7 @@ const CollectionHeading = headingLevel === "h2" ? "h3" : "h4";
                   coverImage={story.frontmatter.cover_image}
                   path={path}
                   headingLevel={headingLevel === "h2" ? "h4" : "h3"}
+                  compactTitle={headingLevel === "h2"}
                 />
               ))}
             </div>

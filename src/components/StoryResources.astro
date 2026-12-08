@@ -1,0 +1,56 @@
+---
+import ResourceTypeIcon from '@/components/ResourceTypeIcon.astro';
+import { groupStoryResources } from '@/utils/resource-presentation.mjs';
+
+interface Resource {
+  title: string;
+  url: string;
+  type: string;
+  medium?: string;
+  resource_type?: string;
+  description?: string;
+  language?: string;
+  creator?: string;
+  publisher?: string;
+  published_date?: string;
+  thumbnail?: string;
+  duration?: string;
+}
+interface Props { resources: Resource[]; isDev?: boolean; }
+const { resources, isDev = false } = Astro.props;
+const groups = groupStoryResources(resources);
+---
+<section class="mt-8" aria-labelledby="related-resources-heading">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <h2 id="related-resources-heading" class="text-2xl font-bold text-ink">Related Resources</h2>
+    <slot name="actions" />
+  </div>
+  {resources.length ? (
+    <div class="space-y-6">
+      {groups.map((group) => (
+        <div>
+          {group.title && <h3 class="mb-3 text-lg font-semibold text-ink">{group.title}</h3>}
+          <ul class="space-y-3">
+            {group.items.map((resource) => (
+              <li>
+                <a href={resource.url} target="_blank" rel="noopener noreferrer" class="flex gap-3 rounded-xl border border-base-300 p-3 no-underline transition hover:border-brand-blue hover:bg-base-200/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow sm:p-4">
+                  {resource.thumbnail ? (
+                    <img src={resource.thumbnail} alt="" loading="lazy" width="120" height="68" class="h-16 w-24 shrink-0 rounded-lg object-cover sm:h-[68px] sm:w-[120px]" onerror="this.hidden=true" />
+                  ) : (
+                    <span class="mt-0.5 shrink-0 text-muted"><ResourceTypeIcon type={resource.medium || resource.type} url={resource.url} /></span>
+                  )}
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-semibold leading-snug text-ink">{resource.title}</span>
+                    {resource.details.length > 0 && <span class="mt-1 block text-sm leading-5 text-muted">{resource.details.join(' · ')}</span>}
+                    {resource.description && <span lang="en" class="mt-2 block text-sm leading-6 text-muted">{resource.description}</span>}
+                    {(resource.creator || resource.publisher || resource.published_date) && <span class="mt-2 block text-xs leading-5 text-muted">{[resource.creator, resource.publisher, resource.published_date].filter(Boolean).join(' · ')}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ) : isDev && <p class="text-sm text-muted">No related resources yet.</p>}
+</section>
