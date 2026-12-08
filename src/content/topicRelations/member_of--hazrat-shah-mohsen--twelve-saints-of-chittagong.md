@@ -5,4 +5,4 @@ target_topic_slug: twelve-saints-of-chittagong
 type: member_of
 ---
 
-[Shah Mohsen’s shrine tradition](../mazarTraditions/hazrat-shah-mohsen.md) names this saint among the Twelve Saints associated with Chittagong.
+[Shah Mohsen’s shrine tradition](../topics/hazrat-shah-mohsen.md) names this saint among the Twelve Saints associated with Chittagong.

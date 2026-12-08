@@ -7,4 +7,4 @@ type: related_to
 
 According to shrine lore, the saint transforms the jinn who oppose him into turtles.
 
-Evidence: [hazrat bayazid bastami](../mazarTraditions/hazrat-bayazid-bastami.md).
+Evidence: [hazrat bayazid bastami](../topics/hazrat-bayazid-bastami.md).

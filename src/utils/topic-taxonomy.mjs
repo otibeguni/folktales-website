@@ -27,7 +27,7 @@ export const TOPIC_SUBTYPES_BY_CATEGORY = {
   Realm: ["Cosmological realm", "Other"],
   "Supernatural being": ["Spirit", "Animal-like being", "Other"],
   Deity: ["Folk deity", "Avatar"],
-  Person: ["Saint or mystic", "Prophet", "Other Religious Figure", "Ruler", "Author or collector", "Other"],
+  Person: ["Pir", "Saint or mystic", "Prophet", "Other Religious Figure", "Ruler", "Author or collector", "Other"],
   Group: ["Community", "Social group", "Named collective"],
   Work: ["Collection", "Puthi", "Epic", "Narrative poetry", "Scripture", "Other"],
   Tradition: ["Religion", "Ritual", "Devotional school", "Folk tradition"],

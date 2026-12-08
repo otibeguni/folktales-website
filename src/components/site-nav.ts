@@ -24,10 +24,6 @@ export const siteNav: SiteNavItem[] = [
     href: "/resources",
   },
   {
-    label: t("header.navMazarTraditions"),
-    href: localizePath("/mazar-traditions"),
-  },
-  {
     label: t("header.navExperiences"),
     href: localizePath("/experiences"),
   },

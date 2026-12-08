@@ -3,7 +3,6 @@ export type HomepageContentType =
   | "book"
   | "sourceText"
   | "topic"
-  | "mazarTradition"
   | "resource"
   | "storyCollection"
   | "publication"

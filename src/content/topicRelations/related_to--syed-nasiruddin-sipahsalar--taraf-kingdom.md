@@ -7,4 +7,4 @@ type: related_to
 
 The Murarband shrine tradition remembers Nasiruddin for the expedition against Taraf.
 
-Evidence: [syed nasiruddin sipahsalar](../mazarTraditions/syed-nasiruddin-sipahsalar.md).
+Evidence: [syed nasiruddin sipahsalar](../topics/syed-nasiruddin-sipahsalar.md).

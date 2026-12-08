@@ -2,14 +2,12 @@ import { getTopicDisplayLabels } from "@/utils/topic-labels";
 import {
   bookHasDetailPage,
   getAllBooks,
-  getAllMazarTraditions,
   getAllResources,
   getAllSourceTexts,
   getAllStoryCollections,
   getAllTopics,
   getBookCategoryLabel,
   getBookDetailPath,
-  getMazarTraditionPath,
   getResolvedStories,
   getSourceTextPath,
   getStoryRouteSlug,
@@ -34,7 +32,6 @@ export const HOMEPAGE_TYPE_LABELS: Record<HomepageContentType, string> = {
   book: "Book",
   sourceText: "Source text",
   topic: "Topic",
-  mazarTradition: "Mazar tradition",
   resource: "Resource",
   storyCollection: "Story collection",
   publication: "Publication",
@@ -96,7 +93,6 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
     books,
     sourceTexts,
     topics,
-    mazarTraditions,
     resources,
     storyCollections,
     blogPosts,
@@ -105,7 +101,6 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
     getAllBooks(),
     getAllSourceTexts(),
     getAllTopics(),
-    getAllMazarTraditions(),
     getAllResources(),
     getAllStoryCollections(),
     getBlogPosts(),
@@ -177,17 +172,6 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
       ),
       href: `/topics/${topic.slug}`,
       searchParts: [topic.slug, topic.data.item_bn, ...getTopicDisplayLabels(topic.data)],
-    }),
-  );
-
-  const mazarItems = mazarTraditions.map((tradition) =>
-    makeCatalogItem({
-      type: "mazarTradition",
-      source: { type: "mazarTradition", slug: tradition.slug },
-      title: tradition.data.title,
-      description: tradition.data.summary,
-      href: getMazarTraditionPath(tradition.slug),
-      searchParts: [tradition.slug],
     }),
   );
 
@@ -264,7 +248,6 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
     ...bookItems,
     ...sourceTextItems,
     ...topicItems,
-    ...mazarItems,
     ...resourceItems,
     ...collectionItems,
     ...publicationItems,

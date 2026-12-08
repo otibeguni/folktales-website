@@ -27,7 +27,6 @@ const TYPE_OPTIONS: Array<{ value: "all" | HomepageContentType; label: string }>
   { value: "book", label: "Books" },
   { value: "sourceText", label: "Source texts" },
   { value: "topic", label: "Topics" },
-  { value: "mazarTradition", label: "Mazar traditions" },
   { value: "resource", label: "Resources" },
   { value: "storyCollection", label: "Story collections" },
   { value: "publication", label: "Publications" },

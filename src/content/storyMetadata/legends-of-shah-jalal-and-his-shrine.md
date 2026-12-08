@@ -1,13 +1,12 @@
 ---
-category: "Bengal Legend"
+category: Bengal Legend
 topic_slugs:
-  - "shah-jalal"
-  - "sylhet-division"
-  - "conquest-of-sylhet"
-  - "gour-govinda"
-  - "nizamuddin-auliya"
-  - "mecca"
-  - "shah-jalal-dargah"
+  - shah-jalal
+  - sylhet-division
+  - conquest-of-sylhet
+  - gour-govinda
+  - nizamuddin-auliya
+  - mecca
 resource_slugs:
-  - "resource-3-hazrat-shahjalal-mazar"
+  - resource-3-hazrat-shahjalal-mazar
 ---

@@ -7,4 +7,4 @@ type: related_to
 
 The shrine tradition associates Shah Suleiman with the conquest of Taraf.
 
-Evidence: [hazrat shah suleiman baghdadi fateh ghazi](../mazarTraditions/hazrat-shah-suleiman-baghdadi-fateh-ghazi.md).
+Evidence: [hazrat shah suleiman baghdadi fateh ghazi](../topics/hazrat-shah-suleiman-baghdadi-fateh-ghazi.md).

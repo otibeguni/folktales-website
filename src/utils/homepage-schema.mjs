@@ -25,7 +25,6 @@ export const homepageSourceSchema = z.discriminatedUnion("type", [
   slugSource("book"),
   slugSource("sourceText"),
   slugSource("topic"),
-  slugSource("mazarTradition"),
   slugSource("resource"),
   slugSource("storyCollection"),
   slugSource("publication"),

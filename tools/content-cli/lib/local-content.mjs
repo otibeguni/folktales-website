@@ -68,6 +68,7 @@ export const ENTITY_DEFINITIONS = {
       { name: "subtype", required: false, type: "string" },
       { name: "being_kind", required: false, type: "string" },
       { name: "description", required: false, type: "string" },
+      { name: "related_topic_slugs", required: false, type: "array", defaultValue: [] },
       { name: "latitude", required: false, type: "number" },
       { name: "longitude", required: false, type: "number" },
     ],
@@ -1303,6 +1304,11 @@ export function validateContext(context, scope = "all") {
 
   if (selectedEntities.includes("topic")) {
     for (const topic of context.topics) {
+      for (const slug of topic.data.related_topic_slugs || []) {
+        if (!context.indexes.topicsBySlug.has(slug)) {
+          issues.push({ severity: "error", entity: "topic", slug: topic.slug, message: `Broken related_topic_slugs reference "${slug}"`, path: topic.relativePath });
+        }
+      }
       const message = validateTopicClassification(topic.data);
       if (message) {
         issues.push({ severity: "error", entity: "topic", slug: topic.slug, message, path: topic.relativePath });
@@ -1860,9 +1866,18 @@ export async function deleteEntry(rootDir, entityName, slug, options = {}) {
     books: [],
     resources: [],
     topicRelations: [],
+    topics: [],
   };
 
   if (entity === "topic") {
+    for (const topic of context.topics) {
+      if (!arrayify(topic.data.related_topic_slugs).includes(entry.slug)) continue;
+      removedReferences.topics.push({ slug: topic.slug, path: topic.relativePath });
+      if (!dryRun) {
+        const data = { ...topic.data, related_topic_slugs: stripArrayValue(topic.data.related_topic_slugs, entry.slug) };
+        await fs.writeFile(topic.path, serializeDocument(data, topic.body), "utf8");
+      }
+    }
     for (const metadata of context.storyMetadata) {
       if (!arrayify(metadata.data.topic_slugs).includes(entry.slug)) continue;
       removedReferences.storyMetadata.push({ slug: metadata.slug, path: metadata.relativePath });

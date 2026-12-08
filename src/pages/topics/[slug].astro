@@ -11,8 +11,7 @@ import {
   getAllTopics,
   getBookDetailPath,
   getBookCategoryLabel,
-  getMazarTraditionPath,
-  getResolvedMazarTraditions,
+  renderEntry,
   getResolvedStories,
   getStoryRouteSlug,
 } from "@/utils/content";
@@ -54,14 +53,14 @@ const books = (await getAllBooks())
 const resources = (await getAllResources())
   .filter((resource) => (resource.data.topic_slugs ?? []).includes(topic.slug))
   .map((resource) => ({ ...resource.data, slug: resource.slug }));
-const mazarTraditions = (await getResolvedMazarTraditions())
-  .filter(({ entry }) => (entry.data.topic_slugs ?? []).includes(topic.slug))
-  .map(({ entry }) => ({
-    name: entry.data.title,
-    subtitle: entry.data.summary,
-    url: getMazarTraditionPath(entry.slug),
-    isExternal: false,
-  }));
+const { Content } = await renderEntry(topic);
+const allTopics = await getAllTopics();
+const relatedTopics = allTopics
+  .filter((entry) => entry.slug !== topic.slug && (
+    topic.data.related_topic_slugs.includes(entry.slug) ||
+    entry.data.related_topic_slugs.includes(topic.slug)
+  ))
+  .map((entry) => ({ name: entry.data.item, url: `/topics/${entry.slug}` }));
 const currentUrl = Astro.url.href;
 const breadcrumbs = [
   { label: "Topics", href: "/topics" },
@@ -87,7 +86,10 @@ const breadcrumbs = [
       stories={stories}
       books={books}
       resources={resources}
-      mazarTraditions={mazarTraditions}
-    />
+      relatedTopics={relatedTopics}
+      hasBody={Boolean(topic.body?.trim())}
+    >
+      <Content />
+    </ArticleTopic>
   </div>
 </Layout>

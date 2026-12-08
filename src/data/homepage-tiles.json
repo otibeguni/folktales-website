@@ -18,7 +18,7 @@
     {
       "id": "mazarTradition-syed-yaqub-shah",
       "source": {
-        "type": "mazarTradition",
+        "type": "topic",
         "slug": "syed-yaqub-shah"
       },
       "titleOverride": "Mazar of Syed Yaqub Shah",

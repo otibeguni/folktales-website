@@ -34,6 +34,7 @@ const topics = defineCollection({
     subtype: z.string().optional(),
     being_kind: z.enum(SUPERNATURAL_BEING_KINDS).optional(),
     description: z.string().nullable().optional(),
+    related_topic_slugs: z.array(z.string()).default([]),
     latitude: z.number().optional(),
     longitude: z.number().optional(),
   }).superRefine((topic, context) => {
@@ -103,15 +104,6 @@ const storyCollections = defineCollection({
   }),
 });
 
-const mazarTraditions = defineCollection({
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    topic_slugs: z.array(z.string()).default([]),
-    resource_slugs: z.array(z.string()).default([]),
-  }),
-});
-
 export const collections = {
   stories,
   storyMetadata,
@@ -121,5 +113,4 @@ export const collections = {
   sourceTexts,
   resources,
   storyCollections,
-  mazarTraditions,
 };
