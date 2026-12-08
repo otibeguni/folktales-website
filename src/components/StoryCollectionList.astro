@@ -12,28 +12,32 @@ const {
   collections,
   path,
   title,
+  headingLevel = "h3",
 } = Astro.props as {
   collections: StoryCollectionSection[];
   path: string;
   title?: string;
+  headingLevel?: "h2" | "h3";
 };
+const Heading = headingLevel;
+const CollectionHeading = headingLevel === "h2" ? "h3" : "h4";
 ---
 
 {
   collections.length > 0 && (
     <section class="not-prose" data-pagefind-ignore="all">
       {title && (
-        <h3 class="mb-4 text-2xl font-bold">
+        <Heading class="mb-4 text-2xl font-bold">
           {title}
-        </h3>
+        </Heading>
       )}
 
       <div class="space-y-10">
         {collections.map((collection) => (
           <div class="space-y-4">
-            <h4 class="text-lg font-semibold leading-snug md:text-xl">
+            <CollectionHeading class="text-lg font-semibold leading-snug md:text-xl">
               {collection.frontmatter.title}
-            </h4>
+            </CollectionHeading>
 
             {
               collection.Content && (
@@ -49,6 +53,7 @@ const {
                   frontmatter={story.frontmatter}
                   coverImage={story.frontmatter.cover_image}
                   path={path}
+                  headingLevel={headingLevel === "h2" ? "h4" : "h3"}
                 />
               ))}
             </div>

@@ -1,5 +1,3 @@
-import dayjs from "dayjs";
-
 type BlogCardPost = {
   title: string;
   slug: string;
@@ -28,7 +26,7 @@ const BlogCard = ({
   return (
     <a
       href={`/${path}/${post.slug}`}
-      className="group flex items-center gap-4 py-6 no-underline transition duration-200 hover:bg-base-200/50 hover:no-underline sm:gap-6"
+      className="group flex items-start gap-4 py-6 no-underline transition duration-200 hover:bg-base-200/50 hover:no-underline sm:gap-6"
     >
       <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg sm:h-28 sm:w-28">
         {coverImage ? (
@@ -53,15 +51,9 @@ const BlogCard = ({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <time
-          dateTime={post.publishedAt}
-          className="block text-sm text-base-content/60"
-        >
-          {dayjs(post.publishedAt).format("MMM DD, YYYY")}
-        </time>
-        <h2 className="mt-2 text-xl font-semibold leading-tight text-base-content transition duration-200 group-hover:text-brand-blue sm:text-2xl">
+        <h3 className="text-lg font-semibold leading-tight text-base-content transition duration-200 group-hover:text-brand-blue">
           {post.title}
-        </h2>
+        </h3>
         {post.summary && (
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-base-content/70 sm:text-base">
             {post.summary}

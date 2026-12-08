@@ -4,10 +4,12 @@ const CardStory = ({
   frontmatter,
   coverImage = null,
   path,
+  headingLevel: Heading = "h3",
 }: {
   frontmatter: IStory;
   coverImage?: any;
   path: string;
+  headingLevel?: "h3" | "h4";
 }) => {
   const cover =
     coverImage ||
@@ -32,9 +34,9 @@ const CardStory = ({
         loading="lazy"
       />
       <div className="min-w-0 flex-1 self-center">
-        <h3 className="text-base-content line-clamp-2 text-base font-semibold leading-snug sm:text-lg md:text-xl">
+        <Heading className="text-base-content line-clamp-2 text-base font-semibold leading-snug sm:text-lg md:text-xl">
           {frontmatter.title}
-        </h3>
+        </Heading>
         <div className="mt-2 text-sm text-muted sm:text-base">
           {frontmatter.category || "Uncategorized"}
         </div>

@@ -170,7 +170,8 @@ const relatedTopics = (resolvedStory.data.topic_slugs ?? [])
     badges: getTopicDisplayLabels(topic.data),
     url: `/topics/${topic.slug}`,
     isExternal: false,
-  }));
+  }))
+  .sort((a, b) => a.topicCategory.localeCompare(b.topicCategory));
 
 const relatedResources = (resolvedStory.data.resource_slugs ?? [])
   .map((slug) => resourceBySlug.get(slug))
@@ -231,10 +232,11 @@ const availableResourceOptions = [...allResources]
   canonicalUrl={canonicalUrl}
   alternateLinks={alternateLinks}
   breadcrumbs={breadcrumbs}
+  fullBleed
 >
-  <main class="pb-8 pt-2 md:pb-12 md:pt-3">
-    <div class="w-full">
-      <article>
+  <main class="px-4 pb-8 pt-6 sm:px-6 md:pb-12 lg:px-6 lg:pt-8">
+    <div class="story-layout mx-auto w-full max-w-screen-2xl xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(18rem,27rem)] xl:items-start xl:gap-x-10">
+      <article class="min-w-0 xl:col-start-1 xl:row-start-1 xl:row-span-2 xl:grid xl:grid-rows-subgrid">
         <StoryHeader story={{ ...resolvedStory.data, slug: storyRouteSlug }}>
           <StoryMetadata
             slot="metadata"
@@ -260,12 +262,15 @@ const availableResourceOptions = [...allResources]
         <ArticleBody indexForSearch>
           <Content />
         </ArticleBody>
+      </article>
 
+      <aside class="story-related min-w-0 xl:col-start-2 xl:row-start-2" aria-label="Related content" data-pagefind-ignore="all">
         {
           (relatedTopics.length > 0 || isDev) && (
             <>
               <RelatedItemsList
                 title="Related Topics"
+                headingLevel="h2"
                 items={relatedTopics}
                 layout="topic-chips"
                 emptyMessage={isDev ? "No related topics yet." : undefined}
@@ -295,6 +300,7 @@ const availableResourceOptions = [...allResources]
             <>
               <RelatedItemsList
                 title="Related Resources"
+                headingLevel="h2"
                 items={relatedResources}
                 layout="resource-rows"
                 emptyMessage={isDev ? "No related resources yet." : undefined}
@@ -322,12 +328,11 @@ const availableResourceOptions = [...allResources]
         {
           relatedBlogPosts.length > 0 && (
             <>
-              <div class="divider mt-12" />
-              <section class="not-prose">
-                <h3 class="mb-4 text-2xl font-bold">
+              <section class="not-prose mt-8">
+                <h2 class="mb-4 text-2xl font-bold">
                   Related Blog Posts
-                </h3>
-                <div class="divide-y divide-base-300 border-y border-base-300">
+                </h2>
+                <div>
                   {relatedBlogPosts.map((post) => (
                     <BlogCard post={post} path="blog" />
                   ))}
@@ -343,13 +348,28 @@ const availableResourceOptions = [...allResources]
               <div class="divider mt-12" />
               <StoryCollectionList
                 title="Story Collections"
+                headingLevel="h2"
                 collections={storyCollections}
                 path="stories"
               />
             </>
           )
         }
-      </article>
+      </aside>
     </div>
   </main>
 </Layout>
+
+<style>
+  @media (min-width: 1280px) {
+    .story-layout::before {
+      content: "";
+      grid-area: 1 / 1 / 2 / 3;
+      align-self: end;
+      border-bottom: 1px solid var(--color-line);
+      pointer-events: none;
+    }
+    .story-layout :global(.story-header) { border-bottom: 0; }
+    .story-related :global(.grid) { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

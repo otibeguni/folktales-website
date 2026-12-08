@@ -16,12 +16,14 @@ interface Item {
 
 interface Props {
   title?: string;
+  headingLevel?: "h2" | "h3";
   items?: Item[];
   emptyMessage?: string;
   layout?: "cards" | "topic-chips" | "resource-rows" | "compact-rows" | "topic-descriptions";
 }
 
-const { title, items, emptyMessage, layout = "cards" } = Astro.props;
+const { title, items, emptyMessage, layout = "cards", headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
 const hasActions = Astro.slots.has("actions");
 const useTopicChips = layout === "topic-chips";
 const useResourceRows = layout === "resource-rows";
@@ -37,7 +39,7 @@ if ((!items || items.length === 0) && !title && !hasActions) {
   {
     (title || hasActions) && (
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        {title ? <h3 class="text-2xl font-bold text-ink">{title}</h3> : <div />}
+        {title ? <Heading class="text-2xl font-bold text-ink">{title}</Heading> : <div />}
         {hasActions && <slot name="actions" />}
       </div>
     )
