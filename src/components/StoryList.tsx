@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom';
 
 import type { IStory, IStoryList } from '@/types';
+import CollectionHighlights, { type CollectionHighlight } from '@/components/CollectionHighlights';
 import '@/styles/story-gallery.css';
 
 const VALID_LANGUAGES = new Set(['en', 'bn']);
@@ -88,11 +89,13 @@ const detailTransform = (tile: DOMRect, pane: DOMRect) => {
 
 const StoryList = ({
   stories,
+  collections,
   lang,
   labels,
   path,
 }: {
   stories: IStoryList[];
+  collections: CollectionHighlight[];
   lang: string;
   labels: { [key: string]: string };
   path: string;
@@ -301,6 +304,8 @@ const StoryList = ({
           <h1>Stories</h1>
         </div>
 
+        <CollectionHighlights collections={collections} itemName="story" />
+        <h2 className="collection-highlights__listing-heading">All stories</h2>
         <div className="story-gallery__controls">
           <div className={`story-gallery__search${searchOpen ? ' is-open' : ''}${searchQuery.trim() ? ' has-query' : ''}`}>
             <button

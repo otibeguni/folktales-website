@@ -5,6 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import {
   getStoryRouteSlug,
   getResolvedStories,
+  getAllStoryCollections,
 } from "@/utils/content";
 
 const storyEntries = await getResolvedStories();
@@ -12,6 +13,15 @@ const storyEntries = await getResolvedStories();
 const stories = storyEntries.map((story) => ({
   frontmatter: { ...story.data, slug: getStoryRouteSlug(story) },
 }));
+const storySlugs = new Set(storyEntries.filter((story) => story.data.language === "en").map(getStoryRouteSlug));
+const collections = (await getAllStoryCollections())
+  .map((collection) => ({
+    slug: collection.slug,
+    title: collection.data.title,
+    description: collection.data.description,
+    count: collection.data.stories.filter((slug) => storySlugs.has(slug)).length,
+  }))
+  .filter((collection) => collection.count > 0);
 ---
 
 <Layout
@@ -21,6 +31,7 @@ const stories = storyEntries.map((story) => ({
   <div data-pagefind-ignore>
     <StoryList
       stories={stories}
+      collections={collections}
       lang={currentLanguage}
       labels={{
         searchLabel: t("pages.stories.searchLabel"),

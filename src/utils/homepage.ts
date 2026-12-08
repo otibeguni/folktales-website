@@ -33,7 +33,7 @@ export const HOMEPAGE_TYPE_LABELS: Record<HomepageContentType, string> = {
   sourceText: "Source text",
   topic: "Topic",
   resource: "Resource",
-  storyCollection: "Story collection",
+  storyCollection: "Collection",
   publication: "Publication",
   blogPost: "Blog",
   illustration: "Illustration",
@@ -198,11 +198,11 @@ export async function getHomepageCatalog(): Promise<HomepageCatalogItem[]> {
       type: "storyCollection",
       source: { type: "storyCollection", slug: collection.slug },
       title: collection.data.title,
-      description: `${collection.data.stories.length} curated ${
-        collection.data.stories.length === 1 ? "story" : "stories"
+      description: `${collection.data.stories.length + collection.data.topics.length + collection.data.books.length + collection.data.source_texts.length} ${
+        collection.data.stories.length + collection.data.topics.length + collection.data.books.length + collection.data.source_texts.length === 1 ? "item" : "items"
       }`,
-      href: `/stories/collection/${collection.slug}`,
-      searchParts: [collection.slug, ...collection.data.stories],
+      href: `/collections/${collection.slug}`,
+      searchParts: [collection.slug, ...collection.data.stories, ...collection.data.topics, ...collection.data.books, ...collection.data.source_texts],
     }),
   );
 

@@ -109,6 +109,9 @@ export interface IStoryCollection {
   title: string;
   slug: string;
   stories: string[];
+  topics: string[];
+  books: string[];
+  source_texts: string[];
 }
 
 export interface IBlog {

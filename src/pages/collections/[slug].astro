@@ -1,0 +1,49 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import StoryCollectionList from "@/components/StoryCollectionList.astro";
+import TopicCard from "@/components/TopicCard";
+import "@/styles/topic-gallery.css";
+import { getAllStoryCollections, getAllTopics, getAllBooks, getAllSourceTexts, getResolvedStories, getStoryRouteSlug, renderEntry } from "@/utils/content";
+
+export async function getStaticPaths() {
+  return (await getAllStoryCollections()).map((collection) => ({ params: { slug: collection.slug }, props: { collection } }));
+}
+
+const { collection } = Astro.props;
+const { Content } = await renderEntry(collection);
+const [allStories, allTopics, allBooks, allSourceTexts] = await Promise.all([getResolvedStories(), getAllTopics(), getAllBooks(), getAllSourceTexts()]);
+const storyBySlug = new Map(allStories.filter((story) => story.data.language === "en").map((story) => [getStoryRouteSlug(story), story]));
+const stories = collection.data.stories.map((slug) => storyBySlug.get(slug)).filter(Boolean).map((story) => ({ frontmatter: { ...story.data, slug: getStoryRouteSlug(story) } }));
+const topicsBySlug = new Map(allTopics.map((topic) => [topic.slug, topic]));
+const topics = collection.data.topics.map((slug) => topicsBySlug.get(slug)).filter(Boolean);
+const groups = [
+  { title: "Books", slugs: collection.data.books, entries: allBooks, label: (entry) => entry.data.name, path: "/books/" },
+  { title: "Source texts", slugs: collection.data.source_texts, entries: allSourceTexts.filter((entry) => allBooks.some((book) => book.slug === entry.data.source_book_slug)), label: (entry) => entry.data.title, path: "/source-texts/" },
+].map((group) => ({ ...group, items: group.slugs.map((slug) => group.entries.find((entry) => entry.slug === slug)).filter(Boolean) }));
+---
+<Layout title={`${collection.data.title} - Collection | Otibeguni`} description={collection.data.description}>
+  <span class="sr-only" data-pagefind-body data-pagefind-meta="title">{collection.data.title}</span>
+  <div class="max-w-4xl space-y-10 py-8">
+    <StoryCollectionList collections={[{ frontmatter: { ...collection.data, slug: collection.slug }, stories, Content }]} path="stories" />
+    {topics.length > 0 && (
+      <section>
+        <h2 class="mb-4 text-xl font-semibold">Topics</h2>
+        <div class="topic-gallery topic-gallery--collection">
+          <div class="topic-gallery__list" aria-label="Topics">
+            {topics.map((topic) => <TopicCard topic={{ ...topic.data, slug: topic.slug }} category={topic.data.category} headingLevel="h3" />)}
+          </div>
+        </div>
+      </section>
+    )}
+    {groups.map((group) => group.items.length > 0 && (
+      <section>
+        <h2 class="mb-4 text-xl font-semibold">{group.title}</h2>
+        <ul class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {group.items.map((entry) => (
+            <li><a class="block rounded-2xl border border-base-300 bg-base-100 px-5 py-4 font-semibold hover:bg-base-200/60" href={`${group.path}${entry.slug}`}>{group.label(entry)}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>

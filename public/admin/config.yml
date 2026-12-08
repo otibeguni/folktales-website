@@ -25,7 +25,7 @@ media_library:
 
 collections:
   - name: "story_collection"
-    label: "Story Collections"
+    label: "Collections"
     folder: "src/content/storyCollections"
     slug: "{{slug}}"
     create: true
@@ -34,6 +34,29 @@ collections:
         name: "title"
         widget: "string"
         required: true
+      - label: "Topics"
+        name: "topics"
+        widget: "relation"
+        collection: "topics"
+        search_fields: ["item", "slug"]
+        value_field: "slug"
+        display_fields: ["item"]
+        multiple: true
+        required: false
+      - label: "Books"
+        name: "books"
+        widget: "relation"
+        collection: "books"
+        search_fields: ["name", "slug"]
+        value_field: "slug"
+        display_fields: ["name"]
+        multiple: true
+        required: false
+      - label: "Source text slugs"
+        name: "source_texts"
+        widget: "list"
+        required: false
+      - { label: "Summary", name: "description", widget: "text", required: false }
       - label: "Slug"
         name: "slug"
         widget: "string"
@@ -46,7 +69,7 @@ collections:
         value_field: "slug"
         display_fields: ["title"]
         multiple: true
-        required: true
+        required: false
       - label: "Body"
         name: "body"
         widget: "markdown"

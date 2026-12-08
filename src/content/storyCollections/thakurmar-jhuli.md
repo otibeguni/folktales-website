@@ -1,5 +1,6 @@
 ---
 title: Thakurmar Jhuli - ঠাকুরমার ঝুলি
+description: Bengali folk and fairy tales compiled by Dakshinaranjan Mitra Majumder.
 slug: thakurmar-jhuli
 stories:
   - dalim-kumar

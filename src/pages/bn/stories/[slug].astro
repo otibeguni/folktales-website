@@ -195,7 +195,7 @@ const storyCollections = getStoryCollectionsForStory(story, storyCollectionsBySt
         frontmatter: { ...entry.data, slug: getStoryRouteSlug(entry) },
       })),
   }))
-  .filter((collection) => collection.stories.length > 0);
+  .filter((collection) => collection.stories.length > 0 || collection.frontmatter.topics.length + collection.frontmatter.books.length + collection.frontmatter.source_texts.length > 0);
 const breadcrumbs = [
   { label: "Stories", href: "/bn/stories" },
   { label: story.data.title },
@@ -337,7 +337,7 @@ const availableResourceOptions = [...allResources]
             <>
               <div class="divider mt-12" />
               <StoryCollectionList
-                title="Story Collections"
+                title="Collections"
                 headingLevel="h2"
                 collections={storyCollections}
                 path="stories"

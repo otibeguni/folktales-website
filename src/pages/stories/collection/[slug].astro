@@ -1,51 +1,7 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import StoryCollectionList from "@/components/StoryCollectionList.astro";
-import {
-  getAllStoryCollections,
-  getResolvedStories,
-  getStoryRouteSlug,
-  renderEntry,
-} from "@/utils/content";
-
+import { getAllStoryCollections } from "@/utils/content";
 export async function getStaticPaths() {
-  const collections = await getAllStoryCollections();
-  return collections.map((collection) => ({
-    params: { slug: collection.slug },
-    props: { collection },
-  }));
+  return (await getAllStoryCollections()).map((collection) => ({ params: { slug: collection.slug } }));
 }
-
-const { collection } = Astro.props;
-const { Content } = await renderEntry(collection);
-const storyByRouteSlug = new Map(
-  (await getResolvedStories())
-    .filter((story) => story.data.language === "en")
-    .map((story) => [getStoryRouteSlug(story), story]),
-);
-const stories = (collection.data.stories ?? [])
-  .map((storySlug) => storyByRouteSlug.get(storySlug))
-  .filter(Boolean)
-  .map((story) => ({
-    frontmatter: { ...story.data, slug: getStoryRouteSlug(story) },
-  }));
+return Astro.redirect(`/collections/${Astro.params.slug}`, 301);
 ---
-
-<Layout
-  title={`${collection.data.title} - Story Collection | Otibeguni `}
-  breadcrumbs={[
-    { label: "Stories", href: "/stories" },
-    { label: collection.data.title },
-  ]}
->
-  <div class="max-w-4xl py-8">
-    <StoryCollectionList
-      collections={[{
-        frontmatter: { ...collection.data, slug: collection.slug },
-        stories,
-        Content,
-      }]}
-      path="stories"
-    />
-  </div>
-</Layout>

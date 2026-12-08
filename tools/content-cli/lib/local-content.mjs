@@ -145,15 +145,19 @@ export const ENTITY_DEFINITIONS = {
   },
   storyCollection: {
     canonical: "story-collection",
-    aliases: ["story-collection", "story-collections", "storyCollection", "storycollections"],
-    label: "Story Collection",
+    aliases: ["collection", "collections", "story-collection", "story-collections", "storyCollection", "storycollections"],
+    label: "Collection",
     collectionName: "storyCollections",
     pathParts: ["src", "content", "storyCollections"],
     requiresBody: true,
     fields: [
       { name: "title", required: true, type: "string" },
       { name: "slug", required: false, type: "string" },
+      { name: "description", required: false, type: "string" },
       { name: "stories", required: false, type: "array", defaultValue: [] },
+      { name: "topics", required: false, type: "array", defaultValue: [] },
+      { name: "books", required: false, type: "array", defaultValue: [] },
+      { name: "source_texts", required: false, type: "array", defaultValue: [] },
     ],
   },
 };
@@ -1288,6 +1292,25 @@ export function getRelatedEntries(context, entityName, slug, options = {}) {
         });
       }
     }
+    for (const [field, entity, index, labelField] of [
+      ["topics", "topic", context.indexes.topicsBySlug, "item"],
+      ["books", "book", context.indexes.booksBySlug, "name"],
+      ["source_texts", "source-text", context.indexes.sourceTextsBySlug, "title"],
+    ]) {
+      for (const slug of entry.data[field] || []) {
+        const member = index.get(slug);
+        if (member) outbound.push({ entity, slug: member.slug, label: member.data[labelField] });
+      }
+    }
+  }
+
+  const collectionField = { topic: "topics", book: "books", "source-text": "source_texts" }[entry.entity];
+  if (collectionField) {
+    for (const collection of context.storyCollections) {
+      if ((collection.data[collectionField] || []).includes(entry.slug)) {
+        inbound.push({ entity: "story-collection", slug: collection.slug, label: collection.data.title });
+      }
+    }
   }
 
   return {
@@ -1567,6 +1590,11 @@ export function validateContext(context, scope = "all") {
 
   if (selectedEntities.includes("story-collection")) {
     for (const collection of context.storyCollections) {
+      for (const [field, index] of [["topics", context.indexes.topicsBySlug], ["books", context.indexes.booksBySlug], ["source_texts", context.indexes.sourceTextsBySlug]]) {
+        for (const slug of collection.data[field] || []) {
+          if (!index.has(slug)) issues.push({ severity: "error", entity: "story-collection", slug: collection.slug, message: `Broken ${field} reference "${slug}"`, path: collection.relativePath });
+        }
+      }
       for (const storySlug of collection.data.stories || []) {
         const story = context.resolvedStories.find((candidate) => candidate.routeSlug === storySlug);
         if (!story) {
@@ -1867,9 +1895,18 @@ export async function deleteEntry(rootDir, entityName, slug, options = {}) {
     resources: [],
     topicRelations: [],
     topics: [],
+    collections: [],
   };
 
   if (entity === "topic") {
+    for (const collection of context.storyCollections) {
+      if (!arrayify(collection.data.topics).includes(entry.slug)) continue;
+      removedReferences.collections.push({ slug: collection.slug, path: collection.relativePath });
+      if (!dryRun) {
+        const data = { ...collection.data, topics: stripArrayValue(collection.data.topics, entry.slug) };
+        await fs.writeFile(collection.path, serializeDocument(data, collection.body), "utf8");
+      }
+    }
     for (const topic of context.topics) {
       if (!arrayify(topic.data.related_topic_slugs).includes(entry.slug)) continue;
       removedReferences.topics.push({ slug: topic.slug, path: topic.relativePath });

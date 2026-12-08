@@ -1,5 +1,6 @@
 ---
 title: Rangpur Geetika - রংপুর গীতিকা
+description: Folk songs and ballads rooted in the oral traditions of the Rangpur region.
 slug: rangpur-geetika
 stories:
   - the-girl-who-lived-inside-a-pineapple

@@ -36,7 +36,7 @@ const CollectionHeading = headingLevel === "h2" ? "h3" : "h4";
         {collections.map((collection) => (
           <div class="space-y-4">
             <CollectionHeading class:list={["text-lg font-semibold leading-snug", headingLevel !== "h2" && "md:text-xl"]}>
-              {collection.frontmatter.title}
+              <a href={`/collections/${collection.frontmatter.slug}`} class="hover:underline">{collection.frontmatter.title}</a>
             </CollectionHeading>
 
             {

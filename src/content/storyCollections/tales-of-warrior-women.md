@@ -1,5 +1,6 @@
 ---
 title: Tales of Warrior Women
+description: Stories of courage, strength, and defiance featuring powerful female protagonists.
 slug: tales-of-warrior-women
 stories:
   - jaigun-the-warrior-princess

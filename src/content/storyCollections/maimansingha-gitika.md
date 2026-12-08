@@ -1,5 +1,6 @@
 ---
 title: Maimansingha Gitika - মৈমনসিংহ গীতিকা
+description: Traditional ballads of love, struggle, and adventure from the Mymensingh region.
 slug: maimansingha-gitika
 stories:
   - the-tale-of-mohua

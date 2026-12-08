@@ -28,7 +28,7 @@ const TYPE_OPTIONS: Array<{ value: "all" | HomepageContentType; label: string }>
   { value: "sourceText", label: "Source texts" },
   { value: "topic", label: "Topics" },
   { value: "resource", label: "Resources" },
-  { value: "storyCollection", label: "Story collections" },
+  { value: "storyCollection", label: "Collections" },
   { value: "publication", label: "Publications" },
   { value: "blogPost", label: "Blog posts" },
   { value: "illustration", label: "Illustrations" },

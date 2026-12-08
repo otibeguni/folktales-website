@@ -2,12 +2,21 @@
 import { t } from "@/utils/site-text";
 import TopicList from "@/components/TopicList";
 import Layout from "@/layouts/Layout.astro";
-import { getAllTopics } from "@/utils/content";
+import { getAllTopics, getAllStoryCollections } from "@/utils/content";
 
 const topics = (await getAllTopics()).map((topic) => ({
   ...topic.data,
   slug: topic.slug,
 }));
+const topicSlugs = new Set(topics.map((topic) => topic.slug));
+const collections = (await getAllStoryCollections())
+  .map((collection) => ({
+    slug: collection.slug,
+    title: collection.data.title,
+    description: collection.data.description,
+    count: collection.data.topics.filter((slug) => topicSlugs.has(slug)).length,
+  }))
+  .filter((collection) => collection.count > 0);
 ---
 
 <Layout
@@ -18,6 +27,7 @@ const topics = (await getAllTopics()).map((topic) => ({
   <div data-pagefind-ignore>
     <TopicList
       topics={topics}
+      collections={collections}
       labels={{
         pageTitle: t("pages.topics.pageTitle"),
         searchLabel: t("pages.topics.searchLabel"),

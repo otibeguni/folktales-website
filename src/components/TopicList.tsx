@@ -1,28 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import type { WikidataItemAlt } from '@/types';
 import { getTopicCategory, getTopicSubtype } from '@/utils/topic-taxonomy.mjs';
-import { getTopicCategoryIcon } from '@/utils/topic-icons.mjs';
+import TopicCard from '@/components/TopicCard';
+import CollectionHighlights, { type CollectionHighlight } from '@/components/CollectionHighlights';
 import '@/styles/topic-gallery.css';
 
 const PAGE_SIZE = 42;
-const CATEGORY_ACCENTS: Record<string, string> = {
-  Landscape: 'blue',
-  Settlement: 'yellow',
-  Region: 'purple',
-  Polity: 'magenta',
-  Site: 'yellow',
-  Realm: 'purple',
-  Deity: 'yellow',
-  Person: 'magenta',
-  Group: 'blue',
-  'Supernatural being': 'purple',
-  Work: 'blue',
-  Tradition: 'magenta',
-  Event: 'yellow',
-  Object: 'blue',
-};
 type Panel = 'category' | 'subtype' | null;
 type ClassifiedTopic = { topic: WikidataItemAlt; category: string; subtype: string };
 type ViewTransitionDocument = Document & {
@@ -41,8 +26,9 @@ const updateGalleryWithMotion = (update: () => void): Promise<void> => {
     document.documentElement.classList.remove('topic-gallery-transition'));
 };
 
-const TopicList = ({ topics, labels }: {
+const TopicList = ({ topics, collections, labels }: {
   topics: WikidataItemAlt[];
+  collections: CollectionHighlight[];
   labels: {
     pageTitle: string;
     searchLabel: string;
@@ -155,6 +141,8 @@ const TopicList = ({ topics, labels }: {
         <div className="topic-gallery__heading-row">
           <h1>{labels.pageTitle}</h1>
         </div>
+        <CollectionHighlights collections={collections} itemName="topic" />
+        <h2 className="collection-highlights__listing-heading">All topics</h2>
         <div className="topic-gallery__controls">
           <div className={`topic-gallery__search${searchOpen ? ' is-open' : ''}${searchQuery ? ' has-query' : ''}`}>
             <button type="button" className="topic-gallery__search-trigger"
@@ -237,22 +225,7 @@ const TopicList = ({ topics, labels }: {
         <div className="topic-gallery__field">
           <div className="topic-gallery__list" aria-label="Topics">
             {visibleTopics.map(({ topic, category }) => (
-              <a key={topic.slug} href={'/topics/' + topic.slug}
-                className="topic-gallery__item"
-                style={{ viewTransitionName: 'topic-' + topic.slug.replace(/[^a-z0-9-]/gi, '-') } as CSSProperties}>
-                <span className={'topic-gallery__item-icon topic-gallery__item-icon--' +
-                  (CATEGORY_ACCENTS[category] ?? 'purple')} title={category} aria-hidden="true">
-                  {getTopicCategoryIcon(category) && (
-                    <iconify-icon icon={getTopicCategoryIcon(category)} width="30" height="30" aria-hidden="true"></iconify-icon>
-                  )}
-                </span>
-                <span className="topic-gallery__item-copy">
-                  <h2 className="topic-gallery__item-title">{topic.item}</h2>
-                  <span className="topic-gallery__item-subtitle">
-                    {topic.description?.trim() || topic.item_bn || ''}
-                  </span>
-                </span>
-              </a>
+              <TopicCard key={topic.slug} topic={topic} category={category} transition />
             ))}
           </div>
         </div>

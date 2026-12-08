@@ -439,6 +439,27 @@ test("story collection get and search include body and stories", async () => {
   assert.equal(results[0].slug, "featured");
 });
 
+test("collections support and validate mixed members and topic removal", async () => {
+  const rootDir = await makeFixture();
+  const update = await runCli(rootDir, ["update", "collection", "featured", "--add", "topics=forest-topic", "--add", "books=moon-book", "--add", "source_texts=forest-song", "--json"]);
+  assert.equal(update.code, 0, update.stderr);
+  const related = await runCli(rootDir, ["related", "collection", "featured", "--json"]);
+  assert.equal(related.code, 0, related.stderr);
+  const record = JSON.parse(related.stdout);
+  for (const entity of ["story", "topic", "book", "source-text"]) assert.ok(record.outbound.some((item) => item.entity === entity));
+  const validate = await runCli(rootDir, ["validate", "collection", "--json"]);
+  assert.equal(validate.code, 0, validate.stdout);
+  const deleted = await runCli(rootDir, ["delete", "topic", "forest-topic", "--yes", "--json"]);
+  assert.equal(deleted.code, 0, deleted.stderr);
+  const file = await fs.readFile(path.join(rootDir, "src/content/storyCollections/featured.md"), "utf8");
+  assert.doesNotMatch(file, /forest-topic/);
+  const broken = await runCli(rootDir, ["update", "collection", "featured", "--add", "books=missing-book", "--json"]);
+  assert.equal(broken.code, 0, broken.stderr);
+  const invalid = await runCli(rootDir, ["validate", "collection", "--json"]);
+  assert.equal(invalid.code, 1);
+  assert.match(invalid.stdout, /Broken books reference/);
+});
+
 test("source text entity supports list, get, search, and related links", async () => {
   const rootDir = await makeFixture();
 

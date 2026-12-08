@@ -175,6 +175,9 @@
 
 .topic-gallery__field { background: #000; }
 
+.topic-gallery--collection { min-height: 0; }
+.topic-gallery--collection .topic-gallery__list { margin-inline: 0; }
+
 .topic-gallery__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

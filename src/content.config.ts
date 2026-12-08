@@ -100,7 +100,11 @@ const resources = defineCollection({
 const storyCollections = defineCollection({
   schema: z.object({
     title: z.string(),
+    description: z.string().optional(),
     stories: z.array(z.string()).default([]),
+    topics: z.array(z.string()).default([]),
+    books: z.array(z.string()).default([]),
+    source_texts: z.array(z.string()).default([]),
   }),
 });
 

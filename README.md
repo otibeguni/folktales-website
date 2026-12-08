@@ -51,6 +51,10 @@ To run the Decap server on localhost, use the following command:
 npm run decap
 ```
 
+## Collections
+
+Collections are Markdown files in `src/content/storyCollections`. Each has a required `title`, an optional Markdown description, and any combination of four lists of slugs: `stories`, `topics`, `books`, and `source_texts`. Stories use their English route slug; the other lists use the corresponding content entry's slug. Lists may be omitted or empty, and their order is preserved within each type. Collection pages group members by type at `/collections/<slug>`; older `/stories/collection/<slug>` links redirect there. The content CLI accepts `collection` as an alias for `story-collection` and validates member references.
+
 ## Comic Authoring Workflow
 
 To prepare a comic PDF into committed page images plus a JSON manifest:

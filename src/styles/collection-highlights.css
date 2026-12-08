@@ -1,0 +1,11 @@
+.collection-highlights { margin: 20px 0 22px; }
+.collection-highlights h2, .collection-highlights__listing-heading { margin: 0 0 12px; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.collection-highlights__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 260px)); gap: 8px; }
+.collection-highlights__item { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-width: 0; padding: 10px 12px; border: 1px solid #49354f; border-radius: 10px; background: #100a15; color: #f7f2fa; text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease; }
+.collection-highlights__item:hover, .collection-highlights__item:focus-visible { border-color: var(--color-brand-blue); background: #1b1022; }
+.collection-highlights__item:focus-visible { outline: 3px solid var(--color-brand-yellow); outline-offset: -3px; }
+.collection-highlights__title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.collection-highlights__count { color: #d0bed7; font-size: 12px; }
+@media (max-width: 500px) {
+  .collection-highlights__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
