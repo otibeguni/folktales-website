@@ -20,6 +20,10 @@ export const siteNav: SiteNavItem[] = [
     href: localizePath("/stories"),
   },
   {
+    label: "Mythical Creatures",
+    href: "/mythical-creatures",
+  },
+  {
     label: t("header.navResources"),
     href: "/resources",
   },

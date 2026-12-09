@@ -34,6 +34,7 @@ export interface WikidataItem {
   description?: string | null;
   wikidata_id?: string;
   item_bn?: string;
+  cover_image?: string;
   latitude?: number;
   longitude?: number;
 }

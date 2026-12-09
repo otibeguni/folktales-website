@@ -1,0 +1,72 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getAllTopics } from '@/utils/content';
+
+// This collection is deliberately curated, rather than derived from topic category.
+const selection = [
+  { slug: 'shakchunni', summary: 'A ghost of a married woman, known in Bengali tales by her conch bangles and red-bordered sari.' },
+  { slug: 'mecho-bhoot', summary: 'A fish-loving ghost that lingers near ponds and follows fishermen.' },
+  { slug: 'besho-bhoot', summary: 'A bamboo-grove ghost said to trouble travellers along village paths.' },
+  { slug: 'gechobhoot', summary: 'A tree-dwelling ghost that hangs from branches and startles passersby.' },
+  { slug: 'jinn', summary: 'A powerful, often unseen being that can take many forms in Bengali Muslim folklore.' },
+  { slug: 'pari', summary: 'A supernatural being whose beauty and mystery inspire both wonder and fear in folktales.' },
+  { slug: 'rakkhoshi', summary: 'A female rakshasa who appears in Bengali folktales, sometimes as a fearsome queen.' },
+];
+const topics = new Map((await getAllTopics()).map((topic) => [topic.slug, topic]));
+const creatures = selection.map((entry) => {
+  const topic = topics.get(entry.slug);
+  if (!topic) throw new Error(`Mythical creature topic not found: ${entry.slug}`);
+  return { ...entry, topic };
+});
+---
+
+<Layout title="Mythical Creatures | Otibeguni" description="Meet mythical creatures from Bengali folklore.">
+  <div class="creatures">
+    <header class="creatures__intro">
+      <h1>Mythical Creatures</h1>
+      <p>Meet extraordinary beings from Bengali folklore, from familiar spirits to figures of legend.</p>
+    </header>
+    <div class="creatures__grid">
+      {creatures.map(({ topic, summary }) => (
+        <article class="creature">
+          <a class="creature__link" href={`/topics/${topic.slug}/`}>
+            {topic.data.cover_image ? (
+              <img class="creature__image" src={topic.data.cover_image} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <span class="creature__placeholder">Illustration coming soon</span>
+            )}
+            <h2>{topic.data.item}</h2>
+          </a>
+          {topic.data.item_bn && <p class="creature__bengali" lang="bn">{topic.data.item_bn}</p>}
+          <p class="creature__summary">{summary}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+  <a class="creatures__book-cta" href="/publications/otiprakrito/">
+    <span class="creatures__book-image"><img src="https://imagedelivery.net/IEMzXmjRvW0g933AN5ejrA/wwwnotionso-image-prod-files-secures3us-west-2amazonawscom-78db12f1-c691-45de-b1e3-0703df5f72a6-5554bf7c-7b19-4141-9fb9-b8ff93508371-img_4060jpeg/format=auto,w=320" alt="" /></span>
+    <span>Buy Otiprakrito</span>
+  </a>
+</Layout>
+
+<style>
+  .creatures__intro { max-width: 46rem; margin-bottom: 2.5rem; }
+  .creatures__intro h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; font-weight: 700; }
+  .creatures__intro p { margin-top: 1rem; color: #d0bed7; font-size: 1.1rem; line-height: 1.6; }
+  .creatures__book-cta { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; display: inline-flex; flex-direction: column; align-items: center; gap: .4rem; padding: .4rem .55rem .6rem; font-size: .85rem; border-radius: .75rem; background: #7811a7; color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 16px #0009; }
+  .creatures__book-image { display: block; width: 88px; height: 88px; overflow: hidden; border-radius: .35rem; }
+  .creatures__book-cta img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.55); }
+  .creatures__book-cta:hover { background: #5d0d80; }
+  .creatures__book-cta:focus-visible { outline: 3px solid #ffe306; outline-offset: 3px; }
+  .creatures__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.5rem; }
+  .creature__link { display: block; color: #f7f2fa; text-decoration: none; }
+  .creature__image, .creature__placeholder { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; background: #1b1022; }
+  .creature__placeholder { display: grid; place-items: center; color: #d0bed7; font-size: .9rem; }
+  .creature__link h2 { margin-top: 1rem; font-size: 1.35rem; line-height: 1.25; font-weight: 700; }
+  .creature__link:hover h2 { color: #01abf2; }
+  .creature__link:focus-visible { outline: 3px solid #ffe306; outline-offset: 4px; border-radius: .75rem; }
+  .creature__bengali { margin-top: .2rem; color: #d0bed7; font-size: 1.05rem; }
+  .creature__summary { margin-top: .55rem; color: #d0bed7; line-height: 1.55; }
+  @media (max-width: 760px) { .creatures__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } }
+  @media (max-width: 420px) { .creatures__grid { grid-template-columns: 1fr; } }
+</style>

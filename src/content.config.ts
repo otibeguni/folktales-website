@@ -28,6 +28,7 @@ const topics = defineCollection({
   schema: z.object({
     item: z.string(),
     item_bn: z.string().optional(),
+    cover_image: z.string().url().optional(),
     wikidata_id: z.string().optional(),
     category: z.enum(TOPIC_CATEGORIES),
     types: z.never().optional(),
