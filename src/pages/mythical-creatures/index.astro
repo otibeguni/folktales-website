@@ -4,12 +4,17 @@ import { getAllTopics } from '@/utils/content';
 
 // This collection is deliberately curated, rather than derived from topic category.
 const selection = [
+  { slug: 'mamdo-bhoot', summary: 'A floating ghost said to haunt graveyards and frighten passersby.' },
+  { slug: 'shikol-buri', summary: 'A water spirit whose long hair can entangle those who venture near.' },
+  { slug: 'nishi', summary: 'A night spirit that calls in a familiar voice and leads people away.' },
+  { slug: 'petni', summary: 'A female ghost whose unfulfilled wishes linger after death.' },
   { slug: 'shakchunni', summary: 'A ghost of a married woman, known in Bengali tales by her conch bangles and red-bordered sari.' },
   { slug: 'mecho-bhoot', summary: 'A fish-loving ghost that lingers near ponds and follows fishermen.' },
   { slug: 'besho-bhoot', summary: 'A bamboo-grove ghost said to trouble travellers along village paths.' },
   { slug: 'gechobhoot', summary: 'A tree-dwelling ghost that hangs from branches and startles passersby.' },
   { slug: 'jinn', summary: 'A powerful, often unseen being that can take many forms in Bengali Muslim folklore.' },
   { slug: 'pari', summary: 'A supernatural being whose beauty and mystery inspire both wonder and fear in folktales.' },
+  { slug: 'brahmadaitya', summary: 'A Brahmin spirit said to dwell in trees, sometimes helping those who seek its aid.' },
   { slug: 'rakkhoshi', summary: 'A female rakshasa who appears in Bengali folktales, sometimes as a fearsome queen.' },
 ];
 const topics = new Map((await getAllTopics()).map((topic) => [topic.slug, topic]));
