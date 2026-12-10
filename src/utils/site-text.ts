@@ -7,14 +7,15 @@ const translations = {
   header: {
     navHome: "Home",
     navStories: "Stories",
-    navResources: "Resources",
+    navResources: "Film, Sound and Print",
     navMazarTraditions: "Mazar Traditions",
     navExperiences: "Experiences",
     navVintageIllustrations: "Vintage Illustrations",
     navBlog: "Blog",
+    navLibrary: "Library",
     navBooks: "Books",
     navSourceTexts: "Source Texts",
-    navPublish: "Publications",
+    navPublish: "Otibeguni Books",
     navAbout: "About Us",
   },
   footer: {

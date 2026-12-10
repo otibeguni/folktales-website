@@ -1,5 +1,6 @@
 const types = {
   screen_adaptation: ['Screen adaptation', 'Performances & adaptations'],
+  interactive_tool: ['Maps & Interactive Tools', 'Maps & Interactive Tools'],
   stage_performance: ['Stage performance', 'Performances & adaptations'],
   traditional_recital: ['Traditional recital', 'Performances & adaptations'],
   oral_storytelling: ['Oral storytelling', 'Performances & adaptations'],
@@ -15,8 +16,17 @@ const types = {
 };
 export const RESOURCE_CONTENT_TYPES = Object.entries(types).map(([value, [label]]) => ({ value, label }));
 
-const groupOrder = ['Performances & adaptations', 'Story summaries', 'Places & living traditions', 'Reading & perspectives', 'More resources'];
+const groupOrder = ['Performances & adaptations', 'Story summaries', 'Places & living traditions', 'Maps & Interactive Tools', 'Reading & perspectives', 'More resources'];
 const mediumLabels = { video: 'Video', audio: 'Audio', article: 'Article', pdf: 'PDF', website: 'Website' };
+
+export function getArchiveResourceLink(url, site) {
+  const destination = new URL(url);
+  const internal = site && destination.origin === site.origin && !destination.pathname.startsWith('//');
+  return {
+    href: internal ? destination.pathname + destination.search + destination.hash : url,
+    external: !internal,
+  };
+}
 
 export function presentResource(data) {
   const type = types[data.resource_type];

@@ -46,7 +46,11 @@
 
 .home-gallery__chip {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  --chip-art-tone: invert(0);
+  --chip-art-blend: multiply;
   min-width: 0;
   min-height: 186px;
   padding: 16px;
@@ -76,18 +80,25 @@
 }
 
 .home-gallery__chip-art {
-  position: absolute;
-  right: 6px;
-  bottom: 2px;
-  width: min(82%, 198px);
+  align-self: flex-end;
+  width: min(88%, 198px);
   aspect-ratio: 2 / 1;
-  opacity: .85;
+  margin: auto -6px -6px 0;
+  mix-blend-mode: var(--chip-art-blend);
+  --chip-art-source: grayscale(1);
   pointer-events: none;
   transform-origin: 75% 80%;
   transition: transform 360ms cubic-bezier(.16, 1, .3, 1), opacity 360ms ease;
 }
 
+/* Render the baked-in image background as white (or black for screen blending). */
+.home-gallery__chip-art--light-ink { --chip-art-source: grayscale(1) invert(1) contrast(3); }
+.home-gallery__chip-art--yellow-ink { --chip-art-source: grayscale(1) brightness(.8) contrast(5); }
+.home-gallery__chip-art--blue-ink { --chip-art-source: grayscale(1) brightness(1.4) contrast(5); }
+.home-gallery__chip-art--pink-ink { --chip-art-source: grayscale(1) brightness(2) contrast(5); }
+
 .home-gallery__chip-art img {
+  filter: var(--chip-art-source) var(--chip-art-tone);
   display: block;
   width: 100%;
   height: 100%;
@@ -97,8 +108,7 @@
 
 .home-gallery__chip:hover .home-gallery__chip-art,
 .home-gallery__chip:focus-visible .home-gallery__chip-art {
-  opacity: 1;
-  transform: translateY(-4px) rotate(-1deg);
+  transform: translateY(-2px) rotate(-1deg);
 }
 
 .home-gallery__chip-title {
@@ -119,13 +129,16 @@
   line-height: 1.3;
 }
 
-.home-gallery__chip--purple { --chip-bg: var(--color-brand-purple); --chip-ink: #fff; --chip-muted: rgb(255 255 255 / 0.88); }
+.home-gallery__chip--purple {
+  --chip-bg: var(--color-brand-purple);
+  --chip-ink: #fff;
+  --chip-muted: rgb(255 255 255 / 0.88);
+  --chip-art-tone: invert(1);
+  --chip-art-blend: screen;
+}
 .home-gallery__chip--yellow { --chip-bg: var(--color-brand-yellow); --chip-ink: #1b1400; --chip-muted: rgb(27 20 0 / 0.8); }
-.home-gallery__chip--blue { --chip-bg: var(--color-brand-blue); --chip-ink: #fff; --chip-muted: #fff; }
-.home-gallery__chip--magenta { --chip-bg: var(--color-brand-magenta); --chip-ink: #fff; --chip-muted: #fff; }
-
-.home-gallery__chip--blue,
-.home-gallery__chip--magenta { text-shadow: 0 1px 2px rgb(0 0 0 / 0.45); }
+.home-gallery__chip--blue { --chip-bg: var(--color-brand-blue); --chip-ink: #1b1400; --chip-muted: rgb(27 20 0 / 0.85); }
+.home-gallery__chip--magenta { --chip-bg: var(--color-brand-magenta); --chip-ink: #1b1400; --chip-muted: rgb(27 20 0 / 0.85); }
 
 .home-gallery__chip:focus-visible {
   outline: 3px solid var(--color-brand-yellow);
@@ -174,7 +187,7 @@
   .home-gallery__chip { min-height: 176px; padding: 13px; }
   .home-gallery__chip-title { font-size: 1rem; }
   .home-gallery__chip-description { font-size: 0.77rem; }
-  .home-gallery__chip-art { right: 2px; bottom: 2px; width: min(88%, 166px); }
+  .home-gallery__chip-art { width: min(88%, 166px); }
 
 }
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupArchiveResources, groupStoryResources, presentResource } from './resource-presentation.mjs';
+import { getArchiveResourceLink, groupArchiveResources, groupStoryResources, presentResource } from './resource-presentation.mjs';
 
 test('small collections show headings and retain unclassified resources', () => {
   const legacy = { title: 'Old link', type: 'website' };
@@ -54,4 +54,20 @@ test('films, TV series and film listings share one screen adaptation category', 
   assert.deepEqual(groups[0].items, filmsAndTv);
   assert.deepEqual(presentResource(filmsAndTv[1]).details, ['Screen adaptation', 'Video']);
   assert.deepEqual(presentResource(filmsAndTv[2]).details, ['Screen adaptation', 'Website']);
+});
+
+test('interactive tools have their own category and website label', () => {
+  const atlas = { title: 'Folklore Atlas', resource_type: 'interactive_tool', medium: 'website' };
+  assert.equal(groupArchiveResources([atlas])[0].title, 'Maps & Interactive Tools');
+  assert.deepEqual(presentResource(atlas).details, ['Maps & Interactive Tools', 'Website']);
+});
+
+test('archive links keep site navigation local and external pages in a new tab', () => {
+  const site = new URL('https://otibeguni.com');
+  assert.deepEqual(getArchiveResourceLink('https://otibeguni.com/experiences/folklore-atlas/?q=river#map', site),
+    { href: '/experiences/folklore-atlas/?q=river#map', external: false });
+  assert.deepEqual(getArchiveResourceLink('https://youtube.com/watch?v=film', site),
+    { href: 'https://youtube.com/watch?v=film', external: true });
+  assert.deepEqual(getArchiveResourceLink('https://otibeguni.com//example.com/', site),
+    { href: 'https://otibeguni.com//example.com/', external: true });
 });

@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { groupArchiveResources, RESOURCE_CONTENT_TYPES } from '@/utils/resource-presentation.mjs';
 import '@/styles/topic-gallery.css';
 import '@/styles/resource-archive.css';
+import { t } from '@/utils/site-text';
 
 type Resource = {
-  slug: string; title: string; url: string; type?: string; medium?: string;
+  slug: string; title: string; link: { href: string; external: boolean }; type?: string; medium?: string;
   resource_type?: string; description?: string; language?: string; creator?: string;
   publisher?: string; published_date?: string; thumbnail?: string; duration?: string;
   typeLabel?: string; details: string[]; stories: { title: string; url: string }[];
@@ -58,7 +59,7 @@ export default function ResourceArchive({ resources }: { resources: Resource[] }
     const Heading = grouped ? 'h3' : 'h2';
     return (
       <article className="resource-archive__item" key={item.slug}>
-        <a href={item.url} target="_blank" rel="noopener noreferrer" className="resource-archive__resource-link">
+        <a href={item.link.href} target={item.link.external ? "_blank" : undefined} rel={item.link.external ? "noopener noreferrer" : undefined} className="resource-archive__resource-link">
           {item.thumbnail ? <img className="resource-archive__thumbnail" src={item.thumbnail} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} /> : null}
           <div className="resource-archive__copy">
             <Heading className="resource-archive__title">{item.title}</Heading>
@@ -74,8 +75,8 @@ export default function ResourceArchive({ resources }: { resources: Resource[] }
   return (
     <section className="resource-archive" aria-labelledby="resource-archive-title">
       <header className="resource-archive__header">
-        <h1 id="resource-archive-title">Resources</h1>
-        <p>Explore folklore through stage performances, films and TV series, recordings, research and living traditions.</p>
+        <h1 id="resource-archive-title">{t("header.navResources")}</h1>
+        <p>Explore folklore through stage performances, films and TV series, recordings, interactive maps, research and living traditions.</p>
       </header>
       <div ref={controlsRef} className="resource-archive__filter-area" role="search" aria-label="Find resources" onKeyDown={(event) => {
         if (event.key === 'Escape' && activePanel) {
