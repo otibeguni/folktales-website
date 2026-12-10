@@ -1,4 +1,6 @@
 ---
+import { FOLKLORE_ENCYCLOPEDIA_PATH } from "@/components/site-nav";
+import { t } from "@/utils/site-text";
 import ArticleTopic from "@/components/ArticleTopic.astro";
 import { TOPIC_REDIRECTS } from "@/utils/topic-redirects.mjs";
 import Layout from "@/layouts/Layout.astro";
@@ -63,7 +65,7 @@ const relatedTopics = allTopics
   .map((entry) => ({ name: entry.data.item, url: `/topics/${entry.slug}` }));
 const currentUrl = Astro.url.href;
 const breadcrumbs = [
-  { label: "Topics", href: "/topics" },
+  { label: t("pages.topics.pageTitle"), href: FOLKLORE_ENCYCLOPEDIA_PATH },
   { label: topic.data.item },
 ];
 ---

@@ -12,7 +12,6 @@ const translations = {
     navExperiences: "Experiences",
     navVintageIllustrations: "Vintage Illustrations",
     navBlog: "Blog",
-    navTopics: "Topics",
     navBooks: "Books",
     navSourceTexts: "Source Texts",
     navPublish: "Publications",
@@ -54,7 +53,7 @@ const translations = {
       pageLabel: "Page",
     },
     topics: {
-      pageTitle: "Topics",
+      pageTitle: "Folklore Encyclopedia",
       pageDescription:
         "Browse the people, places, supernatural beings, works, and ideas that shape Bengali and indigenous folklore.",
       browseLabel: "Browse Collection",

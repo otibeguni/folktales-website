@@ -1,0 +1,3 @@
+# Redirect the listing only. Individual /topics/<slug>/ URLs stay unchanged.
+/topics /folklore-encyclopedia/ 301
+/topics/ /folklore-encyclopedia/ 301
