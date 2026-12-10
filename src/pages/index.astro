@@ -6,20 +6,21 @@ import homepageConfig from '@/data/homepage-tiles.json';
 import { getHomepageCatalog, resolveHomepageTiles } from '@/utils/homepage';
 import { getChronologicalBlogTiles } from '@/utils/homepage-feed';
 import { FOLKLORE_ENCYCLOPEDIA_PATH, LIBRARY_DESCRIPTION, LIBRARY_PATH, siteNav } from '@/components/site-nav';
+import { getHomeNavCardColor } from '@/utils/home-nav-cards.mjs';
 import '@/styles/homepage-gallery.css';
 
 const catalog = await getHomepageCatalog();
 const { config, tiles } = resolveHomepageTiles(homepageConfig, catalog);
 const recentTiles = getChronologicalBlogTiles(catalog, tiles);
 const isDev = import.meta.env.DEV;
-const sectionDetails: Record<string, { description: string; art: string; color: string }> = {
-  '/stories': { description: 'Folktales and legends to read', art: 'stories', color: 'purple' },
-  '/resources': { description: 'Screen adaptations, performances, and interactive maps', art: 'blog', color: 'yellow' },
-  [LIBRARY_PATH]: { description: LIBRARY_DESCRIPTION, art: 'books', color: 'blue' },
-  '/mythical-creatures': { description: 'Beings from folklore and legend', art: 'mythical-creatures', color: 'purple' },
-  [FOLKLORE_ENCYCLOPEDIA_PATH]: { description: 'People, places, and motifs', art: 'topics', color: 'purple' },
-  '/publications': { description: 'Books and comics we publish', art: 'publications', color: 'blue' },
-  '/about': { description: 'Learn about our work', art: 'about', color: 'magenta' },
+const sectionDetails: Record<string, { description: string; art: string; ink: 'light' | 'yellow' | 'blue' | 'pink' }> = {
+  '/stories': { description: 'Folktales and legends to read', art: 'stories', ink: 'light' },
+  '/resources': { description: 'Screen adaptations, performances, and interactive maps', art: 'blog', ink: 'yellow' },
+  [LIBRARY_PATH]: { description: LIBRARY_DESCRIPTION, art: 'books', ink: 'blue' },
+  '/mythical-creatures': { description: 'Beings from folklore and legend', art: 'mythical-creatures', ink: 'light' },
+  [FOLKLORE_ENCYCLOPEDIA_PATH]: { description: 'People, places, and motifs', art: 'topics', ink: 'light' },
+  '/publications': { description: 'Books and comics we publish', art: 'publications', ink: 'blue' },
+  '/about': { description: 'Learn about our work', art: 'about', ink: 'pink' },
 };
 const homeSections = siteNav.filter((item) => item.href !== '/');
 ---
@@ -42,14 +43,14 @@ const homeSections = siteNav.filter((item) => item.href !== '/');
           homeSections.map((item, index) => (
             <a
               href={item.href}
-              class={`home-gallery__chip home-gallery__chip--${sectionDetails[item.href]?.color ?? 'purple'}`}
+              class={`home-gallery__chip home-gallery__chip--${getHomeNavCardColor(index)}`}
               style={`--chip-index:${Math.min(index, 9)}`}
             >
               <span class="home-gallery__chip-copy">
                 <span class="home-gallery__chip-title">{item.label}</span>
                 <span class="home-gallery__chip-description">{sectionDetails[item.href]?.description}</span>
               </span>
-              <span class="home-gallery__chip-art" aria-hidden="true">
+              <span class:list={["home-gallery__chip-art", sectionDetails[item.href] && `home-gallery__chip-art--${sectionDetails[item.href].ink}-ink`]} aria-hidden="true">
                 {sectionDetails[item.href] && <img src={`/images/home-nav/${sectionDetails[item.href].art}-card.png`} alt="" loading="lazy" decoding="async" />}
               </span>
             </a>
