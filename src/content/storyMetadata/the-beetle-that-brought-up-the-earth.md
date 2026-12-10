@@ -6,6 +6,8 @@ topic_slugs:
   - songsarek
   - tatara-rabuga
   - susime
+  - earth-diver
+  - primordial-waters
 resource_slugs:
   - garo-creation-playfair
 ---

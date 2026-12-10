@@ -1,0 +1,13 @@
+---
+slug: earth-diver
+item: Earth Diver
+category: Tradition
+subtype: Narrative motif
+description: "A creation-story motif in which an animal brings up soil from beneath the first waters so that dry land can be made."
+---
+
+An earth-diver story turns on the recovery of soil or clay from beneath the water that covers the world. Several creatures may try and fail before one succeeds. The diver need not make the land alone: it may bring up the material for another figure to shape, or work with an animal that holds it above the water.
+
+In the Santal story [The Birds That Carried the First People](/stories/the-birds-that-carried-the-first-people/), the earthworm brings up soil while the tortoise stands still and supports it on its shell. In the Garo story [The Beetle That Brought Up the Earth](/stories/the-beetle-that-brought-up-the-earth/), the beetle Chiching-Barching retrieves clay after two crabs fail. Nostu-Nopantu shapes the clay; the sun, moon and wind dry it into land sturdy enough to walk on.
+
+Both stories begin with [primordial waters](/topics/primordial-waters/). The waters describe the world before dry land; the earth diver describes how the material for land is recovered. Compare [A812, Earth Diver, in Stith Thompson’s Motif-Index](https://en.wikisource.org/wiki/Motif-Index_of_Folk-Literature/Volume_1/A/800).

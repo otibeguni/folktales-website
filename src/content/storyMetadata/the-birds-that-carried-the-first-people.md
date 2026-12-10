@@ -6,6 +6,8 @@ topic_slugs:
   - sarna-dharam
   - thakur-jiu
   - marang-buru
+  - earth-diver
+  - primordial-waters
 resource_slugs:
   - santal-ancestors-story-bodding
 ---
