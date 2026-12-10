@@ -62,3 +62,35 @@ test('districts and divisions select the place profile without selecting other r
   assert.ok(resolveTopicPresentation('sample-division', topics, relations).some(section => section.title === 'Districts and regions'));
   assert.deepEqual(resolveTopicPresentation('state', topics, relations), []);
 });
+
+test('Indigenous religion hubs share Hinduism’s structured sections', () => {
+  for (const slug of ['sarna-dharam', 'songsarek', 'sanamahism', 'niam-khasi']) {
+    const topics = [
+      topic(slug, 'Tradition'),
+      topic('deity', 'Deity'),
+      topic('being', 'Supernatural being'),
+      topic('community', 'Group'),
+      topic('festival', 'Tradition'),
+      topic('hill', 'Landscape'),
+      topic('comparison', 'Deity'),
+    ];
+    const relations = [
+      edge('deity', 'part_of_tradition', slug),
+      edge('being', 'part_of_tradition', slug),
+      edge(slug, 'related_to', 'community'),
+      edge('community', 'related_to', slug),
+      edge('festival', 'part_of_tradition', slug),
+      edge('hill', 'part_of_tradition', slug),
+      edge('comparison', 'related_to', slug),
+    ];
+    assert.deepEqual(resolveTopicPresentation(slug, topics, relations).map(
+      ({ title, items }) => [title, items.map(({ slug: itemSlug }) => itemSlug)],
+    ), [
+      ['Deities', ['deity']],
+      ['Supernatural beings', ['being']],
+      ['People and groups', ['community']],
+      ['Rituals and traditions', ['festival']],
+      ['Associated places', ['hill']],
+    ], slug);
+  }
+});
