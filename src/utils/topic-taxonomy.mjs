@@ -30,7 +30,7 @@ export const TOPIC_SUBTYPES_BY_CATEGORY = {
   Person: ["Pir", "Saint or mystic", "Prophet", "Other Religious Figure", "Ruler", "Author or collector", "Other"],
   Group: ["Community", "Social group", "Named collective"],
   Work: ["Collection", "Puthi", "Epic", "Narrative poetry", "Scripture", "Other"],
-  Tradition: ["Religion", "Ritual", "Devotional school", "Folk tradition"],
+  Tradition: ["Religion", "Ritual", "Devotional school", "Folk tradition", "Narrative motif"],
   Event: ["Conflict"],
   Object: ["Magical object or substance"],
 };
