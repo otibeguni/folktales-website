@@ -11,6 +11,7 @@ topic_slugs:
   - hinduism-religion
   - brahmin
   - dasi-handmaiden
-resource_slugs: []
+resource_slugs:
+  - saat-bhai-champa-1978
 ---
 

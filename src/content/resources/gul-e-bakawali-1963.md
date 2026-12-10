@@ -7,7 +7,7 @@ medium: video
 publisher: "Navsaar Movies"
 thumbnail: https://i.ytimg.com/vi/pTckMRgLrGo/mqdefault.jpg
 topic_slugs: []
-resource_type: "film_adaptation"
+resource_type: "screen_adaptation"
 description: "A 1963 Hindi film adaptation of the Gul-e-Bakawali story."
 language: "Hindi"
 duration: "2:07:10"

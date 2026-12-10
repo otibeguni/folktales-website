@@ -5,6 +5,7 @@ source_label: Layli Majnu - Bulbul Chowdhury
 topic_slugs:
   - prophet-yusuf
   - layla-and-majnun
-resource_slugs: []
+resource_slugs:
+  - laili-mojnu-1983
 ---
 

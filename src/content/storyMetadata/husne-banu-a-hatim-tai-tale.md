@@ -19,6 +19,7 @@ topic_slugs:
   - kalnag
   - angel
   - kumar-potter
-resource_slugs: []
+resource_slugs:
+  - hatim-tai-1956
 ---
 

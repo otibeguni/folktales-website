@@ -15,6 +15,7 @@ topic_slugs:
   - court-minister
   - sea-god
   - alpana
-resource_slugs: []
+resource_slugs:
+  - kajolrekha-2024-imdb
 ---
 

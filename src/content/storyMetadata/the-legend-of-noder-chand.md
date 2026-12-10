@@ -6,6 +6,7 @@ topic_slugs:
   - "kamakhya-temple"
   - "faridpur-district"
 resource_slugs:
+  - noder-chand-1979
   - "resource-36-noder-chand-ghaat-travel-vlog"
 ---
 

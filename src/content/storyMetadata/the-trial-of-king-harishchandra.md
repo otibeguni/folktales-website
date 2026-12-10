@@ -5,6 +5,7 @@ source_slug: "sree-dhormomongol"
 topic_slugs:
   - "dharmathakur"
   - "dharma-mangal-kavya"
-resource_slugs: []
+resource_slugs:
+  - raja-harishchandra-1952
 ---
 

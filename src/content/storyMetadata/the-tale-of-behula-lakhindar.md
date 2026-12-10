@@ -9,6 +9,7 @@ topic_slugs:
   - mount-kailash
   - god-indra
 resource_slugs:
+  - behula-1966
   - resource-30-behular-bashorghor-in-champaknagar-travel-vlog
 ---
 

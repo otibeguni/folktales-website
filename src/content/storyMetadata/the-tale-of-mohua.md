@@ -13,6 +13,7 @@ topic_slugs:
   - himalaya
   - mymensingh-district
   - tirtha
-resource_slugs: []
+resource_slugs:
+  - mohua-sundori-2015
 ---
 

@@ -17,6 +17,7 @@ topic_slugs:
   - ghotok
   - widow
   - mother-in-law
-resource_slugs: []
+resource_slugs:
+  - molua-1969
 ---
 
