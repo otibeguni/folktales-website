@@ -75,7 +75,7 @@ export default function ResourceArchive({ resources }: { resources: Resource[] }
     <section className="resource-archive" aria-labelledby="resource-archive-title">
       <header className="resource-archive__header">
         <h1 id="resource-archive-title">Resources</h1>
-        <p>Explore folklore through performances, films, recordings, research and living traditions.</p>
+        <p>Explore folklore through stage performances, films and TV series, recordings, research and living traditions.</p>
       </header>
       <div ref={controlsRef} className="resource-archive__filter-area" role="search" aria-label="Find resources" onKeyDown={(event) => {
         if (event.key === 'Escape' && activePanel) {

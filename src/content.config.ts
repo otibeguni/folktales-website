@@ -86,7 +86,7 @@ const resources = defineCollection({
     url: z.string().url(),
     type: z.string(),
     medium: z.enum(["video", "article", "audio", "pdf", "website"]).optional(),
-    resource_type: z.enum(["film_adaptation", "stage_performance", "traditional_recital", "oral_storytelling", "story_summary", "documentary", "travel_exploration", "news_coverage", "cultural_commentary", "academic_research", "interview", "ritual_documentation", "musical_adaptation"]).optional(),
+    resource_type: z.enum(["screen_adaptation", "stage_performance", "traditional_recital", "oral_storytelling", "story_summary", "documentary", "travel_exploration", "news_coverage", "cultural_commentary", "academic_research", "interview", "ritual_documentation", "musical_adaptation"]).optional(),
     description: z.string().optional(),
     language: z.string().optional(),
     creator: z.string().optional(),

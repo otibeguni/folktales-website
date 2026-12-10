@@ -20,6 +20,6 @@ const resources = entries.map((entry) => ({
   stories: storiesByResource.get(entry.slug) ?? [],
 })).sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
 ---
-<Layout title="Resources | Otibeguni" description="Discover folklore through performances, films, recordings, research and living traditions.">
+<Layout title="Resources | Otibeguni" description="Discover folklore through stage performances, films and TV series, recordings, research and living traditions.">
   <ResourceArchive resources={resources} client:load />
 </Layout>

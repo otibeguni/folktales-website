@@ -1,5 +1,5 @@
 const types = {
-  film_adaptation: ['Film adaptation', 'Performances & adaptations'],
+  screen_adaptation: ['Screen adaptation', 'Performances & adaptations'],
   stage_performance: ['Stage performance', 'Performances & adaptations'],
   traditional_recital: ['Traditional recital', 'Performances & adaptations'],
   oral_storytelling: ['Oral storytelling', 'Performances & adaptations'],

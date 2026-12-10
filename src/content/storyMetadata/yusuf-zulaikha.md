@@ -18,6 +18,7 @@ topic_slugs:
   - saudagar
   - prophet-yaqub
   - nile-river
-resource_slugs: []
+resource_slugs:
+  - joseph-the-prophet-bengali-dub
 ---
 

@@ -14,12 +14,12 @@ test('small collections show headings and retain unclassified resources', () => 
 
 test('archive groups every resource by its specific type and retains unknown types', () => {
   const groups = groupArchiveResources([
-    { title: 'Film', resource_type: 'film_adaptation' },
+    { title: 'Film', resource_type: 'screen_adaptation' },
     { title: 'Unclassified' },
     { title: 'Stage', resource_type: 'stage_performance' },
     { title: 'Future type', resource_type: 'new_type' },
   ]);
-  assert.deepEqual(groups.map((group) => group.title), ['Film adaptation', 'Stage performance', 'More resources']);
+  assert.deepEqual(groups.map((group) => group.title), ['Screen adaptation', 'Stage performance', 'More resources']);
   assert.deepEqual(groups.flatMap((group) => group.items.map((item) => item.title)), ['Film', 'Stage', 'Unclassified', 'Future type']);
   assert.deepEqual(groupArchiveResources([]), []);
 });
@@ -40,4 +40,18 @@ test('larger collections group classified resources and retain unknown links onc
   ]);
   assert.deepEqual(groups.map((group) => group.title), ['Performances & adaptations', 'Places & living traditions', 'Reading & perspectives', 'More resources']);
   assert.deepEqual(groups.flatMap((group) => group.items.map((item) => item.title)).sort(), ['Article', 'Film', 'Play', 'Unknown']);
+});
+
+test('films, TV series and film listings share one screen adaptation category', () => {
+  const filmsAndTv = [
+    { title: 'Feature film', resource_type: 'screen_adaptation', medium: 'video' },
+    { title: 'TV series', resource_type: 'screen_adaptation', medium: 'video' },
+    { title: 'Film listing', resource_type: 'screen_adaptation', medium: 'website' },
+  ];
+  const resources = [...filmsAndTv, { title: 'Stage play', resource_type: 'stage_performance', medium: 'video' }];
+  const groups = groupArchiveResources(resources);
+  assert.deepEqual(groups.map(({ title }) => title), ['Screen adaptation', 'Stage performance']);
+  assert.deepEqual(groups[0].items, filmsAndTv);
+  assert.deepEqual(presentResource(filmsAndTv[1]).details, ['Screen adaptation', 'Video']);
+  assert.deepEqual(presentResource(filmsAndTv[2]).details, ['Screen adaptation', 'Website']);
 });
