@@ -4,6 +4,7 @@ source_label: "Meitei tradition of origin in Philathing WS and Oinam Ranjit Sing
 topic_slugs:
   - manipuri-people
   - mount-koubru
+  - sanamahism
 resource_slugs:
   - meitei-koubru-descent
 ---

@@ -25,7 +25,11 @@ export const TOPIC_PRESENTATION_PROFILES = {
     sections: [
       { title: "Deities", categories: ["Deity"], paths: [[{ type: "part_of_tradition", direction: "inbound" }]] },
       { title: "Supernatural beings", categories: ["Supernatural being"], paths: [[{ type: "part_of_tradition", direction: "inbound" }]] },
-      { title: "People and groups", categories: ["Person", "Group"], paths: [[{ type: "part_of_tradition", direction: "inbound" }]] },
+      { title: "People and groups", categories: ["Person", "Group"], paths: [
+        [{ type: "part_of_tradition", direction: "inbound" }],
+        [{ type: "related_to", direction: "inbound" }],
+        [{ type: "related_to", direction: "outbound" }],
+      ] },
       { title: "Rituals and traditions", categories: ["Tradition"], paths: [[{ type: "part_of_tradition", direction: "inbound" }]] },
       { title: "Sacred texts and other works", categories: ["Work"], paths: [[{ type: "part_of_tradition", direction: "inbound" }]] },
       { title: "Associated places", categories: ["Landscape", "Settlement", "Region", "Polity", "Site", "Realm"], paths: [[{ type: "part_of_tradition", direction: "inbound" }]] },
@@ -39,6 +43,9 @@ export const TOPIC_PROFILE_OVERRIDES = {
   "islam-religion": "religion",
   buddhism: "religion",
   sanamahism: "religion",
+  "sarna-dharam": "religion",
+  songsarek: "religion",
+  "niam-khasi": "religion",
   "khasi-indigenous-traditions": "folklore",
 };
 
