@@ -7,6 +7,7 @@ topic_slugs:
   - earth-diver
   - primordial-waters
   - humans-made-from-clay
+  - sarna-dharam
 resource_slugs:
   - oraon-creation-tirkey
 ---

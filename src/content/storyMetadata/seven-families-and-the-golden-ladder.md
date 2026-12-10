@@ -5,6 +5,8 @@ topic_slugs:
   - khasi-people
   - khasi-indigenous-traditions
   - lum-sohpetbneng
+  - niam-khasi
+  - u-blei-nongbuh-nongthaw
 resource_slugs:
   - khasi-seven-huts-sen
 ---

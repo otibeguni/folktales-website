@@ -7,6 +7,8 @@ topic_slugs:
   - "god-sidaba-mapu"
   - "helloi"
   - "god-lainingthou-sanamahi"
+  - sanamahism
+  - mount-koubru
 resource_slugs: []
 ---
 
