@@ -30,7 +30,9 @@ const integrations = [
   mdx(),
   sitemap({
     filter: (page) => {
-      const match = new URL(page).pathname.match(/^\/topics\/([^/]+)\/?$/);
+      const { pathname } = new URL(page);
+      if (pathname === "/topics" || pathname === "/topics/") return false;
+      const match = pathname.match(/^\/topics\/([^/]+)\/?$/);
       return !match || !Object.hasOwn(TOPIC_REDIRECTS, match[1]);
     },
   }),

@@ -10,6 +10,8 @@ export interface SiteNavItem {
   href: string;
 }
 
+export const FOLKLORE_ENCYCLOPEDIA_PATH = "/folklore-encyclopedia";
+
 export const siteNav: SiteNavItem[] = [
   {
     label: t("header.navHome"),
@@ -22,6 +24,10 @@ export const siteNav: SiteNavItem[] = [
   {
     label: "Mythical Creatures",
     href: "/mythical-creatures",
+  },
+  {
+    label: t("pages.topics.pageTitle"),
+    href: localizePath(FOLKLORE_ENCYCLOPEDIA_PATH),
   },
   {
     label: t("header.navResources"),
@@ -44,10 +50,6 @@ export const siteNav: SiteNavItem[] = [
     href: localizePath("/source-texts"),
   },
   {
-    label: t("header.navTopics"),
-    href: localizePath("/topics"),
-  },
-  {
     label: t("header.navPublish"),
     href: localizePath("/publications"),
   },
@@ -66,5 +68,6 @@ export function isCurrentNavPath(currentPath: string, href?: string | null) {
     return currentPath === "/";
   }
 
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  return currentPath === href || currentPath.startsWith(`${href}/`) ||
+    (href === FOLKLORE_ENCYCLOPEDIA_PATH && currentPath.startsWith("/topics/"));
 }
