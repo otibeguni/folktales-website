@@ -3,20 +3,17 @@ import { t } from "@/utils/site-text";
 import TopicList from "@/components/TopicList";
 import Layout from "@/layouts/Layout.astro";
 import { getAllTopics, getAllStoryCollections } from "@/utils/content";
+import { getTopicCollectionCards } from "@/utils/topic-collection-cards.mjs";
 
 const topics = (await getAllTopics()).map((topic) => ({
   ...topic.data,
   slug: topic.slug,
 }));
 const topicSlugs = new Set(topics.map((topic) => topic.slug));
-const collections = (await getAllStoryCollections())
-  .map((collection) => ({
-    slug: collection.slug,
-    title: collection.data.title,
-    description: collection.data.description,
-    count: collection.data.topics.filter((slug) => topicSlugs.has(slug)).length,
-  }))
-  .filter((collection) => collection.count > 0);
+const collections = getTopicCollectionCards(
+  await getAllStoryCollections(),
+  topicSlugs,
+);
 ---
 
 <Layout
