@@ -6,6 +6,7 @@ topic_slugs:
   - "ganges-river"
   - "thakurmar-jhuli"
   - "brahmin"
-resource_slugs: []
+resource_slugs:
+  - arun-barun-o-kiranmala-1979
 ---
 
