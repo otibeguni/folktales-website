@@ -26,6 +26,10 @@ export const siteNav: SiteNavItem[] = [
     href: "/mythical-creatures",
   },
   {
+    label: t("pages.topics.pageTitle"),
+    href: localizePath(FOLKLORE_ENCYCLOPEDIA_PATH),
+  },
+  {
     label: t("header.navResources"),
     href: "/resources",
   },
@@ -44,10 +48,6 @@ export const siteNav: SiteNavItem[] = [
   {
     label: t("header.navSourceTexts"),
     href: localizePath("/source-texts"),
-  },
-  {
-    label: t("pages.topics.pageTitle"),
-    href: localizePath(FOLKLORE_ENCYCLOPEDIA_PATH),
   },
   {
     label: t("header.navPublish"),
