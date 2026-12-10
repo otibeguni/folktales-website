@@ -1,5 +1,5 @@
 ---
-title: "The Beetle That Brought Up the Earth"
+title: "The Beetle That Brought Up the Earth (a Garo Creation Myth)"
 url_slug: the-beetle-that-brought-up-the-earth
 language: en
 teaser: "With nowhere to stand and sand that will not hold together, Nostu-Nopantu sends a beetle to the bottom of the water."

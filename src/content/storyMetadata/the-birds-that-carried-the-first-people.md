@@ -8,6 +8,7 @@ topic_slugs:
   - marang-buru
   - earth-diver
   - primordial-waters
+  - humans-made-from-clay
   - earth-from-turtles-back
 resource_slugs:
   - santal-ancestors-story-bodding

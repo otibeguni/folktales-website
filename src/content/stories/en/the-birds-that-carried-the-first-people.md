@@ -1,5 +1,5 @@
 ---
-title: "The Birds That Carried the First People"
+title: "The Birds That Carried the First People (a Santal Creation Myth)"
 url_slug: the-birds-that-carried-the-first-people
 language: en
 teaser: "When the earth is still beneath the water, two birds hatch something they never expected."

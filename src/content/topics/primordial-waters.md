@@ -12,4 +12,6 @@ In the Santal story [The Birds That Carried the First People](/stories/the-birds
 
 This is distinct from a flood story in which water covers land that people or animals already inhabit. Compare [A810, Primeval Water, in Stith Thompson’s Motif-Index](https://en.wikisource.org/wiki/Motif-Index_of_Folk-Literature/Volume_1/A/800).
 
-A published Chakma creation account also opens on still water. A great tree rises from it, and Kāngārā the crab builds land from clay around its roots. [Rupak Debnath, “How the World was made,” *Indian Folklife*, no. 35, pp. 13–14](https://indianfolklore.org/index.php/if/issue/download/31/31#page=13).
+The Chakma story [How the World Was Made](/stories/how-the-world-was-made-chakma/) also opens on still water. A great tree rises from it, and Kāngārā the crab builds land from clay around its roots. [Rupak Debnath, “How the World was made,” *Indian Folklife*, no. 35, pp. 13–14](https://indianfolklore.org/index.php/if/issue/download/31/31#page=13).
+
+In the [Oraon](/stories/the-earthworm-and-the-first-land/) and [Munda](/stories/the-old-one-and-the-three-divers/) tellings, dry ground only appears after an earthworm delivers earth to the creator. The flooded valley in the [Meitei origin telling](/stories/the-descent-from-mount-koubru/) is different: people already live on the mountain above it.
