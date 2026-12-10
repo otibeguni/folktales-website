@@ -11,3 +11,5 @@ Primordial waters, also called primeval water, are the waters that precede the a
 In the Santal story [The Birds That Carried the First People](/stories/the-birds-that-carried-the-first-people/), earth already lies beneath the water. Hans and Hansil first rest on drifting foam because there is no land for them to alight on. In the Garo story [The Beetle That Brought Up the Earth](/stories/the-beetle-that-brought-up-the-earth/), water and darkness extend in every direction. Nostu-Nopantu finds shelter on a spider’s web above the water.
 
 This is distinct from a flood story in which water covers land that people or animals already inhabit. Compare [A810, Primeval Water, in Stith Thompson’s Motif-Index](https://en.wikisource.org/wiki/Motif-Index_of_Folk-Literature/Volume_1/A/800).
+
+A published Chakma creation account also opens on still water. A great tree rises from it, and Kāngārā the crab builds land from clay around its roots. [Rupak Debnath, “How the World was made,” *Indian Folklife*, no. 35, pp. 13–14](https://indianfolklore.org/index.php/if/issue/download/31/31#page=13).
