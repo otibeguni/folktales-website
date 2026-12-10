@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import ResourceArchive from '@/components/ResourceArchive';
+import { t } from '@/utils/site-text';
 import { getAllResources, getResolvedStories, getStoryRouteSlug } from '@/utils/content';
 import { presentResource } from '@/utils/resource-presentation.mjs';
 
@@ -20,6 +21,6 @@ const resources = entries.map((entry) => ({
   stories: storiesByResource.get(entry.slug) ?? [],
 })).sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
 ---
-<Layout title="Resources | Otibeguni" description="Discover folklore through stage performances, films and TV series, recordings, research and living traditions.">
+<Layout title={`${t("header.navResources")} | Otibeguni`} description="Discover folklore through stage performances, films and TV series, recordings, research and living traditions.">
   <ResourceArchive resources={resources} client:load />
 </Layout>

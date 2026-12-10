@@ -7,7 +7,7 @@ const translations = {
   header: {
     navHome: "Home",
     navStories: "Stories",
-    navResources: "Resources",
+    navResources: "Folklore in Film, Sound and Print",
     navMazarTraditions: "Mazar Traditions",
     navExperiences: "Experiences",
     navVintageIllustrations: "Vintage Illustrations",

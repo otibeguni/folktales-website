@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { groupArchiveResources, RESOURCE_CONTENT_TYPES } from '@/utils/resource-presentation.mjs';
 import '@/styles/topic-gallery.css';
 import '@/styles/resource-archive.css';
+import { t } from '@/utils/site-text';
 
 type Resource = {
   slug: string; title: string; url: string; type?: string; medium?: string;
@@ -74,7 +75,7 @@ export default function ResourceArchive({ resources }: { resources: Resource[] }
   return (
     <section className="resource-archive" aria-labelledby="resource-archive-title">
       <header className="resource-archive__header">
-        <h1 id="resource-archive-title">Resources</h1>
+        <h1 id="resource-archive-title">{t("header.navResources")}</h1>
         <p>Explore folklore through stage performances, films and TV series, recordings, research and living traditions.</p>
       </header>
       <div ref={controlsRef} className="resource-archive__filter-area" role="search" aria-label="Find resources" onKeyDown={(event) => {
