@@ -11,3 +11,5 @@ In the Chakma telling [How the World Was Made](/stories/how-the-world-was-made-c
 The Santal telling [The Birds That Carried the First People](/stories/the-birds-that-carried-the-first-people/) begins with an unsuccessful version of the act: [Thakur Jiu](/topics/thakur-jiu/) forms two figures from earth, but the Day-Horse crushes them before they can live. The first people later hatch from birds’ eggs instead.
 
 Stith Thompson’s [*Motif-Index of Folk-Literature*, A1241](https://en.wikisource.org/wiki/Motif-Index_of_Folk-Literature/Volume_1/A/1200) groups accounts of humans formed from clay or earth. The Chakma telling follows the more specific pattern A1241.3, a clay figure brought to life.
+
+The clay figures also face danger in other tellings. In the [Khumi story](/stories/the-dog-who-saved-the-first-people/), a dog keeps a snake from swallowing the figures. In the [Oraon story](/stories/the-earthworm-and-the-first-land/), a dog drives off a horse and Dharmes brings the figures to life without baking them. In the [Munda story](/stories/the-old-one-and-the-three-divers/), a tiger drives the horse away after the Old One gives the second figure life.
