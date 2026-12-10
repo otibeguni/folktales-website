@@ -30,3 +30,14 @@ const title = t("header.navLibrary");
     </div>
   </section>
 </Layout>
+
+<style>
+  /* Neutralize the baked-in thumbnail colors before blending the ink into each card. */
+  .experience-gallery__art {
+    mix-blend-mode: multiply;
+  }
+
+  .experience-gallery__art img {
+    filter: grayscale(1) brightness(4);
+  }
+</style>
