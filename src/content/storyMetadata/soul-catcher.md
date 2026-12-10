@@ -1,6 +1,6 @@
 ---
 category: Indigenous Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584702/soul-catcher_g5wjng.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/soul-catcher.webp"
 source_slug: book-81-tales-from-marma-folklore
 topic_slugs:
   - marma-people

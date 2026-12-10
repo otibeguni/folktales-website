@@ -1,4 +1,5 @@
 ---
+cover_image: "https://data.otibeguni.com/stories/covers/mohon-mala.png"
 category: Bengali Folktale
 topic_slugs:
   - uttorbongo-geetika

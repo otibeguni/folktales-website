@@ -1,6 +1,6 @@
 ---
 category: Indigenous Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584691/khasi-beggar_emmy8x.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/the-farmer-and-the-beggar-from-a-foreign-land.webp"
 source_slug: book-41-folk-tales-of-the-khasis
 topic_slugs:
   - khasi-indigenous-traditions

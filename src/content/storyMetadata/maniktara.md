@@ -1,4 +1,5 @@
 ---
+cover_image: "https://data.otibeguni.com/stories/covers/maniktara.png"
 category: Bengali Folktale
 topic_slugs:
   - brahmadaitya

@@ -1,6 +1,6 @@
 ---
 category: Bengal Legend
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1753528241/shahriarhaque_watercolor_painting_of_two_ox_locking_horns_und_db105b8f-87a4-45f0-bfaa-8bc0c51cb148_3_lnq2ja.png"
+cover_image: "https://data.otibeguni.com/stories/covers/kanu-the-milkman-and-the-curse-of-manik-pir.png"
 source_slug: jessore-jelar-kingbodonti
 topic_slugs:
   - manik-pir

@@ -1,6 +1,6 @@
 ---
 category: Bengali Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750589206/shahriarhaque_surreal_painting_of_a_mughal_prince_sitting_on_a__2c7ccafc-4b71-498d-a5a3-296231a75172_s2rhos.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/the-tale-of-mohua.webp"
 topic_slugs:
   - maimansingha-gitika
   - bede-people

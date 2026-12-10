@@ -1,6 +1,6 @@
 ---
 category: "Bengal Legend"
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584695/shahriarhaque_oil_painting_of_a_sufi_dervish_on_a_flying_carpet_d06d10bd-4ff5-4154-a343-a8ac965faaa4_th0fnj.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/the-legend-of-the-harong-hurong-caves.webp"
 source_slug: "bangla-kingbodonti-two-asaduzzaman-juel"
 topic_slugs:
   - "sylhet-division"

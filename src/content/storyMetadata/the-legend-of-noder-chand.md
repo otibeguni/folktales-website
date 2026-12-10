@@ -1,6 +1,6 @@
 ---
 category: "Bengal Legend"
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584690/IMG_2861_zki27f.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/the-legend-of-noder-chand.webp"
 source_slug: "bangla-kingbodonti-two-asaduzzaman-juel"
 topic_slugs:
   - "kamakhya-temple"

@@ -1,6 +1,6 @@
 ---
 category: Bengali Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1759064631/Gemini_Generated_Image_vpbtunvpbtunvpbt_gqxup1.png"
+cover_image: "https://data.otibeguni.com/stories/covers/the-quest-for-the-three-legged-three-headed-creature.png"
 source_slug: dadamoshayer-thole
 topic_slugs:
   - shuk-bird

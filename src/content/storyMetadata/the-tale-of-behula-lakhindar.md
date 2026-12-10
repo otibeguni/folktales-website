@@ -1,6 +1,6 @@
 ---
 category: Bengali Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750588694/shahriarhaque_anime_style_wide-angle_render_of_A_sorrowful_yo_9aca4224-394e-4923-ae2e-ee8c8104ab72_3_ey8owd.png"
+cover_image: "https://data.otibeguni.com/stories/covers/the-tale-of-behula-lakhindar.png"
 source_slug: bangla-kingbodonti-asaduzzaman-juel
 topic_slugs:
   - gokul-medh

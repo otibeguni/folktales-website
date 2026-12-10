@@ -1,6 +1,6 @@
 ---
 category: Indigenous Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584690/IMG_3672_zynih4.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/the-girl-who-lived-in-a-seashell.webp"
 source_slug: bangladesher-adibashi-lokokotha
 topic_slugs:
   - oraon-people

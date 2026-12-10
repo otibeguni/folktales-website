@@ -1,6 +1,6 @@
 ---
 category: Bengali Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584691/IMG_4688_kmjzp6.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/the-girl-who-was-raised-by-bears.webp"
 source_slug: bangla-academy-folklore-songrohomala-130-kissa
 source_label: Bangla Academy Folklore Shongrohomala - 130
 topic_slugs:

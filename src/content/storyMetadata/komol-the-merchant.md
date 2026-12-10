@@ -1,6 +1,6 @@
 ---
 category: Bengali Folktale
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584690/IMG_4505_pp45zr.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/komol-the-merchant.webp"
 topic_slugs:
   - goddess-lakshmi
   - karnaphuli-river

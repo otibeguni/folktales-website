@@ -1,6 +1,6 @@
 ---
 category: "Bengali Folktale"
-cover_image: "https://res.cloudinary.com/dx0tajutq/image/upload/v1750584690/byangoma_btbd27.webp"
+cover_image: "https://data.otibeguni.com/stories/covers/byangoma-and-the-prince.webp"
 source_slug: "book-37-fabulous-females-and-peerless-pirs"
 topic_slugs:
   - "sundarbans"

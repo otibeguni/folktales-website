@@ -1,4 +1,5 @@
 ---
+cover_image: "https://data.otibeguni.com/stories/covers/fisherman-prince.png"
 category: Bengali Folktale
 source_slug: uttorbongo-geetika
 topic_slugs:
