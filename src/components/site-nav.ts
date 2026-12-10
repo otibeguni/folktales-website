@@ -34,10 +34,6 @@ export const siteNav: SiteNavItem[] = [
     href: "/resources",
   },
   {
-    label: t("header.navExperiences"),
-    href: localizePath("/experiences"),
-  },
-  {
     label: t("header.navVintageIllustrations"),
     href: localizePath("/vintage-illustrations"),
   },
@@ -69,5 +65,6 @@ export function isCurrentNavPath(currentPath: string, href?: string | null) {
   }
 
   return currentPath === href || currentPath.startsWith(`${href}/`) ||
-    (href === FOLKLORE_ENCYCLOPEDIA_PATH && currentPath.startsWith("/topics/"));
+    (href === FOLKLORE_ENCYCLOPEDIA_PATH && currentPath.startsWith("/topics/")) ||
+    (href === "/resources" && (currentPath === "/experiences" || currentPath.startsWith("/experiences/")));
 }
