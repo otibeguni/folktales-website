@@ -12,6 +12,33 @@ export interface SiteNavItem {
 
 export const FOLKLORE_ENCYCLOPEDIA_PATH = "/folklore-encyclopedia";
 
+export const LIBRARY_PATH = "/library";
+export const LIBRARY_DESCRIPTION = "Books, source texts, and vintage illustrations";
+
+export const librarySections = [
+  {
+    href: "/books",
+    title: "Book Catalogue",
+    description: "Browse folklore books, including digitised editions and collections.",
+    art: "books",
+    color: "blue",
+  },
+  {
+    href: "/source-texts",
+    title: "Source Texts",
+    description: "Read original texts and translations behind the folklore.",
+    art: "source-texts",
+    color: "yellow",
+  },
+  {
+    href: "/vintage-illustrations",
+    title: "Vintage Illustrations",
+    description: "Explore historic artwork from the archive.",
+    art: "illustrations",
+    color: "purple",
+  },
+] as const;
+
 export const siteNav: SiteNavItem[] = [
   {
     label: t("header.navHome"),
@@ -34,16 +61,8 @@ export const siteNav: SiteNavItem[] = [
     href: "/resources",
   },
   {
-    label: t("header.navVintageIllustrations"),
-    href: localizePath("/vintage-illustrations"),
-  },
-  {
-    label: t("header.navBooks"),
-    href: localizePath("/books"),
-  },
-  {
-    label: t("header.navSourceTexts"),
-    href: localizePath("/source-texts"),
+    label: t("header.navLibrary"),
+    href: localizePath(LIBRARY_PATH),
   },
   {
     label: t("header.navPublish"),
@@ -66,5 +85,6 @@ export function isCurrentNavPath(currentPath: string, href?: string | null) {
 
   return currentPath === href || currentPath.startsWith(`${href}/`) ||
     (href === FOLKLORE_ENCYCLOPEDIA_PATH && currentPath.startsWith("/topics/")) ||
-    (href === "/resources" && (currentPath === "/experiences" || currentPath.startsWith("/experiences/")));
+    (href === "/resources" && (currentPath === "/experiences" || currentPath.startsWith("/experiences/"))) ||
+    (href === LIBRARY_PATH && librarySections.some((section) => isCurrentNavPath(currentPath, section.href)));
 }

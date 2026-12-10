@@ -12,9 +12,10 @@ const translations = {
     navExperiences: "Experiences",
     navVintageIllustrations: "Vintage Illustrations",
     navBlog: "Blog",
+    navLibrary: "Library",
     navBooks: "Books",
     navSourceTexts: "Source Texts",
-    navPublish: "Publications",
+    navPublish: "Otibeguni Books",
     navAbout: "About Us",
   },
   footer: {

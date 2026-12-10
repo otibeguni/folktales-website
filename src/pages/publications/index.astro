@@ -1,6 +1,7 @@
 ---
 import PublicationCard from '@/components/publications/PublicationCard.astro';
 import Layout from '@/layouts/Layout.astro';
+import { t } from '@/utils/site-text';
 import { PUBLICATION_CATALOG } from '@/data/publications';
 
 const upcomingProjects = [
@@ -19,17 +20,17 @@ const showUpcomingProjects = false;
 ---
 
 <Layout
-  title="Publications | Otibeguni"
+  title={`${t("header.navPublish")} | Otibeguni`}
   description="Beautifully illustrated books and upcoming projects celebrating Bengali and indigenous folklore."
-  breadcrumbs={[{ label: "Publications", href: "/publications" }]}
+  breadcrumbs={[{ label: t("header.navPublish"), href: "/publications" }]}
 >
   <div class="max-w-5xl pb-12 pt-2">
   <header class="max-w-3xl" data-pagefind-body>
-    <h1 class="text-4xl font-bold leading-tight text-ink md:text-5xl">Publications</h1>
+    <h1 class="text-4xl font-bold leading-tight text-ink md:text-5xl">{t("header.navPublish")}</h1>
     <p class="mt-3 text-base leading-7 text-muted md:text-lg">Books and comics celebrating Bengali and Indigenous folklore.</p>
   </header>
 
-  <section class="mt-8" aria-label="Publications">
+  <section class="mt-8" aria-label={t("header.navPublish")}>
     <div class="grid gap-3">
       {PUBLICATION_CATALOG.map((publication) => (
         <PublicationCard {...publication} layout="horizontal" />
