@@ -17,5 +17,6 @@ topic_slugs:
   - alpana
 resource_slugs:
   - kajolrekha-2024-imdb
+  - "kajolrekha-dhamrai-jatra"
 ---
 

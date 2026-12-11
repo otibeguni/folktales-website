@@ -8,7 +8,7 @@ publisher: "TED-Ed"
 thumbnail: https://i.ytimg.com/vi/q5WEuoxYIac/mqdefault.jpg
 topic_slugs:
   - thakurmar-jhuli
-resource_type: "oral_storytelling"
+resource_type: "screen_adaptation"
 description: "An animated retelling of the Bengali tale of the brothers Neelkamal and Lalkamal."
 creator: "Malay Bera"
 duration: "5:43"

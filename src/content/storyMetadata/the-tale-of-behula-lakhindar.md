@@ -11,5 +11,6 @@ topic_slugs:
 resource_slugs:
   - behula-1966
   - resource-30-behular-bashorghor-in-champaknagar-travel-vlog
+  - "behula-lakhindar-sadia-sound-jatra"
 ---
 

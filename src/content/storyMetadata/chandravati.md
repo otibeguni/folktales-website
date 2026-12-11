@@ -6,6 +6,7 @@ topic_slugs:
   - god-shiva
   - chandravati
   - bansidas
-resource_slugs: []
+resource_slugs:
+  - "chandravati-shikor-stage"
 ---
 

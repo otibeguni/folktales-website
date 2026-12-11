@@ -7,6 +7,7 @@ topic_slugs:
   - "thakurmar-jhuli"
   - "rakshasa"
   - "khakshasa"
-resource_slugs: []
+resource_slugs:
+  - "nilkomol-lalkomol-dance-drama"
 ---
 
