@@ -7,5 +7,6 @@ topic_slugs:
   - layla-and-majnun
 resource_slugs:
   - laili-mojnu-1983
+  - "layli-majnu-jatra"
 ---
 

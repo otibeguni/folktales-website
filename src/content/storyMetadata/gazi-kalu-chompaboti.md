@@ -13,5 +13,8 @@ topic_slugs:
   - "ganga-devi"
   - "patala"
   - "mecca"
-resource_slugs: []
+resource_slugs:
+  - "gazi-kalu-rajbari-gazir-gaan-part-1"
+  - "gazi-kalu-rajbari-gazir-gaan-part-2"
+  - "gazi-kalu-rajbari-gazir-gaan-part-3"
 ---

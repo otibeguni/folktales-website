@@ -8,5 +8,6 @@ topic_slugs:
   - "brahmin"
 resource_slugs:
   - arun-barun-o-kiranmala-1979
+  - "kironmala-melandaha-jatra"
 ---
 

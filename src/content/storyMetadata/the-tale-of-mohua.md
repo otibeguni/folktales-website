@@ -15,5 +15,6 @@ topic_slugs:
   - tirtha
 resource_slugs:
   - mohua-sundori-2015
+  - "mohua-jamidar-films-jatra"
 ---
 
