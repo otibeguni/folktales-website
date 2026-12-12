@@ -10,7 +10,7 @@ topic_slugs:
   - transformation-water
   - co-wife
   - vayu
-  - pakshiraja
+  - pankhiraj
   - apsara
 resource_slugs: []
 ---

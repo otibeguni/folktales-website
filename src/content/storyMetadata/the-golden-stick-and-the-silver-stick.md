@@ -6,7 +6,7 @@ topic_slugs:
   - "god-shiva"
   - "thakurmar-jhuli"
   - "rakshasa"
-  - "pakshiraja"
+  - "pankhiraj"
 resource_slugs: []
 ---
 

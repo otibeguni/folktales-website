@@ -1,4 +1,4 @@
-// Former administrative and neighbourhood topics now resolve to a broader place.
+// Retired topics resolve to the canonical topic.
 export const TOPIC_REDIRECTS = {
   'anwara-upazila': 'chittagong-district',
   'barlekha-upazila': 'moulvibazar-district',
@@ -13,4 +13,6 @@ export const TOPIC_REDIRECTS = {
   'nasirabad-chittagong': 'chittagong-city',
   rustamhat: 'chittagong-district',
   'shahji-bazar': 'habiganj-district',
+  pakshiraja: 'pankhiraj',
+  khakshasa: 'khokkas',
 };

@@ -9,7 +9,7 @@ topic_slugs:
   - rakshasa
   - shuk-bird
   - daini
-  - pakshiraja
+  - pankhiraj
   - moyna-bird
 resource_slugs: []
 ---
