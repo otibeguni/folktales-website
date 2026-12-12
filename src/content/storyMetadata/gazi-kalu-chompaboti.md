@@ -15,6 +15,4 @@ topic_slugs:
   - "mecca"
 resource_slugs:
   - "gazi-kalu-rajbari-gazir-gaan-part-1"
-  - "gazi-kalu-rajbari-gazir-gaan-part-2"
-  - "gazi-kalu-rajbari-gazir-gaan-part-3"
 ---
