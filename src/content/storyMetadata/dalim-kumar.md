@@ -5,7 +5,7 @@ source_slug: "thakurmar-jhuli-dakshinaranjan"
 topic_slugs:
   - "thakurmar-jhuli"
   - "rakshasa"
-  - "pakshiraja"
+  - "pankhiraj"
   - "shutashankha"
   - "yamuna-river"
   - "god-yama"

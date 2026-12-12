@@ -19,9 +19,9 @@ topic_slugs:
   - goddess-kamadhenu
   - goddess-lakshmi
   - goddess-shashthi
-  - khakshasa
+  - khokkas
   - kshira-sagara
-  - pakshiraja
+  - pankhiraj
   - patala
   - rakshasa
   - shuk-bird
