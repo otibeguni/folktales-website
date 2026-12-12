@@ -20,9 +20,4 @@ resource_slugs:
   - "bonbibi-palagaan-sahapedia"
   - "bonbibi-religion-forest-sundarbans"
   - "bonobibi-dukhe-gajon-pala-part-1"
-  - "bonobibi-dukhe-gajon-pala-part-2"
-  - "bonobibi-dukhe-gajon-pala-part-3"
-  - "bonobibi-dukhe-gajon-pala-part-4"
-  - "bonobibi-dukhe-gajon-pala-part-5"
-  - "bonobibi-dukhe-gajon-pala-part-6"
 ---
