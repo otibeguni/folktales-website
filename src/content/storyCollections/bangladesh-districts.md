@@ -10,6 +10,7 @@ topics:
   - dhaka-district
   - faridpur-district
   - habiganj-district
+  - jamalpur-district
   - jessore-district
   - jhalokati
   - kishoreganj-district
