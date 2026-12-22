@@ -9,6 +9,7 @@ topics:
   - chittagong-district
   - dhaka-district
   - faridpur-district
+  - feni-district
   - habiganj-district
   - jamalpur-district
   - jessore-district
