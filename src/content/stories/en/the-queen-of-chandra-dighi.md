@@ -19,7 +19,3 @@ At last Harishchandra realised who had been coming to feed his daughter. The nex
 She did not come again.
 
 The dighi is still there in Chandra. This is one of the stories people tell about how it came to hold water.
-
----
-
-*Retold from the account of Manjurul Haque Fazlu, a resident of Chandra, [recorded by RTV](https://rtvonline.com/country/217537). This is a local tradition, not a documented account of when the pond was dug. The child in this story is not the poet Chandravati.*
